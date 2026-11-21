@@ -19,9 +19,14 @@ export default function ProductCard({
   category: string
   priority?: boolean
 }) {
+  // Size and finish show on the card; the model number and parts list sit in "More details"
+  // (Khabe: less to read on the card). They stay in the first HTML, so model-number searches
+  // still find the page.
+  const codes = [
+    product.model ? { term: 'Model #', value: product.model } : null,
+    product.parts ? { term: 'Parts', value: product.parts } : null,
+  ].filter(Boolean) as { term: string; value: string }[]
   const details = [
-    product.model ? { term: 'Model #', value: product.model, mono: true } : null,
-    product.parts ? { term: 'Parts', value: product.parts, mono: true } : null,
     product.dimensions ? { term: 'Dimensions', value: product.dimensions, mono: false } : null,
     product.finish ? { term: 'Finish', value: product.finish, mono: false } : null,
   ].filter(Boolean) as { term: string; value: string; mono: boolean }[]
@@ -76,9 +81,19 @@ export default function ProductCard({
         {product.description && (
           <p className="line-clamp-2 text-sm leading-relaxed text-zinc-400 sm:line-clamp-3">{product.description}</p>
         )}
-        {(product.features?.length > 0 || product.catalogPage) && (
+        {(codes.length > 0 || product.features?.length > 0 || product.catalogPage) && (
           <details className="text-sm text-zinc-400">
             <summary className="cursor-pointer select-none text-zinc-300 hover:text-white">More details</summary>
+            {codes.length > 0 && (
+              <dl className="mt-2 grid grid-cols-[auto,minmax(0,1fr)] gap-x-3 gap-y-1">
+                {codes.map(code => (
+                  <div key={code.term} className="contents">
+                    <dt className="text-zinc-400">{code.term}</dt>
+                    <dd className="min-w-0 font-mono text-[13px] text-zinc-100 [overflow-wrap:anywhere]">{code.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             {product.features?.length > 0 && (
               <ul className="mt-2 list-disc space-y-1 pl-5">
                 {product.features.map(feature => (
