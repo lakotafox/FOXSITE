@@ -34,7 +34,7 @@ export default function HubSection({
             prefetch={false}
             className="inline-flex min-h-11 items-center font-semibold text-red-400 underline-offset-4 hover:text-red-300 hover:underline"
           >
-            See all {products.length} {name.toLowerCase()} →
+            See all {name.toLowerCase()} →
           </Link>
         </div>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

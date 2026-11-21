@@ -74,8 +74,7 @@ const faqs: Faq[] = [
     question: 'How do I get a price?',
     answer: (
       <p>
-        Tap <a href="#contact">Request pricing</a> or call (801) 899-9406. We quote every order, so there are no prices on
-        the site.
+        Tap <a href="#contact">Request pricing</a> or call (801) 899-9406.
       </p>
     ),
   },

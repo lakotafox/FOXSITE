@@ -116,7 +116,7 @@ export default function CubicleWorkstationsPage() {
 
         <section aria-label="Cubicle workstations: products" className="container mx-auto px-4 pb-10 pt-6">
           <p className="mb-5 text-zinc-300">
-            {products.length} workstations from our 2026 catalog. We quote every order: tap Request pricing on any of them.
+            Tap Request pricing on any of them, or call (801) 899-9406.
           </p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((product, index) => (
