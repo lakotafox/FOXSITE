@@ -146,14 +146,14 @@ export function listWords(words: string[]): string {
 export const MAX_TITLE = 60
 export const MAX_DESCRIPTION = 155
 
-export function categoryTitle(name: string, count: number): string {
-  return `${name}: ${count} ${count === 1 ? 'model' : 'models'} | FoxBuilt Utah`
+export function categoryTitle(name: string): string {
+  return `${name} | FoxBuilt Utah`
 }
 
-export function categoryDescription(name: string, count: number, series: string[] = []): string {
-  const models = `${count} ${count === 1 ? 'model' : 'models'}`
+// No product counts in either: Kyle wants people to browse, not read numbers
+export function categoryDescription(name: string, series: string[] = []): string {
   const write = (some: string[]) =>
-    `${name} in Pleasant Grove, Utah: ${models} from FoxBuilt's 2026 catalog` +
+    `${name} in Pleasant Grove, Utah, from FoxBuilt's 2026 catalog` +
     (some.length ? `, including ${listWords(some)}` : '') +
     ', with model numbers and sizes. Request pricing.'
   for (let n = series.length; n > 0; n--) {

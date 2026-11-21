@@ -5,8 +5,6 @@ import CategoryTabs from '@/components/products/CategoryTabs'
 import CallLink from '@/components/products/CallLink'
 import ContactForm from '@/components/products/ContactForm'
 import Footer from '@/components/sections/Footer'
-import { CATEGORY_PAGES } from '@/lib/catalog'
-import { readCategory } from '@/lib/catalog-server'
 
 // /catalog: the 2026 catalog as a flipbook, which loads when a visitor opens it, so
 // everything else on the page (what the catalog covers, its table of contents and the
@@ -75,8 +73,6 @@ const SECTIONS: { name: string; starts: string; parts: [string, string][] }[] = 
 ]
 
 export default function CatalogPage() {
-  const counts = Object.fromEntries(CATEGORY_PAGES.map(id => [id, readCategory(id).products.length]))
-  const products = Object.values(counts).reduce((sum, n) => sum + n, 0)
 
   return (
     <div className="min-h-screen bg-slate-900">
@@ -96,7 +92,7 @@ export default function CatalogPage() {
           <h2 className="text-2xl font-black tracking-tight text-white md:text-3xl">What&apos;s in the catalog</h2>
           <p className="mt-4 text-base leading-relaxed md:text-lg">
             FoxBuilt&apos;s 2026 office furniture catalog has {PAGES} pages: desking, panels, tables and seating,
-            plus pedestals, accessories and chair mats. Flip through it above. {products} of its products are also
+            plus pedestals, accessories and chair mats. Flip through it above. Many of its products are also
             on our product pages, one page per category, with their model numbers and dimensions. To ask about
             anything in it,{' '}
             <CallLink location="catalog_page" className="font-semibold text-red-400 underline-offset-4 hover:underline">
@@ -133,7 +129,7 @@ export default function CatalogPage() {
         <section className="border-t border-white/10">
           <div className="container mx-auto max-w-5xl px-4 py-12">
             <h2 className="mb-6 text-xl font-bold text-white">Products from the catalog, by category</h2>
-            <CategoryTabs counts={counts} />
+            <CategoryTabs />
           </div>
         </section>
       </main>

@@ -31,8 +31,8 @@ const PRIORITY_PHOTOS = 2
 
 function describe(id: string) {
   const { name, products } = readCategory(id)
-  const title = categoryTitle(name, products.length)
-  const description = categoryDescription(name, products.length, seriesOf(products))
+  const title = categoryTitle(name)
+  const description = categoryDescription(name, seriesOf(products))
   return { name, products, title, description }
 }
 
@@ -53,7 +53,6 @@ const jsonForScript = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u
 export default async function CategoryPage({ params }: Props) {
   const { category } = await params
   const { name, products } = describe(category)
-  const counts = Object.fromEntries(CATEGORY_PAGES.map(id => [id, readCategory(id).products.length]))
   const url = `${SITE}/products/${category}`
 
   // What the page lists, for search engines: each product's name, its card on this page
@@ -106,7 +105,7 @@ export default async function CategoryPage({ params }: Props) {
             </nav>
             <h1 className="mt-2 text-3xl font-black tracking-tight text-white md:text-4xl">{name}</h1>
             <p className="mt-2 max-w-5xl text-base leading-relaxed text-zinc-300">
-              {products.length} {name.toLowerCase()} from our 2026 catalog. We quote every order: tap{' '}
+              {name} from our 2026 catalog, with model numbers and sizes. We quote every order: tap{' '}
               <strong className="text-white">Request pricing</strong> or{' '}
               <CallLink location="category" className="font-semibold text-red-400 underline-offset-4 hover:underline">
                 call (801) 899-9406
@@ -139,7 +138,7 @@ export default async function CategoryPage({ params }: Props) {
         <section className="border-t border-white/10 bg-slate-900">
           <div className="container mx-auto px-4 py-10">
             <p className="mb-6 text-lg font-bold text-white">More from the 2026 catalog</p>
-            <CategoryTabs current={category} counts={counts} />
+            <CategoryTabs current={category} />
             <p className="mt-8 max-w-3xl text-sm leading-relaxed text-zinc-400">
               Every product above is in our{' '}
               <Link href="/catalog" className="text-zinc-200 underline underline-offset-4 hover:text-white">

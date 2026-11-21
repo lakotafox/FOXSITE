@@ -64,19 +64,22 @@ describe('helpers', () => {
 
   test('a category description drops series names until it fits, never the place or the call to action', () => {
     const long = ['A very long series name one', 'A very long series name two', 'A very long series name three']
-    const text = categoryDescription('Modular Benching Systems', 15, long)
+    const text = categoryDescription('Modular Benching Systems', long)
     expect(text.length).toBeLessThanOrEqual(MAX_DESCRIPTION)
-    expect(text.startsWith('Modular Benching Systems in Pleasant Grove, Utah: 15 models')).toBe(true)
+    expect(text.startsWith("Modular Benching Systems in Pleasant Grove, Utah, from FoxBuilt's 2026 catalog")).toBe(true)
+    expect(text).not.toMatch(/\d+ models?\b/)
     expect(text.endsWith('Request pricing.')).toBe(true)
-    expect(categoryDescription('Side Tables', 1)).toContain('1 model from')
-    expect(categoryTitle('Side Tables', 2)).toBe('Side Tables: 2 models | FoxBuilt Utah')
+    expect(categoryDescription('Side Tables')).toBe(
+      "Side Tables in Pleasant Grove, Utah, from FoxBuilt's 2026 catalog, with model numbers and sizes. Request pricing.",
+    )
+    expect(categoryTitle('Side Tables')).toBe('Side Tables | FoxBuilt Utah')
   })
 
   test("every category page's title and description fit in search results", () => {
     const tooLong = CATEGORY_PAGES.flatMap(id => {
       const { name, products } = readCategory(id)
-      const title = categoryTitle(name, products.length)
-      const description = categoryDescription(name, products.length, seriesOf(products))
+      const title = categoryTitle(name)
+      const description = categoryDescription(name, seriesOf(products))
       return [
         ...(title.length > MAX_TITLE ? [`${id} title: ${title.length}`] : []),
         ...(description.length > MAX_DESCRIPTION ? [`${id} description: ${description.length}`] : []),

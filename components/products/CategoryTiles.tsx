@@ -6,7 +6,8 @@ import { readCategory } from '@/lib/catalog-server'
 import { getCategoryNames } from '@/lib/category-names'
 
 // /products' first screen: one big photo tile per group of categories (the header's
-// menus), each with the group's product count and a link to each of its categories. All of
+// menus), each with a link to each of its categories (no product counts: Kyle wants people
+// to browse, not read numbers). All of
 // it is in the first HTML: every category page is linked from here, as plain links.
 //
 // Each tile's photo is a product from one of the group's categories, picked by hand for a
@@ -43,7 +44,6 @@ export default async function CategoryTiles() {
       .map(category => ({
         id: category.id,
         name: names.subcategories[category.id] || category.name,
-        count: data[category.id].products.length,
       }))
     const [photoCategory, photoSlug] = group.photo
     const products: CatalogProduct[] = data[photoCategory]?.products || []
@@ -52,7 +52,6 @@ export default async function CategoryTiles() {
       ...group,
       name: names.groups[group.key] || group.name,
       categories,
-      count: categories.reduce((sum, category) => sum + category.count, 0),
       photo: photo ? { product: photo, category: photoCategory } : null,
     }
   }).filter(tile => tile.categories.length > 0)
@@ -82,22 +81,16 @@ export default async function CategoryTiles() {
               </Link>
             )}
             <div className="flex flex-1 flex-col p-4 sm:p-5">
-              <div className="flex items-baseline justify-between gap-3">
-                <h2 className="text-xl font-black tracking-tight text-white sm:text-2xl">{tile.name}</h2>
-                <p className="shrink-0 text-sm text-zinc-400">
-                  <span className="font-semibold text-zinc-200">{tile.count}</span> products
-                </p>
-              </div>
+              <h2 className="text-xl font-black tracking-tight text-white sm:text-2xl">{tile.name}</h2>
               <ul className="mt-3 grid grid-cols-2 gap-2">
                 {tile.categories.map(category => (
                   <li key={category.id} className="min-w-0">
                     <Link
                       href={`/products/${category.id}`}
                       prefetch={false}
-                      className="flex h-full min-h-[44px] items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm font-medium leading-tight text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                      className="flex h-full min-h-[44px] items-center rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm font-medium leading-tight text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                     >
                       <span className="min-w-0">{category.name}</span>
-                      <span className="shrink-0 text-xs text-zinc-400">{category.count}</span>
                     </Link>
                   </li>
                 ))}
