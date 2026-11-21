@@ -11,7 +11,9 @@
 // - Preview: Netlify adds "X-Robots-Tag: noindex" to every non-production deploy, and each
 //   page's own robots meta must say "index", so the page is indexable once it goes live.
 // - A category page (/products/<category>) must show product cards in its HTML, and its
-//   first catalog photo must load as an image.
+//   first catalog photo must load as an image. So must a hub (/products/office-chairs).
+// - The landing pages are in the sitemap, and each shows its H1, a tel: link and a Request
+//   pricing link in its HTML; / shows its own H1 and the number in its header.
 // - The dealer catalog's PDF and page images (they print list prices) answer with
 //   "X-Robots-Tag: noindex", and catalog photos are cached for a week (config/netlify.toml).
 // Both modes check that /foxbot answers 301 to /; production also checks the old domain.
@@ -31,6 +33,17 @@ const PRICED_FILES = ['/Catalog.pdf', '/catalog-pages/page-006.jpg']
 // A catalog photo, and the Cache-Control config/netlify.toml gives the photos
 const CATALOG_PHOTO = '/images/catalog/classic-laminate-executive-bowfront-desk-with-credenza-claud1000r-640.webp'
 const PHOTO_CACHE = /max-age=604800\b/
+
+// The landing pages, with the H1 each must show in its HTML (scripts/check-build.mjs has
+// the same list)
+const LANDING_PAGES = {
+  '/used-office-furniture': 'Used office furniture in Utah County',
+  '/products/office-chairs': 'Office chairs',
+  '/products/office-desks': 'Office desks',
+  '/products/cubicle-workstations': 'Office cubicles and workstations',
+  '/office-furniture-installation': 'Office furniture delivery and installation from Ogden to Salem',
+}
+const HOME_H1 = 'New and used office furniture in Pleasant Grove, Utah'
 
 const USAGE = 'usage: node scripts/check-live.mjs <origin> [--preview]'
 const args = process.argv.slice(2)
@@ -59,6 +72,9 @@ async function checkPage(loc) {
   }
 
   if (/^\/products\/[a-z-]+\/?$/.test(url.pathname)) problems.push(...await checkCategory(html))
+  const path = url.pathname.replace(/\/+$/, '') || '/'
+  if (LANDING_PAGES[path]) problems.push(...checkLanding(html, LANDING_PAGES[path]))
+  if (path === '/') problems.push(...checkHome(html))
 
   const header = response.headers.get('x-robots-tag') || ''
   const meta = robots(html)
@@ -82,6 +98,30 @@ async function checkCategory(html) {
   const type = response.headers.get('content-type') || ''
   if (response.status !== 200 || !type.startsWith('image/')) return [`${photo} answers ${describe(response)} ${type}, want 200 and an image`]
   return []
+}
+
+// A landing page: its H1, and Call and Request pricing as plain links
+function checkLanding(html, h1) {
+  const problems = []
+  if (!h1sOf(html).includes(h1)) problems.push(`no H1 "${h1}" (H1: ${JSON.stringify(h1sOf(html))})`)
+  const links = tagsNamed(html, 'a').map(tag => attr(tag, 'href'))
+  if (!links.includes('tel:+18018999406')) problems.push('no tel: link')
+  if (!links.includes('#contact')) problems.push('no Request pricing link to #contact')
+  return problems
+}
+
+// The homepage: says what and where in its H1, and shows the number in its header
+function checkHome(html) {
+  const problems = []
+  if (!h1sOf(html).includes(HOME_H1)) problems.push(`no H1 "${HOME_H1}" (H1: ${JSON.stringify(h1sOf(html))})`)
+  const header = (html.match(/<header\b[\s\S]*?<\/header>/) || [''])[0]
+  if (!/href="tel:\+18018999406"[^>]*>\s*\(801\) 899-9406\s*</.test(header)) problems.push('no "(801) 899-9406" as text in the header')
+  return problems
+}
+
+function h1sOf(html) {
+  return (html.match(/<h1\b[^>]*>[\s\S]*?<\/h1\s*>/gi) || [])
+    .map(tag => tag.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim())
 }
 
 async function checkRedirect(from, to) {
@@ -155,7 +195,9 @@ await check(`${origin}/sitemap.xml lists the pages`, async () => {
   if (response.status !== 200) return [`answers ${describe(response)}, want 200`]
   locs = ((await response.text()).match(/<loc>\s*[^<\s]+\s*<\/loc>/g) || [])
     .map(entry => new URL(entry.replace(/<\/?loc>/g, '').trim(), SITE).href)
-  return locs.length ? [] : ['no <loc> entries']
+  if (!locs.length) return ['no <loc> entries']
+  const paths = locs.map(loc => new URL(loc).pathname)
+  return Object.keys(LANDING_PAGES).filter(path => !paths.includes(path)).map(path => `lacks ${path}`)
 })
 for (const loc of locs) {
   await check(new URL(loc).pathname, () => checkPage(loc))

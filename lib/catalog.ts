@@ -103,6 +103,16 @@ export const CATEGORY_PAGES = [
   'side-tables',
 ] as const
 
+// Categories whose page is a landing page with text of its own around the cards, in its own
+// folder (app/products/cubicle-workstations): app/products/[category] skips them. They stay
+// in CATEGORY_PAGES, since their page shows every product just the same.
+export const LANDING_CATEGORIES: readonly string[] = ['cubicle-workstations']
+
+// The hubs under /products that hold several categories, each showing a few products of
+// each (app/products/office-chairs, app/products/office-desks). Not categories: no
+// products file of their own.
+export const HUB_PAGES = ['office-chairs', 'office-desks'] as const
+
 export function categoryById(id: string): Category | undefined {
   return CATEGORIES.find(category => category.id === id)
 }

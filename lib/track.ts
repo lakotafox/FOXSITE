@@ -28,7 +28,10 @@ export function track(event: string, params: EventParams) {
 // Where each phone link is, as GA4 shows it in the event's `location`
 export type CallLocation =
   | 'header' // the round phone button in the top bar
-  | 'hero' // "Call (801) 899-9406" under the big title on /
+  | 'hero' // "Call (801) 899-9406" on a page's first screen: under the big title on /, under
+  //           the heading on /used-office-furniture and the hubs (components/landing)
+  | 'mid' // "Call" halfway down a landing page, after its "whole team" section
+  | 'bottom' // the number and Call button in a landing page's visit block, at the bottom
   | 'catalog' // "Call (801) 899-9406" under the flipbook on /
   | 'about' // the Contact button on Kyle's card on /
   | 'footer' // the number in the footer

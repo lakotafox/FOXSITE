@@ -7,7 +7,7 @@ import ProductCard from '@/components/products/ProductCard'
 import ProductGrid from '@/components/products/ProductGrid'
 import MoreCategories from '@/components/products/MoreCategories'
 import CallLink from '@/components/products/CallLink'
-import { CATEGORY_PAGES, categoryDescription, categoryTitle } from '@/lib/catalog'
+import { CATEGORY_PAGES, LANDING_CATEGORIES, categoryDescription, categoryTitle } from '@/lib/catalog'
 import { readCategory, seriesOf } from '@/lib/catalog-server'
 import { openGraphBase } from '@/lib/site-metadata'
 
@@ -23,7 +23,8 @@ type Props = { params: Promise<{ category: string }> }
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return CATEGORY_PAGES.map(category => ({ category }))
+  // A landing category has a page of its own (LANDING_CATEGORIES in lib/catalog.ts)
+  return CATEGORY_PAGES.filter(category => !LANDING_CATEGORIES.includes(category)).map(category => ({ category }))
 }
 
 // The photos a visitor sees before scrolling (the first row on a phone): they load first

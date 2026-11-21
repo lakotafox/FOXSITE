@@ -171,11 +171,8 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                       className="h-auto w-[120px]"
                     />
                   </Link>
-                  {/* EST 1999 - moved more to the right */}
-                  <div className="flex items-center">
-                    <span className="text-white text-xs font-bold">EST.</span>
-                    <RollingYearCounter year={1999} delay={3} duration={5} className="text-white text-xs font-bold ml-1" />
-                  </div>
+                  {/* Plain text, so it reads 1999 from the first frame */}
+                  <span className="text-white text-xs font-bold">EST. 1999</span>
                 </div>
 
                 {/* Search Bar - Desktop (only show if enabled) */}
@@ -207,9 +204,16 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                   <div className="flex-1"></div>
                 )}
 
-                {/* Action Buttons - Desktop */}
+                {/* Action Buttons - Desktop, with the number as text: most visits are on a desktop */}
                 <div className="flex flex-col items-end gap-2">
                   <div className="flex items-center space-x-2">
+                    <a
+                      href="tel:+18018999406"
+                      onClick={() => trackCall('header')}
+                      className="mr-2 text-xl font-bold text-white hover:text-red-400 whitespace-nowrap transition-colors"
+                    >
+                      (801) 899-9406
+                    </a>
                     <button
                       onClick={() => { trackCall('header'); window.location.href = 'tel:+18018999406' }}
                       className="w-10 h-10 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center justify-center transition-all"
@@ -232,14 +236,15 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                       <Mail className="w-5 h-5" />
                     </button>
                   </div>
-                  <button
-                    onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}
+                  {/* A real link: the flipbook further down on /, the catalog page elsewhere */}
+                  <a
+                    href={isHomePage ? '#catalog' : '/catalog'}
                     className="px-4 py-1.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs tracking-wider rounded flex items-center gap-1.5 transition-all"
                     aria-label="View catalog"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     CATALOG
-                  </button>
+                  </a>
                 </div>
               </>
             )}
@@ -379,14 +384,14 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                         <Mail className="w-5 h-5" />
                       </button>
                     </div>
-                    <button
-                      onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}
+                    <a
+                      href={isHomePage ? '#catalog' : '/catalog'}
                       className="px-3 py-1 bg-orange-500 hover:bg-orange-600 text-white font-bold text-[10px] tracking-wider rounded flex items-center gap-1 transition-all"
                       aria-label="View catalog"
                     >
                       <BookOpen className="w-3 h-3" />
                       CATALOG
-                    </button>
+                    </a>
                   </div>
                 </div>
                 {/* EST 1999 moved to hero title */}
@@ -434,6 +439,7 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                 </button>
                 {activeDropdown === 'desks' && (
                   <div className="absolute top-full left-0 mt-1 bg-slate-700 rounded-md shadow-lg py-2 min-w-[250px] z-50">
+                    <Link href="/products/office-desks" className="block px-4 py-2 font-semibold text-white hover:bg-slate-600 hover:text-red-500">All office desks</Link>
                     {categoryVisibility['executive-desks'] !== false && (
                       <Link href={categoryHref('executive-desks')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{dynamicPageName}</Link>
                     )}
@@ -492,6 +498,7 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                 </button>
                 {activeDropdown === 'seating' && (
                   <div className="absolute top-full left-0 mt-1 bg-slate-700 rounded-md shadow-lg py-2 min-w-[250px] z-50">
+                    <Link href="/products/office-chairs" className="block px-4 py-2 font-semibold text-white hover:bg-slate-600 hover:text-red-500">All office chairs</Link>
                     <Link href={categoryHref('task-chairs')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['task-chairs'] || 'Task Chairs'}</Link>
                     <Link href={categoryHref('executive-chairs')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['executive-chairs'] || 'Executive Chairs'}</Link>
                     <Link href={categoryHref('conference-chairs')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['conference-chairs'] || 'Conference Chairs'}</Link>
@@ -569,9 +576,11 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
 
             </div>
 
-            {/* Empty space on the right for balance */}
+            {/* A plain link, so it is in the first HTML for visitors and search engines */}
             <div className="hidden lg:flex items-center">
-              {/* Removed EST 1999 from here - now below search bar */}
+              <Link href="/used-office-furniture" prefetch={false} className="text-white hover:text-red-500 font-medium whitespace-nowrap transition-colors px-4">
+                Used
+              </Link>
             </div>
           </div>
         </div>
@@ -608,6 +617,16 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
             </Link>
           </div>
           
+          <div className="border-b">
+            <Link
+              href="/used-office-furniture"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-6 py-4 text-lg font-medium hover:bg-gray-50"
+            >
+              Used office furniture
+            </Link>
+          </div>
+
           {/* Desks & Workstations */}
           {categoryVisibility.showDesksWorkstations !== false && (
           <div className="border-b">
@@ -620,6 +639,7 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
             </button>
             {expandedCategory === 'desks' && (
               <div className="bg-gray-50">
+                <Link href="/products/office-desks" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 font-semibold hover:bg-gray-100">All office desks</Link>
                 <Link href={categoryHref('executive-desks')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{dynamicPageName}</Link>
                 <Link href={categoryHref('computer-desks')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['computer-desks'] || 'Computer Desks'}</Link>
                 <Link href={categoryHref('standing-desks')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['standing-desks'] || 'Standing Desks'}</Link>
@@ -662,6 +682,7 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
             </button>
             {expandedCategory === 'seating' && (
               <div className="bg-gray-50">
+                <Link href="/products/office-chairs" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 font-semibold hover:bg-gray-100">All office chairs</Link>
                 <Link href={categoryHref('task-chairs')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['task-chairs'] || 'Task Chairs'}</Link>
                 <Link href={categoryHref('executive-chairs')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['executive-chairs'] || 'Executive Chairs'}</Link>
                 <Link href={categoryHref('conference-chairs')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['conference-chairs'] || 'Conference Chairs'}</Link>

@@ -4,10 +4,13 @@
 //   node scripts/check-build.mjs             every rule
 //   node scripts/check-build.mjs --task 4    only the rules for one task of the Milestone 1 plan
 //   node scripts/check-build.mjs --task catalog   only the rules for the catalog's products
+//   node scripts/check-build.mjs --task pages     only the rules for the landing pages and the homepage's first screen
 //   node scripts/check-build.mjs --verbose   list every problem, not just the first few
 //
-// Each rule names the Milestone 1 task it checks, or "catalog" for the products from the
-// 2026 catalog (their category pages, photos and data); most fail until that work lands,
+// Each rule names the Milestone 1 task it checks, "catalog" for the products from the
+// 2026 catalog (their category pages, photos and data), or "pages" for the landing pages
+// (/used-office-furniture, /office-furniture-installation, the hubs under /products) and the homepage's first screen and
+// lines Kyle hasn't confirmed (acquisition/onsite-fixes.md); most fail until that work lands,
 // and the rest guard against it breaking something. Plain Node 18 with no dependencies, so
 // it could become a postbuild step later. Netlify doesn't run it today.
 
@@ -91,6 +94,44 @@ const MAX_PRIORITY_PHOTOS = 2
 // Where search results cut a title and a description, about.
 const MAX_TITLE = 60
 const MAX_DESCRIPTION = 160
+
+// The landing pages (components/landing): each with the H1 it must show, server-rendered
+// with its text in the first HTML, and linked from / with a plain link.
+const LANDING_PAGES = {
+  '/used-office-furniture': 'Used office furniture in Utah County',
+  '/products/office-chairs': 'Office chairs',
+  '/products/office-desks': 'Office desks',
+  '/products/cubicle-workstations': 'Office cubicles and workstations',
+  '/office-furniture-installation': 'Office furniture delivery and installation from Ogden to Salem',
+}
+const MIN_LANDING_WORDS = 300
+// A hub shows real products, not only links: at least this many product cards
+const MIN_HUB_CARDS = 8
+// The homepage's first screen says what and where (fix 1), under this title (fix 6)
+const HOME_H1 = 'New and used office furniture in Pleasant Grove, Utah'
+const HOME_TITLE = 'New & Used Office Furniture in Pleasant Grove, UT | FoxBuilt'
+// Lines Kyle hasn't confirmed (onsite-fixes.md, fix 3), matched in the public pages' text,
+// titles, descriptions and structured data. When Kyle confirms one, take it off this list.
+const UNCONFIRMED_LINES = [
+  /same[- ]day/i,
+  /throughout Utah/i,
+  /entire Wasatch Front/i,
+  /bulk discounts?/i,
+  /volume pricing/i,
+  /top commercial brands/i,
+  /American-made lines/i,
+  /Handcrafted American/i,
+  /Custom Office Furniture/i,
+  /custom workspace/i,
+  /free(,)? (no-obligation )?quote/i,
+  /"priceRange"/,
+]
+// The area served, as Kyle confirmed on 21 Nov 2026 (lib/site-metadata.ts): any "areaServed"
+// in a public page's structured data must name exactly these. The towns 2 to 2.5 hours out
+// are "call to confirm" on /office-furniture-installation and stay out of the data.
+const AREA_SERVED = ['Weber County, Utah', 'Davis County, Utah', 'Salt Lake County, Utah', 'Utah County, Utah', 'Utah']
+// /products sets its own description, which the products job owns: it still says
+// "delivery across Utah County and Salt Lake County", not listed above for that reason.
 
 // How many problems a failing rule lists without --verbose.
 const MAX_SHOWN = 12
@@ -260,7 +301,8 @@ const rules = [
         [`${CATALOG_CODE} CATEGORY_PAGES`]: categoryPagesInCode(),
         'out/products/<category>.html': categoryPages().map(page => page.category),
         'sitemap.xml': sitemapEntries().map(entry => new URL(entry.loc, SITE).pathname)
-          .filter(path => path.startsWith('/products/')).map(path => path.slice('/products/'.length).replace(/\/$/, '')),
+          .filter(path => path.startsWith('/products/')).map(path => path.slice('/products/'.length).replace(/\/$/, ''))
+          .filter(id => !hubPagesInCode().includes(id)),
       }
       return Object.entries(sources).flatMap(([where, ids]) => [
         ...withProducts.filter(id => !ids.includes(id)).map(id => `${where} lacks ${id}, which has products`),
@@ -382,6 +424,121 @@ const rules = [
           if (value.length > max) problems.push(`${page.name}: ${what} is ${value.length} characters, want ${max} at most`)
         }
       }
+      return problems
+    },
+  },
+  {
+    task: 'pages',
+    title: `/ says what and where in its H1 ("${HOME_H1}"), under the title "${HOME_TITLE}"`,
+    check: () => {
+      const page = pageAt('/')
+      if (!page) return ['/: no page in out/']
+      const problems = []
+      const h1s = headings(page.html)
+      if (h1s.length !== 1 || h1s[0] !== HOME_H1) problems.push(`${page.name}: H1 is ${JSON.stringify(h1s)}`)
+      const title = decode((page.html.match(/<title>([^<]*)<\/title>/) || [])[1] || '')
+      if (title !== HOME_TITLE) problems.push(`${page.name}: title is "${title}"`)
+      if (/<meta\b[^>]*name="keywords"/i.test(page.html)) problems.push(`${page.name}: still has a keywords meta tag`)
+      return problems
+    },
+  },
+  {
+    task: 'pages',
+    title: "/ shows the phone number as text in its header, links Call and Request pricing as plain links, and points every map link at the Google listing",
+    check: () => {
+      const page = pageAt('/')
+      if (!page) return ['/: no page in out/']
+      const problems = []
+      const header = (page.html.match(/<header\b[\s\S]*?<\/header>/) || [''])[0]
+      if (!/<a\b[^>]*href="tel:\+18018999406"[^>]*>\s*\(801\) 899-9406\s*<\/a>/.test(header)) problems.push(`${page.name}: no "(801) 899-9406" tel: link in the header`)
+      const links = tagsNamed(page.html, 'a').map(tag => attr(tag, 'href'))
+      if (!links.includes('#contact')) problems.push(`${page.name}: no plain link to #contact (Request pricing)`)
+      const oldMaps = links.filter(href => /google\.com\/maps\/place/i.test(href))
+      if (oldMaps.length) problems.push(`${page.name}: map links that open an empty map: ${oldMaps.join(', ')}`)
+      return problems
+    },
+  },
+  {
+    task: 'pages',
+    title: 'No public page carries a line Kyle has not confirmed (same day, throughout Utah, bulk discounts, Custom, Handcrafted American, free quote, price level)',
+    check: () => appPages().flatMap(page => {
+      const head = [(page.html.match(/<title>([^<]*)<\/title>/) || [])[1] || '',
+        ...tagsNamed(page.html, 'meta').map(tag => attr(tag, 'content'))].join(' ')
+      const said = [bodyText(page.html), decode(head), ...structuredData(page.html).map(data => JSON.stringify(data))].join(' ')
+      const found = UNCONFIRMED_LINES.map(pattern => (said.match(pattern) || [])[0]).filter(Boolean)
+      return found.length ? [`${page.name}: ${found.map(text => `"${text}"`).join(', ')}`] : []
+    }),
+  },
+  {
+    task: 'pages',
+    title: `The store's details on every public page name the area served (${AREA_SERVED.join('; ')}), and no page names any other`,
+    check: () => appPages().flatMap(page => {
+      const problems = []
+      const found = []
+      const collect = value => {
+        if (Array.isArray(value)) value.forEach(collect)
+        else if (value && typeof value === 'object') {
+          if ('areaServed' in value) found.push({ type: value['@type'], areas: [value.areaServed].flat().map(area => (typeof area === 'string' ? area : area?.name)) })
+          Object.values(value).forEach(collect)
+        }
+      }
+      structuredData(page.html).forEach(collect)
+      for (const { type, areas } of found) {
+        if (JSON.stringify(areas) !== JSON.stringify(AREA_SERVED)) problems.push(`${page.name}: ${type} areaServed is ${JSON.stringify(areas)}`)
+      }
+      if (!found.some(item => item.type === 'FurnitureStore')) problems.push(`${page.name}: the FurnitureStore data has no areaServed`)
+      return problems
+    }),
+  },
+  {
+    task: 'pages',
+    title: `The landing pages (${Object.keys(LANDING_PAGES).join(', ')}) have their H1, ${MIN_LANDING_WORDS}+ words, Call and Request pricing links, breadcrumb and CollectionPage (or Service) data, a sitemap entry and a plain link from /`,
+    check: () => {
+      const home = pageAt('/')
+      const homeLinks = home ? tagsNamed(home.html, 'a').map(tag => pathOf(attr(tag, 'href'))) : []
+      const listed = sitemapEntries().map(entry => new URL(entry.loc, SITE).pathname)
+      return Object.entries(LANDING_PAGES).flatMap(([route, h1]) => {
+        const page = pageAt(route)
+        if (!page) return [`${route}: no page in out/`]
+        const problems = []
+        const h1s = headings(page.html)
+        if (h1s.length !== 1 || h1s[0] !== h1) problems.push(`${page.name}: H1 is ${JSON.stringify(h1s)}, want "${h1}"`)
+        const words = bodyText(page.html).split(' ').filter(Boolean).length
+        if (words < MIN_LANDING_WORDS) problems.push(`${page.name}: ${words} words, want ${MIN_LANDING_WORDS} or more`)
+        const links = tagsNamed(page.html, 'a').map(tag => attr(tag, 'href'))
+        if (!links.includes('tel:+18018999406')) problems.push(`${page.name}: no tel: link`)
+        if (!links.includes('#contact')) problems.push(`${page.name}: no Request pricing link to #contact`)
+        if (!/id="contact"/.test(page.html)) problems.push(`${page.name}: no contact form (id="contact") for Request pricing`)
+        const data = structuredData(page.html)
+        if (!data.some(item => item['@type'] === 'BreadcrumbList')) problems.push(`${page.name}: no BreadcrumbList`)
+        // The delivery page is about a service, so it carries Service data instead
+        const collection = data.find(item => item['@type'] === 'CollectionPage' || item['@type'] === 'Service')
+        if (!collection) problems.push(`${page.name}: no CollectionPage or Service`)
+        else if (collection.url !== SITE + route) problems.push(`${page.name}: ${collection['@type']} url is ${collection.url}`)
+        if (!listed.includes(route)) problems.push(`sitemap.xml lacks ${route}`)
+        if (home && !homeLinks.includes(route)) problems.push(`out/index.html has no plain link to ${route}`)
+        return problems
+      })
+    },
+  },
+  {
+    task: 'pages',
+    title: `Each hub shows real products (${MIN_HUB_CARDS}+ cards from at least two categories); the used page shows none of the catalog's new products`,
+    check: () => {
+      const problems = []
+      for (const hub of hubPagesInCode()) {
+        const page = pageAt(`/products/${hub}`)
+        if (!page) {
+          problems.push(`/products/${hub}: no page in out/`)
+          continue
+        }
+        const cards = (page.html.match(/<article\b/g) || []).length
+        const sections = new Set(productFiles().filter(file => file.products.some(product => product.slug && page.html.includes(`id="${product.slug}"`))).map(file => file.category))
+        if (cards < MIN_HUB_CARDS) problems.push(`${page.name}: ${cards} product cards, want ${MIN_HUB_CARDS} or more`)
+        if (sections.size < 2) problems.push(`${page.name}: products from ${sections.size} categories, want 2 or more`)
+      }
+      const used = pageAt('/used-office-furniture')
+      if (used && /<article\b/.test(used.html)) problems.push(`${used.name}: shows product cards, but the catalog's products are new`)
       return problems
     },
   },
@@ -564,11 +721,19 @@ function categoryPagesInCode() {
   return list ? [...list[1].matchAll(/'([a-z-]+)'/g)].map(match => match[1]) : []
 }
 
-// The category pages the export wrote: out/products/<category>.html.
+// The hubs under /products, which hold several categories (HUB_PAGES in lib/catalog.ts)
+function hubPagesInCode() {
+  const source = readFileSync(join(ROOT, CATALOG_CODE), 'utf8')
+  const list = source.match(/export const HUB_PAGES = \[([\s\S]*?)\]/)
+  return list ? [...list[1].matchAll(/'([a-z-]+)'/g)].map(match => match[1]) : []
+}
+
+// The category pages the export wrote: out/products/<category>.html, hubs aside.
 function categoryPages() {
   return appPages()
     .filter(page => /^\/products\/[a-z-]+$/.test(page.route))
     .map(page => ({ ...page, category: page.route.slice('/products/'.length) }))
+    .filter(page => !hubPagesInCode().includes(page.category))
 }
 
 // The JSON-LD blocks in a page, parsed.
@@ -603,17 +768,17 @@ function escapeRegExp(text) {
 
 // Run the rules.
 
-const USAGE = 'usage: node scripts/check-build.mjs [--task <n|catalog>[,<n|catalog>...]] [--verbose]'
+const USAGE = 'usage: node scripts/check-build.mjs [--task <n|catalog|pages>[,...]] [--verbose]'
 const args = process.argv.slice(2)
 const verbose = args.includes('--verbose')
 const taskAt = args.indexOf('--task')
 const taskList = taskAt === -1 ? null : args[taskAt + 1] || ''
 const unknown = args.filter((arg, i) => arg !== '--verbose' && (taskAt === -1 || (i !== taskAt && i !== taskAt + 1)))
-if (unknown.length || (taskList !== null && !/^(\d+|catalog)(,(\d+|catalog))*$/.test(taskList))) {
+if (unknown.length || (taskList !== null && !/^(\d+|catalog|pages)(,(\d+|catalog|pages))*$/.test(taskList))) {
   console.error(USAGE)
   process.exit(2)
 }
-const tasks = taskList ? taskList.split(',').map(task => (task === 'catalog' ? task : Number(task))) : null
+const tasks = taskList ? taskList.split(',').map(task => (/^\d+$/.test(task) ? Number(task) : task)) : null
 
 const selected = rules.filter(rule => !tasks || tasks.includes(rule.task))
 if (!selected.length) {
@@ -636,7 +801,8 @@ for (const rule of selected) {
   } catch (error) {
     problems = [`could not check: ${error.message}`]
   }
-  console.log(`${problems.length ? 'FAIL' : 'PASS'}  ${rule.task === 'catalog' ? 'Catalog' : `Task ${rule.task}`}  ${rule.title}`)
+  const label = { catalog: 'Catalog', pages: 'Pages' }[rule.task] || `Task ${rule.task}`
+  console.log(`${problems.length ? 'FAIL' : 'PASS'}  ${label}  ${rule.title}`)
   if (!problems.length) continue
   failed.push(rule)
   const shown = verbose ? problems : problems.slice(0, MAX_SHOWN)
@@ -647,10 +813,11 @@ for (const rule of selected) {
 console.log(`\n${selected.length - failed.length} of ${selected.length} rules pass.`)
 if (failed.length) {
   const failedTasks = [...new Set(failed.map(rule => rule.task))]
-  const milestone = failedTasks.filter(task => task !== 'catalog')
+  const milestone = failedTasks.filter(task => typeof task === 'number')
   const parts = []
   if (milestone.length) parts.push(`Milestone 1 ${milestone.length > 1 ? 'tasks' : 'task'} ${milestone.join(', ')}`)
   if (failedTasks.includes('catalog')) parts.push("the catalog's products (--task catalog)")
+  if (failedTasks.includes('pages')) parts.push('the landing pages and the homepage (--task pages)')
   console.log(`Failing rules belong to ${parts.join(' and ')}. One task's rules: node scripts/check-build.mjs --task <n>`)
   process.exit(1)
 }

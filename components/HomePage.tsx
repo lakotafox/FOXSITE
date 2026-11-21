@@ -18,6 +18,7 @@ import ASCIISection from "@/components/sections/ASCIISection"
 import FAQSection from "@/components/sections/FAQSection"
 import Footer from "@/components/sections/Footer"
 import ShowroomDetails from "@/components/sections/ShowroomDetails"
+import ShopByType from "@/components/sections/ShopByType"
 
 export default function HomePage() {
   const [showAddress, setShowAddress] = useState(false)
@@ -163,6 +164,7 @@ export default function HomePage() {
           getImageUrl={getImageUrl}
         />
         <ShowroomDetails />
+        <ShopByType />
         {/* OUR FAVORITES — hidden 2026-08-16, may come back later. Re-enable by uncommenting. */}
         {/* <FeaturedProducts
           featuredProducts={featuredProducts}

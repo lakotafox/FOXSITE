@@ -3,9 +3,15 @@
 import Link from 'next/link'
 import { trackCall } from '@/lib/track'
 
-// The main pages, as plain links that visitors and search engines can follow.
+// The main pages, as plain links that visitors and search engines can follow. They don't
+// prefetch: the footer is on screen at the end of every page, and the visitor rarely follows more than one.
 const pageLinks = [
   { href: '/products', label: 'Products' },
+  { href: '/products/office-desks', label: 'Office desks' },
+  { href: '/products/office-chairs', label: 'Office chairs' },
+  { href: '/products/cubicle-workstations', label: 'Cubicles' },
+  { href: '/used-office-furniture', label: 'Used office furniture' },
+  { href: '/office-furniture-installation', label: 'Where we deliver' },
   { href: '/catalog', label: 'Catalog' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/#contact', label: 'Contact' },
@@ -29,11 +35,12 @@ export default function Footer({ children }: { children?: React.ReactNode }) {
             </a>
           </div>
 
-          {/* Location & Hours */}
+          {/* Location & Hours. The address opens the Google listing (the old place link
+              opened an empty map). */}
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-wide text-zinc-500 mb-3">Showroom</h4>
             <a
-              href="https://www.google.com/maps/place/FoxBuilt+Office"
+              href="https://maps.google.com/?cid=4003627985772109406"
               target="_blank"
               rel="noopener noreferrer"
               className="block text-zinc-400 hover:text-white transition-colors mb-2"
@@ -42,6 +49,9 @@ export default function Footer({ children }: { children?: React.ReactNode }) {
               Pleasant Grove, UT 84062
             </a>
             <p className="text-zinc-500 text-sm mt-2">Mon–Fri: 10am – 5pm</p>
+            <Link href="/office-furniture-installation" prefetch={false} className="block text-zinc-400 hover:text-white text-sm mt-2 transition-colors">
+              We deliver and install from Ogden to Salem
+            </Link>
           </div>
 
           {/* Pages */}
@@ -50,7 +60,7 @@ export default function Footer({ children }: { children?: React.ReactNode }) {
             <ul className="space-y-2">
               {pageLinks.map(link => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-zinc-400 hover:text-white transition-colors">
+                  <Link href={link.href} prefetch={false} className="text-zinc-400 hover:text-white transition-colors">
                     {link.label}
                   </Link>
                 </li>
