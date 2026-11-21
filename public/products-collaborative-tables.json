@@ -412,10 +412,10 @@
         "title": "30\" Round Top Standard Height Table with Metal Round Base",
         "image": "/images/catalog/30in-round-top-standard-height-table-with-metal-round-base-pltrb2328-640.webp",
         "imageSmall": "/images/catalog/30in-round-top-standard-height-table-with-metal-round-base-pltrb2328-320.webp",
-        "imageWidth": 204,
-        "imageHeight": 206,
-        "imageSmallWidth": 204,
-        "imageSmallHeight": 206,
+        "imageWidth": 155,
+        "imageHeight": 178,
+        "imageSmallWidth": 155,
+        "imageSmallHeight": 178,
         "description": "Standard height table with a 30\" round Performance Table Top on a metal round base. Table tops and bases are available in multiple sizes, shapes, and finishes to suit your space.",
         "features": [
           "30\" Round Top (PLT30R)",
@@ -607,6 +607,6 @@
   },
   "productsCrops": {},
   "pageName": "Collaborative Tables",
-  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "lastUpdated": "2026-11-21T12:00:00.000Z",
   "updatedBy": "Catalog import (2026 catalog)"
 }

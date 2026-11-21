@@ -131,10 +131,10 @@
         "title": "Classic Laminate Reception Desk with Glass Transaction Top",
         "image": "/images/catalog/classic-laminate-reception-desk-with-glass-transaction-top-clald1053-640.webp",
         "imageSmall": "/images/catalog/classic-laminate-reception-desk-with-glass-transaction-top-clald1053-320.webp",
-        "imageWidth": 356,
+        "imageWidth": 372,
         "imageHeight": 212,
         "imageSmallWidth": 320,
-        "imageSmallHeight": 191,
+        "imageSmallHeight": 182,
         "description": "A Classic Laminate reception workstation with a glass transaction top with risers (PL169TTGLASS).",
         "features": [
           "Glass transaction top with risers",
@@ -225,6 +225,6 @@
   },
   "productsCrops": {},
   "pageName": "Reception Desks",
-  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "lastUpdated": "2026-11-21T12:00:00.000Z",
   "updatedBy": "Catalog import (2026 catalog)"
 }

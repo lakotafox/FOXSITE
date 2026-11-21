@@ -343,10 +343,10 @@
         "title": "Signature 60\" x 72\" 2-Person Benching Workstation",
         "image": "/images/catalog/signature-60in-x-72in-2-person-benching-workstation-640.webp",
         "imageSmall": "/images/catalog/signature-60in-x-72in-2-person-benching-workstation-320.webp",
-        "imageWidth": 420,
-        "imageHeight": 206,
-        "imageSmallWidth": 320,
-        "imageSmallHeight": 157,
+        "imageWidth": 300,
+        "imageHeight": 204,
+        "imageSmallWidth": 300,
+        "imageSmallHeight": 204,
         "description": "Typical from the catalog's typicals guide listing the components required for proper structure: two PLT3072 desk tops on metal VA legs (PLTVAMETLEG, 2) with two PLTVALEGMOUNT3642 leg mounts and two PLTADJMDB4872 adjustable desk beams.",
         "features": [
           "PLT3072 desk tops (2), 72\"W x 30\"D",
@@ -392,6 +392,6 @@
   },
   "productsCrops": {},
   "pageName": "Modular Benching Systems",
-  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "lastUpdated": "2026-11-21T12:00:00.000Z",
   "updatedBy": "Catalog import (2026 catalog)"
 }

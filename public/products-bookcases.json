@@ -31,9 +31,9 @@
         "title": "Classic Laminate 48\" High Bookcase",
         "image": "/images/catalog/classic-laminate-48in-high-bookcase-pl155-640.webp",
         "imageSmall": "/images/catalog/classic-laminate-48in-high-bookcase-pl155-320.webp",
-        "imageWidth": 222,
-        "imageHeight": 312,
-        "imageSmallWidth": 171,
+        "imageWidth": 213,
+        "imageHeight": 303,
+        "imageSmallWidth": 169,
         "imageSmallHeight": 240,
         "description": "A 48\" high Classic Laminate bookcase with 3 adjustable shelves.",
         "features": [
@@ -54,10 +54,10 @@
         "title": "Classic Laminate 30\" High Bookcase",
         "image": "/images/catalog/classic-laminate-30in-high-bookcase-pl154-640.webp",
         "imageSmall": "/images/catalog/classic-laminate-30in-high-bookcase-pl154-320.webp",
-        "imageWidth": 222,
-        "imageHeight": 216,
-        "imageSmallWidth": 222,
-        "imageSmallHeight": 216,
+        "imageWidth": 212,
+        "imageHeight": 205,
+        "imageSmallWidth": 212,
+        "imageSmallHeight": 205,
         "description": "A 30\" high Classic Laminate bookcase with 1 adjustable shelf.",
         "features": [
           "1 adjustable shelf",
@@ -99,6 +99,6 @@
   },
   "productsCrops": {},
   "pageName": "Bookcases",
-  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "lastUpdated": "2026-11-21T12:00:00.000Z",
   "updatedBy": "Catalog import (2026 catalog)"
 }

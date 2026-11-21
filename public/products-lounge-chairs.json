@@ -389,9 +389,9 @@
         "title": "Konfurb Saron Guest Chair with 4-Prong Base",
         "image": "/images/catalog/konfurb-saron-guest-chair-with-4-prong-base-chk68081-640.webp",
         "imageSmall": "/images/catalog/konfurb-saron-guest-chair-with-4-prong-base-chk68081-320.webp",
-        "imageWidth": 354,
+        "imageWidth": 260,
         "imageHeight": 337,
-        "imageSmallWidth": 252,
+        "imageSmallWidth": 185,
         "imageSmallHeight": 240,
         "description": "The Konfurb Saron bucket lounge chair offers a sleek, contemporary design that combines comfort with style, for lounges, reception areas and collaborative spaces. This version has a 4 Prong Black Aluminum Swivel Tilt Base with Casters and Glides and is stocked in Blue, Gray or Green Fabric.",
         "features": [
@@ -457,6 +457,6 @@
   },
   "productsCrops": {},
   "pageName": "Lounge Chairs",
-  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "lastUpdated": "2026-11-21T12:00:00.000Z",
   "updatedBy": "Catalog import (2026 catalog)"
 }
