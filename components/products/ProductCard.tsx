@@ -8,8 +8,17 @@ export const CARD_IMAGE_SIZES = '(min-width: 1280px) 290px, (min-width: 1024px) 
 // One product on a category page, all in the first HTML: photo, name, model number (or the
 // parts list of a workstation built from parts), dimensions and finish as the catalog
 // prints them, the catalog's description, and a "Request pricing" link to the contact form.
-// There is never a price.
-export default function ProductCard({ product, category }: { product: CatalogProduct; category: string }) {
+// There is never a price. `priority` loads the photo first: for the cards a visitor sees
+// before scrolling.
+export default function ProductCard({
+  product,
+  category,
+  priority = false,
+}: {
+  product: CatalogProduct
+  category: string
+  priority?: boolean
+}) {
   const details = [
     product.model ? { term: 'Model #', value: product.model, mono: true } : null,
     product.parts ? { term: 'Parts', value: product.parts, mono: true } : null,
@@ -26,30 +35,40 @@ export default function ProductCard({ product, category }: { product: CatalogPro
       className="group flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 transition-colors hover:border-white/25"
     >
       <div className="relative aspect-[4/3] bg-white">
+        {/* Never larger than the photo itself: many catalog photos are small, and stretched
+            to the card's width they turn soft. A small one sits in the middle at its own size. */}
         <CatalogImage
           product={product}
           sizes={CARD_IMAGE_SIZES}
-          className="absolute inset-0 h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.02]"
+          priority={priority}
+          className="absolute inset-3 m-auto h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+          style={product.imageWidth && product.imageHeight ? { maxWidth: product.imageWidth, maxHeight: product.imageHeight } : undefined}
         />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         {showSeries && (
-          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">{product.series}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">{product.series}</p>
         )}
         <h2 className="text-lg font-bold leading-snug text-white">{product.title}</h2>
         {details.length > 0 && (
-          <dl className="grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-sm">
+          // minmax(0,1fr) lets the value column shrink to the card, and a long model number
+          // ("PL144OH/44RAILSI/44SLIDESGD(2)") wraps instead of running past the edge
+          <dl className="grid grid-cols-[auto,minmax(0,1fr)] gap-x-3 gap-y-1 text-sm">
             {details.map(detail => (
               <div key={detail.term} className="contents">
-                <dt className="text-zinc-500">{detail.term}</dt>
-                <dd className={detail.mono ? 'break-words font-mono text-[13px] text-zinc-100' : 'text-zinc-200'}>
+                <dt className="text-zinc-400">{detail.term}</dt>
+                <dd
+                  className={`min-w-0 [overflow-wrap:anywhere] ${detail.mono ? 'font-mono text-[13px] text-zinc-100' : 'text-zinc-200'}`}
+                >
                   {detail.value}
                 </dd>
               </div>
             ))}
           </dl>
         )}
-        {product.description && <p className="line-clamp-3 text-sm leading-relaxed text-zinc-400">{product.description}</p>}
+        {product.description && (
+          <p className="line-clamp-2 text-sm leading-relaxed text-zinc-400 sm:line-clamp-3">{product.description}</p>
+        )}
         {(product.features?.length > 0 || product.catalogPage) && (
           <details className="text-sm text-zinc-400">
             <summary className="cursor-pointer select-none text-zinc-300 hover:text-white">More details</summary>
@@ -60,7 +79,7 @@ export default function ProductCard({ product, category }: { product: CatalogPro
                 ))}
               </ul>
             )}
-            {product.catalogPage && <p className="mt-2 text-zinc-500">2026 catalog, page {product.catalogPage}</p>}
+            {product.catalogPage && <p className="mt-2 text-zinc-400">2026 catalog, page {product.catalogPage}</p>}
           </details>
         )}
         <PricingButton

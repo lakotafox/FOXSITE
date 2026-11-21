@@ -186,11 +186,11 @@ export default function ProductsSection({
                 </h2>
                 {product.imageSmall ? (
                   // a catalog product: what buyers search for, as the catalog prints it
-                  <dl className="mt-2 grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-sm">
-                    {product.model && (<><dt className="text-zinc-500">Model #</dt><dd className="break-words font-mono text-[13px] text-zinc-100">{product.model}</dd></>)}
-                    {product.parts && (<><dt className="text-zinc-500">Parts</dt><dd className="line-clamp-2 break-words font-mono text-xs text-zinc-100">{product.parts}</dd></>)}
-                    {product.dimensions && (<><dt className="text-zinc-500">Dimensions</dt><dd className="text-zinc-200">{product.dimensions}</dd></>)}
-                    {product.finish && (<><dt className="text-zinc-500">Finish</dt><dd className="line-clamp-2 text-zinc-200">{product.finish}</dd></>)}
+                  <dl className="mt-2 grid grid-cols-[auto,minmax(0,1fr)] gap-x-3 gap-y-1 text-sm">
+                    {product.model && (<><dt className="text-zinc-400">Model #</dt><dd className="min-w-0 font-mono text-[13px] text-zinc-100 [overflow-wrap:anywhere]">{product.model}</dd></>)}
+                    {product.parts && (<><dt className="text-zinc-400">Parts</dt><dd className="line-clamp-2 min-w-0 font-mono text-xs text-zinc-100 [overflow-wrap:anywhere]">{product.parts}</dd></>)}
+                    {product.dimensions && (<><dt className="text-zinc-400">Dimensions</dt><dd className="min-w-0 text-zinc-200 [overflow-wrap:anywhere]">{product.dimensions}</dd></>)}
+                    {product.finish && (<><dt className="text-zinc-400">Finish</dt><dd className="line-clamp-2 min-w-0 text-zinc-200 [overflow-wrap:anywhere]">{product.finish}</dd></>)}
                   </dl>
                 ) : (
                   <>
