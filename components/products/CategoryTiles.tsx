@@ -100,7 +100,7 @@ export default async function CategoryTiles() {
         ))}
       </ul>
       <p className="mt-6 max-w-3xl text-sm leading-relaxed text-zinc-400">
-        Every product is from our 2026 catalog. We quote every order:{' '}
+        Questions?{' '}
         <CallLink location="category" className="font-semibold text-red-400 underline-offset-4 hover:underline">
           call (801) 899-9406
         </CallLink>

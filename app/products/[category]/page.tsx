@@ -105,7 +105,7 @@ export default async function CategoryPage({ params }: Props) {
             </nav>
             <h1 className="mt-2 text-3xl font-black tracking-tight text-white md:text-4xl">{name}</h1>
             <p className="mt-2 max-w-5xl text-base leading-relaxed text-zinc-300">
-              {name} from our 2026 catalog, with model numbers and sizes. We quote every order: tap{' '}
+              {name} with model numbers and sizes. Tap{' '}
               <strong className="text-white">Request pricing</strong> or{' '}
               <CallLink location="category" className="font-semibold text-red-400 underline-offset-4 hover:underline">
                 call (801) 899-9406
@@ -137,14 +137,10 @@ export default async function CategoryPage({ params }: Props) {
 
         <section className="border-t border-white/10 bg-slate-900">
           <div className="container mx-auto px-4 py-10">
-            <p className="mb-6 text-lg font-bold text-white">More from the 2026 catalog</p>
+            <p className="mb-6 text-lg font-bold text-white">More furniture</p>
             <CategoryTabs current={category} />
             <p className="mt-8 max-w-3xl text-sm leading-relaxed text-zinc-400">
-              Every product above is in our{' '}
-              <Link href="/catalog" className="text-zinc-200 underline underline-offset-4 hover:text-white">
-                2026 catalog
-              </Link>
-              . We quote every order, so there are no prices here. See furniture in person at our showroom, 420 W
+              See furniture in person at our showroom, 420 W
               Industrial Dr, Bldg LL, Pleasant Grove, Utah, open Monday to Friday, 10am to 5pm.
             </p>
           </div>
