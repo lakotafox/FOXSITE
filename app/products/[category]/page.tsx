@@ -5,9 +5,9 @@ import Footer from '@/components/sections/Footer'
 import ContactForm from '@/components/products/ContactForm'
 import ProductCard from '@/components/products/ProductCard'
 import ProductGrid from '@/components/products/ProductGrid'
-import CategoryTabs from '@/components/products/CategoryTabs'
+import MoreCategories from '@/components/products/MoreCategories'
 import CallLink from '@/components/products/CallLink'
-import { CATEGORIES, CATEGORY_PAGES, categoryDescription, categoryTitle } from '@/lib/catalog'
+import { CATEGORY_PAGES, categoryDescription, categoryTitle } from '@/lib/catalog'
 import { readCategory, seriesOf } from '@/lib/catalog-server'
 import { openGraphBase } from '@/lib/site-metadata'
 
@@ -53,7 +53,6 @@ const jsonForScript = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u
 export default async function CategoryPage({ params }: Props) {
   const { category } = await params
   const { name, products } = describe(category)
-  const group = CATEGORIES.find(c => c.id === category)?.group ?? 'Products'
   const url = `${SITE}/products/${category}`
 
   // What the page lists, for search engines: each product's name, its card on this page
@@ -138,10 +137,9 @@ export default async function CategoryPage({ params }: Props) {
 
         <section className="border-t border-white/10 bg-slate-900">
           <div className="container mx-auto px-4 py-10">
-            {/* Only this category's own group, so the page doesn't end on a wall of 25 links;
-                /products has the tiles for every group. */}
-            <p className="mb-4 text-lg font-bold text-white">More in {group}</p>
-            <CategoryTabs current={category} group={group} />
+            {/* Photo cards for the other categories in this group, so browsing loops on
+                instead of ending on a list of links; /products has every group. */}
+            <MoreCategories current={category} />
             <Link
               href="/products"
               prefetch={false}
