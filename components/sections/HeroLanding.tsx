@@ -75,10 +75,11 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
           New and used office furniture in Pleasant Grove, Utah
         </h1>
 
-        {/* Each word links to its page once that page exists; the two services have none yet */}
+        {/* Each word links to its page once that page exists; space planning has none yet */}
         <p className="text-base md:text-2xl font-semibold text-zinc-100 [text-shadow:0_2px_8px_rgba(0,0,0,0.6)]">
           <a href="/products/cubicle-workstations" className="underline decoration-white/40 underline-offset-4 hover:decoration-white">Cubicles</a>
-          {' · '}Space planning{' · '}Delivery and installation
+          {' · '}Space planning{' · '}
+          <a href="/office-furniture-installation" className="underline decoration-white/40 underline-offset-4 hover:decoration-white">Delivery and installation</a>
         </p>
 
         {/* Plain links, so both work before any script loads */}

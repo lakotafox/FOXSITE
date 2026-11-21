@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
 
-// Only answers Kyle has confirmed (onsite-fixes.md, fix 3): no delivery area, no "bulk
+// Only answers Kyle has confirmed (onsite-fixes.md, fix 3): the delivery area as he gave it on 21 Nov 2026, no "bulk
 // discounts" or "volume pricing", no brands line, no "free" or "same day".
 const faqs: { question: string; answer: React.ReactNode }[] = [
   {
@@ -26,7 +26,13 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
   },
   {
     question: 'Do you deliver and set up office furniture?',
-    answer: <>Yes. We deliver and install. Call (801) 899-9406 for your area.</>,
+    answer: (
+      <>
+        Yes. We deliver and install from Ogden to Salem, and in towns up to about 2 to 2.5 hours from Pleasant Grove.
+        See{' '}
+        <Link href="/office-furniture-installation" prefetch={false} className="text-white underline underline-offset-4">where we deliver</Link>.
+      </>
+    ),
   },
   {
     question: 'Can I buy used office furniture near me?',

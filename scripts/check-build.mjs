@@ -9,7 +9,7 @@
 //
 // Each rule names the Milestone 1 task it checks, "catalog" for the products from the
 // 2026 catalog (their category pages, photos and data), or "pages" for the landing pages
-// (/used-office-furniture, the hubs under /products) and the homepage's first screen and
+// (/used-office-furniture, /office-furniture-installation, the hubs under /products) and the homepage's first screen and
 // lines Kyle hasn't confirmed (acquisition/onsite-fixes.md); most fail until that work lands,
 // and the rest guard against it breaking something. Plain Node 18 with no dependencies, so
 // it could become a postbuild step later. Netlify doesn't run it today.
@@ -102,6 +102,7 @@ const LANDING_PAGES = {
   '/products/office-chairs': 'Office chairs',
   '/products/office-desks': 'Office desks',
   '/products/cubicle-workstations': 'Office cubicles and workstations',
+  '/office-furniture-installation': 'Office furniture delivery and installation from Ogden to Salem',
 }
 const MIN_LANDING_WORDS = 300
 // A hub shows real products, not only links: at least this many product cards
@@ -124,8 +125,11 @@ const UNCONFIRMED_LINES = [
   /custom workspace/i,
   /free(,)? (no-obligation )?quote/i,
   /"priceRange"/,
-  /"areaServed"/,
 ]
+// The area served, as Kyle confirmed on 21 Nov 2026 (lib/site-metadata.ts): any "areaServed"
+// in a public page's structured data must name exactly these. The towns 2 to 2.5 hours out
+// are "call to confirm" on /office-furniture-installation and stay out of the data.
+const AREA_SERVED = ['Weber County, Utah', 'Davis County, Utah', 'Salt Lake County, Utah', 'Utah County, Utah', 'Utah']
 // /products sets its own description, which the products job owns: it still says
 // "delivery across Utah County and Salt Lake County", not listed above for that reason.
 
@@ -456,7 +460,7 @@ const rules = [
   },
   {
     task: 'pages',
-    title: 'No public page carries a line Kyle has not confirmed (same day, throughout Utah, bulk discounts, Custom, Handcrafted American, free quote, price level, area served)',
+    title: 'No public page carries a line Kyle has not confirmed (same day, throughout Utah, bulk discounts, Custom, Handcrafted American, free quote, price level)',
     check: () => appPages().flatMap(page => {
       const head = [(page.html.match(/<title>([^<]*)<\/title>/) || [])[1] || '',
         ...tagsNamed(page.html, 'meta').map(tag => attr(tag, 'content'))].join(' ')
@@ -467,7 +471,28 @@ const rules = [
   },
   {
     task: 'pages',
-    title: `The landing pages (${Object.keys(LANDING_PAGES).join(', ')}) have their H1, ${MIN_LANDING_WORDS}+ words, Call and Request pricing links, breadcrumb and CollectionPage data, a sitemap entry and a plain link from /`,
+    title: `The store's details on every public page name the area served (${AREA_SERVED.join('; ')}), and no page names any other`,
+    check: () => appPages().flatMap(page => {
+      const problems = []
+      const found = []
+      const collect = value => {
+        if (Array.isArray(value)) value.forEach(collect)
+        else if (value && typeof value === 'object') {
+          if ('areaServed' in value) found.push({ type: value['@type'], areas: [value.areaServed].flat().map(area => (typeof area === 'string' ? area : area?.name)) })
+          Object.values(value).forEach(collect)
+        }
+      }
+      structuredData(page.html).forEach(collect)
+      for (const { type, areas } of found) {
+        if (JSON.stringify(areas) !== JSON.stringify(AREA_SERVED)) problems.push(`${page.name}: ${type} areaServed is ${JSON.stringify(areas)}`)
+      }
+      if (!found.some(item => item.type === 'FurnitureStore')) problems.push(`${page.name}: the FurnitureStore data has no areaServed`)
+      return problems
+    }),
+  },
+  {
+    task: 'pages',
+    title: `The landing pages (${Object.keys(LANDING_PAGES).join(', ')}) have their H1, ${MIN_LANDING_WORDS}+ words, Call and Request pricing links, breadcrumb and CollectionPage (or Service) data, a sitemap entry and a plain link from /`,
     check: () => {
       const home = pageAt('/')
       const homeLinks = home ? tagsNamed(home.html, 'a').map(tag => pathOf(attr(tag, 'href'))) : []
@@ -486,9 +511,10 @@ const rules = [
         if (!/id="contact"/.test(page.html)) problems.push(`${page.name}: no contact form (id="contact") for Request pricing`)
         const data = structuredData(page.html)
         if (!data.some(item => item['@type'] === 'BreadcrumbList')) problems.push(`${page.name}: no BreadcrumbList`)
-        const collection = data.find(item => item['@type'] === 'CollectionPage')
-        if (!collection) problems.push(`${page.name}: no CollectionPage`)
-        else if (collection.url !== SITE + route) problems.push(`${page.name}: CollectionPage url is ${collection.url}`)
+        // The delivery page is about a service, so it carries Service data instead
+        const collection = data.find(item => item['@type'] === 'CollectionPage' || item['@type'] === 'Service')
+        if (!collection) problems.push(`${page.name}: no CollectionPage or Service`)
+        else if (collection.url !== SITE + route) problems.push(`${page.name}: ${collection['@type']} url is ${collection.url}`)
         if (!listed.includes(route)) problems.push(`sitemap.xml lacks ${route}`)
         if (home && !homeLinks.includes(route)) problems.push(`out/index.html has no plain link to ${route}`)
         return problems

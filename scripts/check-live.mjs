@@ -41,6 +41,7 @@ const LANDING_PAGES = {
   '/products/office-chairs': 'Office chairs',
   '/products/office-desks': 'Office desks',
   '/products/cubicle-workstations': 'Office cubicles and workstations',
+  '/office-furniture-installation': 'Office furniture delivery and installation from Ogden to Salem',
 }
 const HOME_H1 = 'New and used office furniture in Pleasant Grove, Utah'
 

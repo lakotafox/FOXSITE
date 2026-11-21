@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import './globals.css'
 import GoogleAnalytics from './google-analytics'
-import { openGraphBase } from '@/lib/site-metadata'
+import { AREA_SERVED, openGraphBase } from '@/lib/site-metadata'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://foxbuiltstore.com'),
@@ -92,7 +92,9 @@ html {
                   "closes": "17:00"
                 }
               ],
-              // No price level and no area served until Kyle confirms them
+              // No price level until Kyle confirms one. The area served is the four counties
+              // from Ogden to Salem he confirmed on 21 Nov 2026 (lib/site-metadata.ts).
+              "areaServed": AREA_SERVED,
               "foundingDate": "1999",
               // The Google listing for the same store
               "sameAs": ["https://maps.google.com/?cid=4003627985772109406"]

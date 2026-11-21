@@ -11,6 +11,7 @@ const pageLinks = [
   { href: '/products/office-chairs', label: 'Office chairs' },
   { href: '/products/cubicle-workstations', label: 'Cubicles' },
   { href: '/used-office-furniture', label: 'Used office furniture' },
+  { href: '/office-furniture-installation', label: 'Where we deliver' },
   { href: '/catalog', label: 'Catalog' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/#contact', label: 'Contact' },
@@ -48,6 +49,9 @@ export default function Footer({ children }: { children?: React.ReactNode }) {
               Pleasant Grove, UT 84062
             </a>
             <p className="text-zinc-500 text-sm mt-2">Mon–Fri: 10am – 5pm</p>
+            <Link href="/office-furniture-installation" prefetch={false} className="block text-zinc-400 hover:text-white text-sm mt-2 transition-colors">
+              We deliver and install from Ogden to Salem
+            </Link>
           </div>
 
           {/* Pages */}
