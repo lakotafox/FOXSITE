@@ -4,6 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ChevronDown, Maximize, Minimize, ZoomIn, ZoomOut } from 'lucide-react'
 import useEmblaCarousel from 'embla-carousel-react'
 
+// Page-turn and cover sounds are off (Khabe: "the page flip sounds need to go"). This stands
+// in for new Audio(): nothing downloads and nothing plays.
+const silentAudio = (_src?: string) =>
+  ({ play: () => Promise.resolve(), pause: () => {}, currentTime: 0, volume: 0, preload: 'none' }) as unknown as HTMLAudioElement
+
 export default function TurnJSSimple() {
   const [isReady, setIsReady] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
@@ -49,7 +54,7 @@ export default function TurnJSSimple() {
   const initAudioPool = () => {
     if (audioPoolRef.current.length === 0) {
       audioPoolRef.current = pageTurnSounds.map(sound => {
-        const audio = new Audio(sound)
+        const audio = silentAudio(sound)
         audio.volume = 1.0
         audio.preload = 'auto'
         return audio
@@ -57,7 +62,7 @@ export default function TurnJSSimple() {
     }
     // Also pre-load cover sound for mobile
     if (!coverAudioRef.current) {
-      coverAudioRef.current = new Audio('/cover.mp3')
+      coverAudioRef.current = silentAudio('/cover.mp3')
       coverAudioRef.current.volume = 1.0
       coverAudioRef.current.preload = 'auto'
     }
@@ -72,7 +77,7 @@ export default function TurnJSSimple() {
       audio.currentTime = 0
       audio.play().catch(() => {})
     } else {
-      const fallbackAudio = new Audio(pageTurnSounds[randomIndex])
+      const fallbackAudio = silentAudio(pageTurnSounds[randomIndex])
       fallbackAudio.volume = 1.0
       fallbackAudio.play().catch(() => {})
     }
@@ -236,7 +241,7 @@ export default function TurnJSSimple() {
                 coverAudioRef.current.currentTime = 0
                 coverAudioRef.current.play().catch(() => {})
               } else {
-                const coverAudio = new Audio('/cover.mp3')
+                const coverAudio = silentAudio('/cover.mp3')
                 coverAudio.volume = 1.0
                 coverAudio.play().catch(() => {})
               }
@@ -289,7 +294,7 @@ export default function TurnJSSimple() {
             console.log('Cover sound could not play - user interaction may be required')
           })
         } else {
-          const coverAudio = new Audio('/cover.mp3')
+          const coverAudio = silentAudio('/cover.mp3')
           coverAudio.volume = 1.0
           coverAudio.play().catch(() => {
             console.log('Cover sound could not play - user interaction may be required')

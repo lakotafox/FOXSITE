@@ -445,7 +445,7 @@ const rules = [
   },
   {
     task: 'pages',
-    title: "/ shows the phone number as text in its header, links Call and Request pricing as plain links, and points every map link at the Google listing",
+    title: "/ shows the phone number as text in its header, links Call as a plain link, and points every map link at the Google listing",
     check: () => {
       const page = pageAt('/')
       if (!page) return ['/: no page in out/']
@@ -453,7 +453,7 @@ const rules = [
       const header = (page.html.match(/<header\b[\s\S]*?<\/header>/) || [''])[0]
       if (!/<a\b[^>]*href="tel:\+18018999406"[^>]*>\s*\(801\) 899-9406\s*<\/a>/.test(header)) problems.push(`${page.name}: no "(801) 899-9406" tel: link in the header`)
       const links = tagsNamed(page.html, 'a').map(tag => attr(tag, 'href'))
-      if (!links.includes('#contact')) problems.push(`${page.name}: no plain link to #contact (Request pricing)`)
+      // Request pricing on / is the contact form further down; Khabe wanted fewer buttons up top
       const oldMaps = links.filter(href => /google\.com\/maps\/place/i.test(href))
       if (oldMaps.length) problems.push(`${page.name}: map links that open an empty map: ${oldMaps.join(', ')}`)
       return problems
