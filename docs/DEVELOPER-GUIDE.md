@@ -219,6 +219,11 @@ NEXT_PUBLIC_GITHUB_TOKEN=github_pat_xxx
   the server and passed into the client page, `ProductsPageClient.tsx`). Each tile's photo is
   a product picked by slug in `GROUPS`; if that product leaves its file, the category's first
   photo stands in.
+- No product counts anywhere on `/products`, the category pages (intro, pills, title, meta
+  description) or `/catalog`: Kyle wants people to browse, not read numbers.
+- `/products` has no product grid. Old `/products?category=<id>` links go to `/products/<id>`:
+  a 301 per category in `config/netlify.toml` (keep it in step with `CATEGORY_PAGES`; a test
+  checks) and `location.replace` in `ProductsPageClient.tsx`. Unknown ids stay on `/products`.
 - A category page's cards stay server HTML. `ProductGrid` adds, in the browser only, the old
   cards' MagicBento glow (`bento-effects.ts`, loaded on wide screens with a mouse and no
   reduced motion) and `PhotoViewer`, which opens from a card's photo. The photo is a plain
