@@ -43,7 +43,7 @@ export default function ProductsPageClient({ categories }: { categories: React.R
           <h1 className="text-2xl md:text-4xl font-black tracking-tight text-white">
             Office furniture in <span className="whitespace-nowrap">Pleasant Grove, Utah</span>
           </h1>
-          <p className="mt-2 max-w-3xl text-base text-zinc-300">Pick a category to see its products, model numbers and sizes.</p>
+          <p className="mt-2 max-w-3xl text-base text-zinc-300">Pick a category to browse.</p>
         </div>
       </section>
 
