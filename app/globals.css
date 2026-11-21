@@ -138,3 +138,45 @@
     @apply bg-slate-800 text-foreground;
   }
 }
+
+/* A category page's product cards (ProductCard, ProductGrid): the old cards' MagicBento
+   glow, lit by components/products/bento-effects.ts on a wide screen. A ring on the border
+   and a soft light inside, both where the mouse is; nothing while --glow-intensity is 0
+   (always, on a phone). The colour comes from --glow-color on the grid. */
+.bento-card {
+  isolation: isolate;
+  transform-style: preserve-3d;
+}
+.bento-card::before,
+.bento-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--glow-intensity, 0);
+  transition: opacity 0.3s ease;
+}
+.bento-card::before {
+  inset: 0;
+  z-index: 10;
+  padding: 2px;
+  background: radial-gradient(
+    circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(var(--glow-color, 220, 38, 38), 0.9) 0%,
+    rgba(var(--glow-color, 220, 38, 38), 0.5) 20%,
+    rgba(var(--glow-color, 220, 38, 38), 0.15) 40%,
+    transparent 60%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.bento-card::after {
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(var(--glow-color, 220, 38, 38), 0.35) 0%,
+    transparent var(--glow-radius, 250px)
+  );
+}

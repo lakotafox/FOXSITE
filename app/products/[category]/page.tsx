@@ -4,6 +4,7 @@ import SiteHeader from '@/components/sections/SiteHeader'
 import Footer from '@/components/sections/Footer'
 import ContactForm from '@/components/products/ContactForm'
 import ProductCard from '@/components/products/ProductCard'
+import ProductGrid from '@/components/products/ProductGrid'
 import CategoryTabs from '@/components/products/CategoryTabs'
 import CallLink from '@/components/products/CallLink'
 import { CATEGORY_PAGES, categoryDescription, categoryTitle } from '@/lib/catalog'
@@ -116,7 +117,9 @@ export default async function CategoryPage({ params }: Props) {
         </section>
 
         <section aria-label={`${name}: products`} className="container mx-auto px-4 pb-10 pt-5">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {/* The cards are server HTML; ProductGrid adds the old cards' glow on a wide screen
+              and opens a photo in a viewer that swipes through this category's products. */}
+          <ProductGrid category={category} name={name} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((product, index) => (
               <ProductCard
                 key={product.slug || product.id}
@@ -125,7 +128,7 @@ export default async function CategoryPage({ params }: Props) {
                 priority={index < PRIORITY_PHOTOS}
               />
             ))}
-          </div>
+          </ProductGrid>
           {products.length === 0 && (
             <p className="text-center text-zinc-300">
               Ask us about {name.toLowerCase()}: <CallLink location="category" className="text-red-400" />.

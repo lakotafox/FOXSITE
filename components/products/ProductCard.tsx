@@ -9,7 +9,7 @@ export const CARD_IMAGE_SIZES = '(min-width: 1280px) 290px, (min-width: 1024px) 
 // parts list of a workstation built from parts), dimensions and finish as the catalog
 // prints them, the catalog's description, and a "Request pricing" link to the contact form.
 // There is never a price. `priority` loads the photo first: for the cards a visitor sees
-// before scrolling.
+// before scrolling. ProductGrid adds the glow and the photo viewer in the browser.
 export default function ProductCard({
   product,
   category,
@@ -32,9 +32,16 @@ export default function ProductCard({
   return (
     <article
       id={product.slug}
-      className="group flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 transition-colors hover:border-white/25"
+      className="bento-card group relative flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 transition-colors hover:border-white/25"
     >
-      <div className="relative aspect-[4/3] bg-white">
+      {/* A link to the photo itself, so it opens without JavaScript too. ProductGrid opens it
+          in its photo viewer instead, with the category's other products a swipe away. */}
+      <a
+        href={product.image}
+        data-photo=""
+        aria-label={`Larger photo: ${product.title}`}
+        className="relative block aspect-[4/3] cursor-zoom-in bg-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-500"
+      >
         {/* Never larger than the photo itself: many catalog photos are small, and stretched
             to the card's width they turn soft. A small one sits in the middle at its own size. */}
         <CatalogImage
@@ -44,7 +51,7 @@ export default function ProductCard({
           className="absolute inset-3 m-auto h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
           style={product.imageWidth && product.imageHeight ? { maxWidth: product.imageWidth, maxHeight: product.imageHeight } : undefined}
         />
-      </div>
+      </a>
       <div className="flex flex-1 flex-col gap-3 p-5">
         {showSeries && (
           <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">{product.series}</p>
