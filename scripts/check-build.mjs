@@ -3,10 +3,12 @@
 //
 //   node scripts/check-build.mjs             every rule
 //   node scripts/check-build.mjs --task 4    only the rules for one task of the Milestone 1 plan
+//   node scripts/check-build.mjs --task catalog   only the rules for the catalog's products
 //   node scripts/check-build.mjs --verbose   list every problem, not just the first few
 //
-// Each rule names the Milestone 1 task it checks; most fail until that task lands, and the
-// rest guard against that task breaking something. Plain Node 18 with no dependencies, so
+// Each rule names the Milestone 1 task it checks, or "catalog" for the products from the
+// 2026 catalog (their category pages, photos and data); most fail until that work lands,
+// and the rest guard against it breaking something. Plain Node 18 with no dependencies, so
 // it could become a postbuild step later. Netlify doesn't run it today.
 
 import { execFileSync } from 'node:child_process'
@@ -48,8 +50,9 @@ const BRAND_NAMES = [
   'Teknion', 'Tribesigns', 'UPLIFT', 'Walker Edison',
 ]
 
-// Pages that must carry real content in their first HTML (Task 4).
-const CONTENT_PAGES = ['/', '/products', '/gallery']
+// Pages that must carry real content in their first HTML (Task 4, and /catalog since the
+// catalog's products).
+const CONTENT_PAGES = ['/', '/products', '/gallery', '/catalog']
 const MIN_WORDS = 20 // before Task 4 they ship one word: "Loading..."
 
 // What / must show as text in its first HTML (Task 4).
@@ -67,6 +70,19 @@ const NOINDEX_PAGES = ['/search', '/product-detail', '/games']
 const KB = 1024
 const MAX_HERO_BYTES = 800 * KB
 const MAX_HEROES_BYTES = 3 * 1024 * KB
+
+// The catalog's products: lib/catalog.ts names the categories with a page at
+// /products/<category>, public/products-<category>.json holds their products, and
+// public/images/catalog their photos (catalog).
+const CATALOG_CODE = 'lib/catalog.ts'
+const CATALOG_PHOTOS = '/images/catalog/'
+const MAX_CATALOG_PHOTO_AVG = 45 * KB // the 640 px files, on average
+const MAX_CATALOG_PHOTOS_BYTES = 8 * 1024 * KB // every file together
+const MIN_CATEGORY_WORDS = 150 // a category page with even two products has more
+// Kyle doesn't publish prices: no $ amount, no "List" (as in "Total List: $2007" or
+// "List $1935") and no MSRP in product data, page text or structured data.
+const PRICE_WORDS = /\$\s*\d|\bList\b|\bMSRP\b/
+const PRICE_TEXT = 'Request pricing'
 
 // How many problems a failing rule lists without --verbose.
 const MAX_SHOWN = 12
@@ -227,6 +243,122 @@ const rules = [
       return problems
     },
   },
+  {
+    task: 'catalog',
+    title: `Each category with products has a page: ${CATALOG_CODE}, out/ and the sitemap agree with the product files`,
+    check: () => {
+      const withProducts = productFiles().filter(file => file.products.length).map(file => file.category)
+      const sources = {
+        [`${CATALOG_CODE} CATEGORY_PAGES`]: categoryPagesInCode(),
+        'out/products/<category>.html': categoryPages().map(page => page.category),
+        'sitemap.xml': sitemapEntries().map(entry => new URL(entry.loc, SITE).pathname)
+          .filter(path => path.startsWith('/products/')).map(path => path.slice('/products/'.length).replace(/\/$/, '')),
+      }
+      return Object.entries(sources).flatMap(([where, ids]) => [
+        ...withProducts.filter(id => !ids.includes(id)).map(id => `${where} lacks ${id}, which has products`),
+        ...ids.filter(id => !withProducts.includes(id)).map(id => `${where} lists ${id}, which has no products`),
+      ])
+    },
+  },
+  {
+    task: 'catalog',
+    title: `Each category page shows its products in its first HTML: an H1, every product card, ${MIN_CATEGORY_WORDS}+ words`,
+    check: () => categoryPages().flatMap(page => {
+      const products = productFiles().find(file => file.category === page.category)?.products || []
+      const problems = []
+      if (!headings(page.html).some(Boolean)) problems.push(`${page.name}: no H1 with text`)
+      const text = bodyText(page.html)
+      const words = text.split(' ').filter(Boolean).length
+      if (words < MIN_CATEGORY_WORDS) problems.push(`${page.name}: ${words} words, want ${MIN_CATEGORY_WORDS} or more`)
+      const cards = (page.html.match(/<article\b/g) || []).length
+      if (cards !== products.length) problems.push(`${page.name}: ${cards} product cards, but the file has ${products.length} products`)
+      const missing = products.filter(product => !text.includes(product.title) || (product.model && !text.includes(product.model)))
+      if (missing.length) problems.push(`${page.name}: no name or model number for ${missing.map(product => product.title).join('; ')}`)
+      return problems
+    }),
+  },
+  {
+    task: 'catalog',
+    title: `No price anywhere: every product's price is "${PRICE_TEXT}", and no $ amount, "List" or "MSRP" in product data, page text or structured data`,
+    check: () => [
+      ...productFiles().flatMap(file => file.products.flatMap(product => {
+        const problems = []
+        if (product.price !== PRICE_TEXT) problems.push(`${file.name}: "${product.title}" has price "${product.price}"`)
+        const found = JSON.stringify(product).match(PRICE_WORDS)
+        if (found) problems.push(`${file.name}: "${product.title}" holds "${found[0]}"`)
+        return problems
+      })),
+      ...appPages().flatMap(page => {
+        const said = [bodyText(page.html), ...structuredData(page.html).map(data => JSON.stringify(data))].join(' ')
+        const found = said.match(new RegExp(PRICE_WORDS.source, 'g'))
+        return found ? [`${page.name}: ${[...new Set(found)].map(match => `"${match}"`).join(', ')}`] : []
+      }),
+    ],
+  },
+  {
+    task: 'catalog',
+    title: `Catalog photos load light: each one shown exists, with width, height, loading="lazy", decoding="async" and a srcset; the 640 px files average under ${MAX_CATALOG_PHOTO_AVG / KB} KB`,
+    check: () => {
+      const problems = []
+      const seen = new Set()
+      for (const page of appPages()) {
+        for (const tag of tagsNamed(page.html, 'img').filter(tag => attr(tag, 'src').startsWith(CATALOG_PHOTOS))) {
+          const src = attr(tag, 'src')
+          if (seen.has(src + page.name)) continue
+          seen.add(src + page.name)
+          const lacks = ['width', 'height', 'srcset', 'alt'].filter(name => !attr(tag, name))
+          if (attr(tag, 'loading') !== 'lazy') lacks.push('loading="lazy"')
+          if (attr(tag, 'decoding') !== 'async') lacks.push('decoding="async"')
+          if (lacks.length) problems.push(`${page.name}: ${src} has no ${lacks.join(', ')}`)
+          if (!existsSync(join(OUT, decodeURI(src)))) problems.push(`${page.name}: ${src} is missing from out/`)
+        }
+      }
+      const dir = join(OUT, CATALOG_PHOTOS)
+      const files = existsSync(dir) ? readdirSync(dir) : []
+      const sizes = files.map(name => ({ name, bytes: statSync(join(dir, name)).size }))
+      const large = sizes.filter(file => file.name.endsWith('-640.webp'))
+      const average = large.reduce((sum, file) => sum + file.bytes, 0) / Math.max(1, large.length)
+      if (average > MAX_CATALOG_PHOTO_AVG) problems.push(`the ${large.length} 640 px photos average ${(average / KB).toFixed(1)} KB`)
+      const total = sizes.reduce((sum, file) => sum + file.bytes, 0)
+      if (total > MAX_CATALOG_PHOTOS_BYTES) problems.push(`all ${files.length} photos together: ${(total / KB / KB).toFixed(1)} MB`)
+      return problems
+    },
+  },
+  {
+    task: 'catalog',
+    title: 'Category pages tell search engines what they list, with no brand, offer or price, under a title and description of their own',
+    check: () => {
+      const pages = categoryPages()
+      const problems = []
+      for (const page of pages) {
+        const data = structuredData(page.html)
+        const list = data.find(item => item['@type'] === 'ItemList')
+        if (!data.some(item => item['@type'] === 'BreadcrumbList')) problems.push(`${page.name}: no BreadcrumbList`)
+        if (!list) {
+          problems.push(`${page.name}: no ItemList`)
+          continue
+        }
+        const products = productFiles().find(file => file.category === page.category)?.products || []
+        const items = (list.itemListElement || []).map(element => element.item || {})
+        if (items.length !== products.length) problems.push(`${page.name}: the ItemList has ${items.length} items for ${products.length} products`)
+        const bad = items.filter(item => item['@type'] !== 'Product' || !item.name || !String(item.image || '').startsWith(`${SITE}${CATALOG_PHOTOS}`))
+        if (bad.length) problems.push(`${page.name}: ${bad.length} ItemList items without @type Product, a name or a catalog photo`)
+        const claims = JSON.stringify(list).match(/"(brand|offers|price|priceCurrency|aggregateRating|review)"/g)
+        if (claims) problems.push(`${page.name}: the ItemList says ${[...new Set(claims)].join(', ')}`)
+      }
+      for (const [what, read] of [['title', page => (page.html.match(/<title>([^<]*)<\/title>/) || [])[1] || ''],
+        ['description', page => tagsNamed(page.html, 'meta').filter(tag => attr(tag, 'name') === 'description').map(tag => attr(tag, 'content'))[0] || '']]) {
+        const seen = new Map()
+        for (const page of pages) {
+          const value = read(page)
+          if (!value) problems.push(`${page.name}: no ${what}`)
+          else if (seen.has(value)) problems.push(`${page.name}: same ${what} as ${seen.get(value)}`)
+          else seen.set(value, page.name)
+        }
+      }
+      return problems
+    },
+  },
 ]
 
 // Every file git would commit: tracked files plus new ones that aren't ignored, so
@@ -382,6 +514,48 @@ function sitemapEntries() {
   }))
 }
 
+// The products of each category file in out/ (copied from public/products-<category>.json),
+// under whatever key the editor wrote them.
+let productCache
+function productFiles() {
+  productCache ??= readdirSync(OUT)
+    .filter(name => /^products-[a-z-]+\.json$/.test(name))
+    .map(name => {
+      const data = JSON.parse(readFileSync(join(OUT, name), 'utf8'))
+      return {
+        name: `out/${name}`,
+        category: name.slice('products-'.length, -'.json'.length),
+        products: Object.values(data.products || {}).flat(),
+      }
+    })
+  return productCache
+}
+
+// The categories lib/catalog.ts gives a page (CATEGORY_PAGES).
+function categoryPagesInCode() {
+  const source = readFileSync(join(ROOT, CATALOG_CODE), 'utf8')
+  const list = source.match(/export const CATEGORY_PAGES = \[([\s\S]*?)\]/)
+  return list ? [...list[1].matchAll(/'([a-z-]+)'/g)].map(match => match[1]) : []
+}
+
+// The category pages the export wrote: out/products/<category>.html.
+function categoryPages() {
+  return appPages()
+    .filter(page => /^\/products\/[a-z-]+$/.test(page.route))
+    .map(page => ({ ...page, category: page.route.slice('/products/'.length) }))
+}
+
+// The JSON-LD blocks in a page, parsed.
+function structuredData(html) {
+  return (html.match(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g) || []).flatMap(block => {
+    try {
+      return [JSON.parse(block.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, ''))]
+    } catch {
+      return [{ '@type': 'unreadable JSON-LD' }]
+    }
+  })
+}
+
 // https://foxbuiltstore.com and https://foxbuiltstore.com/ name the same page.
 function normalUrl(url) {
   const parsed = new URL(url, SITE)
@@ -394,17 +568,17 @@ function escapeRegExp(text) {
 
 // Run the rules.
 
-const USAGE = 'usage: node scripts/check-build.mjs [--task <n>[,<n>...]] [--verbose]'
+const USAGE = 'usage: node scripts/check-build.mjs [--task <n|catalog>[,<n|catalog>...]] [--verbose]'
 const args = process.argv.slice(2)
 const verbose = args.includes('--verbose')
 const taskAt = args.indexOf('--task')
 const taskList = taskAt === -1 ? null : args[taskAt + 1] || ''
 const unknown = args.filter((arg, i) => arg !== '--verbose' && (taskAt === -1 || (i !== taskAt && i !== taskAt + 1)))
-if (unknown.length || (taskList !== null && !/^\d+(,\d+)*$/.test(taskList))) {
+if (unknown.length || (taskList !== null && !/^(\d+|catalog)(,(\d+|catalog))*$/.test(taskList))) {
   console.error(USAGE)
   process.exit(2)
 }
-const tasks = taskList ? taskList.split(',').map(Number) : null
+const tasks = taskList ? taskList.split(',').map(task => (task === 'catalog' ? task : Number(task))) : null
 
 const selected = rules.filter(rule => !tasks || tasks.includes(rule.task))
 if (!selected.length) {
@@ -427,7 +601,7 @@ for (const rule of selected) {
   } catch (error) {
     problems = [`could not check: ${error.message}`]
   }
-  console.log(`${problems.length ? 'FAIL' : 'PASS'}  Task ${rule.task}  ${rule.title}`)
+  console.log(`${problems.length ? 'FAIL' : 'PASS'}  ${rule.task === 'catalog' ? 'Catalog' : `Task ${rule.task}`}  ${rule.title}`)
   if (!problems.length) continue
   failed.push(rule)
   const shown = verbose ? problems : problems.slice(0, MAX_SHOWN)
@@ -438,7 +612,10 @@ for (const rule of selected) {
 console.log(`\n${selected.length - failed.length} of ${selected.length} rules pass.`)
 if (failed.length) {
   const failedTasks = [...new Set(failed.map(rule => rule.task))]
-  const which = failedTasks.length > 1 ? 'tasks' : 'task'
-  console.log(`Failing rules belong to Milestone 1 ${which} ${failedTasks.join(', ')}. One task's rules: node scripts/check-build.mjs --task <n>`)
+  const milestone = failedTasks.filter(task => task !== 'catalog')
+  const parts = []
+  if (milestone.length) parts.push(`Milestone 1 ${milestone.length > 1 ? 'tasks' : 'task'} ${milestone.join(', ')}`)
+  if (failedTasks.includes('catalog')) parts.push("the catalog's products (--task catalog)")
+  console.log(`Failing rules belong to ${parts.join(' and ')}. One task's rules: node scripts/check-build.mjs --task <n>`)
   process.exit(1)
 }

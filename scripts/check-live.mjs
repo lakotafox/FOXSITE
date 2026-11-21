@@ -10,6 +10,8 @@
 // - Production: no page says noindex, in its X-Robots-Tag header or its robots meta.
 // - Preview: Netlify adds "X-Robots-Tag: noindex" to every non-production deploy, and each
 //   page's own robots meta must say "index", so the page is indexable once it goes live.
+// - A category page (/products/<category>) must show product cards in its HTML, and its
+//   first catalog photo must load as an image.
 // Both modes check that /foxbot answers 301 to /; production also checks the old domain.
 // Plain Node 18 (its built-in fetch), no dependencies.
 
@@ -48,6 +50,8 @@ async function checkPage(loc) {
     problems.push(`canonical is ${canonicals[0]}, want ${loc}`)
   }
 
+  if (/^\/products\/[a-z-]+\/?$/.test(url.pathname)) problems.push(...await checkCategory(html))
+
   const header = response.headers.get('x-robots-tag') || ''
   const meta = robots(html)
   if (preview) {
@@ -58,6 +62,18 @@ async function checkPage(loc) {
     if (/noindex/i.test(meta)) problems.push(`robots meta is "${meta}"`)
   }
   return problems
+}
+
+// A category page: its product cards are in the HTML, and its first photo loads.
+async function checkCategory(html) {
+  const cards = (html.match(/<article\b/g) || []).length
+  if (!cards) return ['no product cards in the HTML']
+  const photo = tagsNamed(html, 'img').map(tag => attr(tag, 'src')).find(src => src.startsWith('/images/catalog/'))
+  if (!photo) return [`${cards} product cards, but no catalog photo`]
+  const response = await get(origin + photo)
+  const type = response.headers.get('content-type') || ''
+  if (response.status !== 200 || !type.startsWith('image/')) return [`${photo} answers ${describe(response)} ${type}, want 200 and an image`]
+  return []
 }
 
 async function checkRedirect(from, to) {
