@@ -83,6 +83,12 @@ const MIN_CATEGORY_WORDS = 150 // a category page with even two products has mor
 // "List $1935") and no MSRP in product data, page text or structured data.
 const PRICE_WORDS = /\$\s*\d|\bList\b|\bMSRP\b/
 const PRICE_TEXT = 'Request pricing'
+// The first photos on a category page load first (loading="eager", fetchpriority="high"); a
+// page may have at most this many, and every other catalog photo is lazy.
+const MAX_PRIORITY_PHOTOS = 2
+// Where search results cut a title and a description, about.
+const MAX_TITLE = 60
+const MAX_DESCRIPTION = 160
 
 // How many problems a failing rule lists without --verbose.
 const MAX_SHOWN = 12
@@ -297,17 +303,21 @@ const rules = [
   },
   {
     task: 'catalog',
-    title: `Catalog photos load light: each one shown exists, with width, height, loading="lazy", decoding="async" and a srcset; the 640 px files average under ${MAX_CATALOG_PHOTO_AVG / KB} KB`,
+    title: `Catalog photos load light: each one shown exists, with width, height, decoding="async" and a srcset, and is loading="lazy" except the first ${MAX_PRIORITY_PHOTOS} on a page (loading="eager", fetchpriority="high"); the 640 px files average under ${MAX_CATALOG_PHOTO_AVG / KB} KB`,
     check: () => {
       const problems = []
       const seen = new Set()
       for (const page of appPages()) {
-        for (const tag of tagsNamed(page.html, 'img').filter(tag => attr(tag, 'src').startsWith(CATALOG_PHOTOS))) {
+        const photos = tagsNamed(page.html, 'img').filter(tag => attr(tag, 'src').startsWith(CATALOG_PHOTOS))
+        for (const [index, tag] of photos.entries()) {
           const src = attr(tag, 'src')
           if (seen.has(src + page.name)) continue
           seen.add(src + page.name)
           const lacks = ['width', 'height', 'srcset', 'alt'].filter(name => !attr(tag, name))
-          if (attr(tag, 'loading') !== 'lazy') lacks.push('loading="lazy"')
+          const eager = attr(tag, 'loading') === 'eager' && attr(tag, 'fetchpriority') === 'high'
+          if (attr(tag, 'loading') !== 'lazy' && !(eager && index < MAX_PRIORITY_PHOTOS)) {
+            lacks.push(index < MAX_PRIORITY_PHOTOS ? 'loading="lazy" (or loading="eager" with fetchpriority="high")' : 'loading="lazy"')
+          }
           if (attr(tag, 'decoding') !== 'async') lacks.push('decoding="async"')
           if (lacks.length) problems.push(`${page.name}: ${src} has no ${lacks.join(', ')}`)
           if (!existsSync(join(OUT, decodeURI(src)))) problems.push(`${page.name}: ${src} is missing from out/`)
@@ -326,7 +336,7 @@ const rules = [
   },
   {
     task: 'catalog',
-    title: 'Category pages tell search engines what they list, with no brand, offer or price, under a title and description of their own',
+    title: `Category pages tell search engines what they list (plain list entries, not Products), with no brand, offer or price, under a title (${MAX_TITLE} characters at most) and description (${MAX_DESCRIPTION} at most) of their own`,
     check: () => {
       const pages = categoryPages()
       const problems = []
@@ -339,21 +349,27 @@ const rules = [
           continue
         }
         const products = productFiles().find(file => file.category === page.category)?.products || []
-        const items = (list.itemListElement || []).map(element => element.item || {})
+        const items = list.itemListElement || []
         if (items.length !== products.length) problems.push(`${page.name}: the ItemList has ${items.length} items for ${products.length} products`)
-        const bad = items.filter(item => item['@type'] !== 'Product' || !item.name || !String(item.image || '').startsWith(`${SITE}${CATALOG_PHOTOS}`))
-        if (bad.length) problems.push(`${page.name}: ${bad.length} ItemList items without @type Product, a name or a catalog photo`)
-        const claims = JSON.stringify(list).match(/"(brand|offers|price|priceCurrency|aggregateRating|review)"/g)
+        // A Product needs an offer (a price), a review or a rating for Google, and these pages
+        // have none by design, so each product is a plain ListItem: name, its card's URL, photo.
+        const pageUrl = `${SITE}${page.route}#`
+        const bad = items.filter(item => item['@type'] !== 'ListItem' || item.item || !item.name
+          || !String(item.url || '').startsWith(pageUrl) || !String(item.image || '').startsWith(`${SITE}${CATALOG_PHOTOS}`))
+        if (bad.length) problems.push(`${page.name}: ${bad.length} ItemList entries that aren't a plain ListItem with a name, a ${pageUrl}<card> URL and a catalog photo`)
+        const claims = JSON.stringify(list).match(/"(Product|brand|offers|price|priceCurrency|aggregateRating|review)"/g)
         if (claims) problems.push(`${page.name}: the ItemList says ${[...new Set(claims)].join(', ')}`)
       }
       for (const [what, read] of [['title', page => (page.html.match(/<title>([^<]*)<\/title>/) || [])[1] || ''],
         ['description', page => tagsNamed(page.html, 'meta').filter(tag => attr(tag, 'name') === 'description').map(tag => attr(tag, 'content'))[0] || '']]) {
         const seen = new Map()
+        const max = what === 'title' ? MAX_TITLE : MAX_DESCRIPTION
         for (const page of pages) {
-          const value = read(page)
+          const value = decode(read(page))
           if (!value) problems.push(`${page.name}: no ${what}`)
           else if (seen.has(value)) problems.push(`${page.name}: same ${what} as ${seen.get(value)}`)
           else seen.set(value, page.name)
+          if (value.length > max) problems.push(`${page.name}: ${what} is ${value.length} characters, want ${max} at most`)
         }
       }
       return problems

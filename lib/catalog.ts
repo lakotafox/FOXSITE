@@ -134,6 +134,35 @@ export function imageAlt(product: Pick<CatalogProduct, 'title' | 'finish'>): str
   return product.finish ? `${product.title}, ${product.finish}` : product.title
 }
 
+// "a", "a and b", "a, b and c"
+export function listWords(words: string[]): string {
+  if (words.length < 2) return words.join('')
+  return `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`
+}
+
+// A category page's title and description for search results. Google cuts a title at about
+// 60 characters and a description at about 155-160, so the place and the call to action come
+// first and the series names go only as far as they fit.
+export const MAX_TITLE = 60
+export const MAX_DESCRIPTION = 155
+
+export function categoryTitle(name: string, count: number): string {
+  return `${name}: ${count} ${count === 1 ? 'model' : 'models'} | FoxBuilt Utah`
+}
+
+export function categoryDescription(name: string, count: number, series: string[] = []): string {
+  const models = `${count} ${count === 1 ? 'model' : 'models'}`
+  const write = (some: string[]) =>
+    `${name} in Pleasant Grove, Utah: ${models} from FoxBuilt's 2026 catalog` +
+    (some.length ? `, including ${listWords(some)}` : '') +
+    ', with model numbers and sizes. Request pricing.'
+  for (let n = series.length; n > 0; n--) {
+    const text = write(series.slice(0, n))
+    if (text.length <= MAX_DESCRIPTION) return text
+  }
+  return write([])
+}
+
 // What the GA4 pricing_request event names the product by
 export function productId(product: Pick<CatalogProduct, 'model' | 'slug' | 'id'>): string {
   return product.model || product.slug || String(product.id)

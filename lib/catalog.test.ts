@@ -7,13 +7,19 @@ import { fileURLToPath } from 'node:url'
 import {
   CATEGORIES,
   CATEGORY_PAGES,
+  MAX_DESCRIPTION,
+  MAX_TITLE,
+  categoryDescription,
   categoryHref,
+  categoryTitle,
   imageAlt,
+  listWords,
   productLabel,
   productsOf,
   type CatalogProduct,
   type CategoryFile,
 } from './catalog'
+import { readCategory, seriesOf } from './catalog-server'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const PUBLIC = join(ROOT, 'public')
@@ -48,6 +54,36 @@ describe('helpers', () => {
     expect(imageAlt({ title: 'Apex Mid Back Executive Chair', finish: 'Black' })).toBe('Apex Mid Back Executive Chair, Black')
     expect(imageAlt({ title: 'Webb Panel System', finish: '' })).toBe('Webb Panel System')
   })
+
+  test('listWords joins names the way a sentence does', () => {
+    expect(listWords([])).toBe('')
+    expect(listWords(['Elements'])).toBe('Elements')
+    expect(listWords(['Classic Laminate', 'Elements'])).toBe('Classic Laminate and Elements')
+    expect(listWords(['Classic Laminate', 'Elements', 'Encore'])).toBe('Classic Laminate, Elements and Encore')
+  })
+
+  test('a category description drops series names until it fits, never the place or the call to action', () => {
+    const long = ['A very long series name one', 'A very long series name two', 'A very long series name three']
+    const text = categoryDescription('Modular Benching Systems', 15, long)
+    expect(text.length).toBeLessThanOrEqual(MAX_DESCRIPTION)
+    expect(text.startsWith('Modular Benching Systems in Pleasant Grove, Utah: 15 models')).toBe(true)
+    expect(text.endsWith('Request pricing.')).toBe(true)
+    expect(categoryDescription('Side Tables', 1)).toContain('1 model from')
+    expect(categoryTitle('Side Tables', 2)).toBe('Side Tables: 2 models | FoxBuilt Utah')
+  })
+
+  test("every category page's title and description fit in search results", () => {
+    const tooLong = CATEGORY_PAGES.flatMap(id => {
+      const { name, products } = readCategory(id)
+      const title = categoryTitle(name, products.length)
+      const description = categoryDescription(name, products.length, seriesOf(products))
+      return [
+        ...(title.length > MAX_TITLE ? [`${id} title: ${title.length}`] : []),
+        ...(description.length > MAX_DESCRIPTION ? [`${id} description: ${description.length}`] : []),
+      ]
+    })
+    expect(tooLong).toEqual([])
+  })
 })
 
 describe('product files', () => {
@@ -81,6 +117,13 @@ describe('product files', () => {
     expect(missing).toEqual([])
     const unsized = all.filter(({ product }) => product.imageSmall && !(product.imageWidth && product.imageHeight))
     expect(unsized.map(({ product }) => product.title)).toEqual([])
+  })
+
+  test('every photo in public/images/catalog belongs to a product (none left behind by a removed one)', () => {
+    const used = new Set(all.flatMap(({ product }) => [product.image, product.imageSmall].filter(Boolean)))
+    const dir = join(PUBLIC, 'images', 'catalog')
+    const orphans = readdirSync(dir).map(name => `/images/catalog/${name}`).filter(src => !used.has(src))
+    expect(orphans).toEqual([])
   })
 
   test('slugs and ids are unique', () => {

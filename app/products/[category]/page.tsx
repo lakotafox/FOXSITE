@@ -6,8 +6,8 @@ import ContactForm from '@/components/products/ContactForm'
 import ProductCard from '@/components/products/ProductCard'
 import CategoryTabs from '@/components/products/CategoryTabs'
 import CallLink from '@/components/products/CallLink'
-import { CATEGORY_PAGES } from '@/lib/catalog'
-import { listWords, readCategory, seriesOf } from '@/lib/catalog-server'
+import { CATEGORY_PAGES, categoryDescription, categoryTitle } from '@/lib/catalog'
+import { readCategory, seriesOf } from '@/lib/catalog-server'
 import { openGraphBase } from '@/lib/site-metadata'
 
 // One page per category with products, built from public/products-<category>.json, with
@@ -25,16 +25,13 @@ export function generateStaticParams() {
   return CATEGORY_PAGES.map(category => ({ category }))
 }
 
+// The photos a visitor sees before scrolling (the first row on a phone): they load first
+const PRIORITY_PHOTOS = 2
+
 function describe(id: string) {
   const { name, products } = readCategory(id)
-  const series = seriesOf(products)
-  const count = products.length
-  const models = `${count} ${count === 1 ? 'model' : 'models'}`
-  const title = `${name}: ${models} | FoxBuilt Office Furniture, Utah`
-  const description =
-    `${name} from FoxBuilt's 2026 office furniture catalog: ${models}` +
-    (series.length ? `, including ${listWords(series)}` : '') +
-    `, with model numbers and dimensions. Ask FoxBuilt in Pleasant Grove, Utah for pricing.`
+  const title = categoryTitle(name, products.length)
+  const description = categoryDescription(name, products.length, seriesOf(products))
   return { name, products, title, description }
 }
 
@@ -58,9 +55,11 @@ export default async function CategoryPage({ params }: Props) {
   const counts = Object.fromEntries(CATEGORY_PAGES.map(id => [id, readCategory(id).products.length]))
   const url = `${SITE}/products/${category}`
 
-  // What the page lists, for search engines: each product's name, photo and model number.
-  // No brand, no offer and no price: the catalog's prices are list prices Kyle doesn't
-  // publish, and every order is quoted.
+  // What the page lists, for search engines: each product's name, its card on this page
+  // (#slug) and its photo, as plain list entries. Not Product items: Google wants a Product
+  // to carry an offer (a price), a review or a rating, and this page has none of them, by
+  // design: the catalog's prices are list prices Kyle doesn't publish, and every order is
+  // quoted. Don't add offers, prices or ratings to quiet a Search Console warning.
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -70,12 +69,9 @@ export default async function CategoryPage({ params }: Props) {
     itemListElement: products.map((product, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      item: {
-        '@type': 'Product',
-        name: product.title,
-        image: `${SITE}${product.image}`,
-        ...(product.model && !product.model.includes(',') ? { sku: product.model } : {}),
-      },
+      name: product.title,
+      url: `${url}#${product.slug || product.id}`,
+      image: `${SITE}${product.image}`,
     })),
   }
   const breadcrumbs = {
@@ -95,8 +91,9 @@ export default async function CategoryPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(breadcrumbs) }} />
 
       <main className="pt-16 md:pt-[152px]">
+        {/* Kept short, so the first products and their Request pricing show without scrolling */}
         <section className="border-b border-white/10 bg-slate-900">
-          <div className="container mx-auto px-4 py-8 md:py-10">
+          <div className="container mx-auto px-4 py-4 md:py-6">
             <nav aria-label="Breadcrumb" className="text-sm text-zinc-400">
               <ol className="flex flex-wrap items-center gap-1.5">
                 <li><Link href="/" className="hover:text-white">Home</Link></li>
@@ -106,24 +103,27 @@ export default async function CategoryPage({ params }: Props) {
                 <li aria-current="page" className="text-zinc-200">{name}</li>
               </ol>
             </nav>
-            <h1 className="mt-4 text-3xl font-black tracking-tight text-white md:text-5xl">{name}</h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-300 md:text-lg">
-              {products.length} {name.toLowerCase()} from FoxBuilt&apos;s 2026 office furniture catalog, each with its
-              model number and dimensions as the catalog prints them. We quote every order, so there are no prices
-              here: tap <strong className="text-white">Request pricing</strong> on a product, or{' '}
+            <h1 className="mt-2 text-3xl font-black tracking-tight text-white md:text-4xl">{name}</h1>
+            <p className="mt-2 max-w-5xl text-base leading-relaxed text-zinc-300">
+              {products.length} {name.toLowerCase()} from our 2026 catalog. We quote every order: tap{' '}
+              <strong className="text-white">Request pricing</strong> or{' '}
               <CallLink location="category" className="font-semibold text-red-400 underline-offset-4 hover:underline">
                 call (801) 899-9406
               </CallLink>
-              . Our showroom is at 420 W Industrial Dr, Bldg LL, Pleasant Grove, Utah, open Monday to Friday, 10am to
-              5pm.
+              .
             </p>
           </div>
         </section>
 
-        <section aria-label={`${name}: products`} className="container mx-auto px-4 py-10">
+        <section aria-label={`${name}: products`} className="container mx-auto px-4 pb-10 pt-5">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {products.map(product => (
-              <ProductCard key={product.slug || product.id} product={product} category={category} />
+            {products.map((product, index) => (
+              <ProductCard
+                key={product.slug || product.id}
+                product={product}
+                category={category}
+                priority={index < PRIORITY_PHOTOS}
+              />
             ))}
           </div>
           {products.length === 0 && (
@@ -137,12 +137,13 @@ export default async function CategoryPage({ params }: Props) {
           <div className="container mx-auto px-4 py-10">
             <p className="mb-6 text-lg font-bold text-white">More from the 2026 catalog</p>
             <CategoryTabs current={category} counts={counts} />
-            <p className="mt-8 text-sm text-zinc-400">
+            <p className="mt-8 max-w-3xl text-sm leading-relaxed text-zinc-400">
               Every product above is in our{' '}
               <Link href="/catalog" className="text-zinc-200 underline underline-offset-4 hover:text-white">
                 2026 catalog
               </Link>
-              , page by page.
+              . We quote every order, so there are no prices here. See furniture in person at our showroom, 420 W
+              Industrial Dr, Bldg LL, Pleasant Grove, Utah, open Monday to Friday, 10am to 5pm.
             </p>
           </div>
         </section>

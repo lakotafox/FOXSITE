@@ -31,9 +31,3 @@ export function seriesOf(products: CatalogProduct[], limit = 3): string[] {
   }
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit).map(([name]) => name)
 }
-
-// "a", "a and b", "a, b and c"
-export function listWords(words: string[]): string {
-  if (words.length < 2) return words.join('')
-  return `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`
-}
