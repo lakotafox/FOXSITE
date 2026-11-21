@@ -5,9 +5,12 @@
 //   form_start_custom  the first click or tab into a form's boxes; `form_name` says which form
 //   generate_lead      a form was sent (GA4 counts it as a lead); `form_name` says which form
 //   form_error         a form wasn't sent; `form_name` and `error_type` say which and why
+//   pricing_request    a tap on a product card's "Request pricing"; `item_id` is the product's
+//                      model number (or its slug when it has none), `item_category` its category
 //
 // No event carries anything a visitor typed or who they are: no names, email addresses,
-// phone numbers or messages. Only the fixed words in this file and the forms' names.
+// phone numbers or messages. Only the fixed words in this file, the forms' names and our
+// own product model numbers.
 
 type EventParams = Record<string, string | number>
 
@@ -30,6 +33,8 @@ export type CallLocation =
   | 'about' // the Contact button on Kyle's card on /
   | 'footer' // the number in the footer
   | 'no_products' // "Call (801) 899-9406" where a category has no products to show
+  | 'category' // "Call (801) 899-9406" on a category's page, /products/<category>
+  | 'catalog_page' // "Call (801) 899-9406" on /catalog
   | 'product' // the phone button on a product's details
   | 'error_page' // the number on the "Something went wrong" pages
   | 'coming_soon' // the phone button in the "Coming soon" box (only in the /carrie editor)
@@ -66,6 +71,12 @@ export function trackLead(formName: string) {
     event_label: 'contact_form_submission',
     value: 1,
   })
+}
+
+// A tap on a product card's "Request pricing", which fills in the contact form on the same
+// page. The lead itself is generate_lead with form_name 'Pricing request', once it is sent.
+export function trackPricingRequest(itemId: string, category: string) {
+  track('pricing_request', { item_id: itemId, item_category: category })
 }
 
 // A form wasn't sent: 'invalid_contact' when the email / phone box held something that is

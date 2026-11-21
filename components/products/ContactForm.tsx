@@ -6,10 +6,12 @@ import StoreHours from '@/components/ui/StoreHours'
 import { useContactForm } from './hooks/useContactForm'
 
 export default function ContactForm() {
-  const { formData, isSubmitting, handleFormChange, handleFormFocus, handleFormSubmit } = useContactForm()
+  const { formData, isSubmitting, product, clearProduct, handleFormChange, handleFormFocus, handleFormSubmit } = useContactForm()
 
   return (
-    <section id="contact" className="py-20 bg-slate-900 text-white">
+    // scroll-mt: a link to #contact (the header's mail button, a card's "Request pricing")
+    // leaves the heading clear of the fixed header
+    <section id="contact" className="py-20 bg-slate-900 text-white md:scroll-mt-20">
       <div className="container mx-auto px-4">
         <h2 className="text-5xl font-black text-center text-white mb-16 tracking-tight">
           CONTACT US
@@ -22,6 +24,23 @@ export default function ContactForm() {
 
           <div>
             <form className="space-y-6" onSubmit={handleFormSubmit} onFocus={handleFormFocus}>
+              {/* The product a card's "Request pricing" asked about */}
+              {product && (
+                <div className="flex items-start gap-3 rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-zinc-200">
+                  <p className="flex-1">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-red-300">Pricing request</span>
+                    {product}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={clearProduct}
+                    className="shrink-0 rounded px-2 py-1 text-zinc-400 hover:bg-white/10 hover:text-white"
+                    aria-label="Not this product: send a plain message"
+                  >
+                    &times;
+                  </button>
+                </div>
+              )}
               <div>
                 <input
                   type="text"
@@ -48,7 +67,7 @@ export default function ContactForm() {
                 <textarea
                   name="message"
                   placeholder="TELL US WHAT YOU NEED"
-                  rows={1}
+                  rows={product ? 3 : 1}
                   value={formData.message}
                   onChange={handleFormChange}
                   className="w-full px-6 py-4 bg-slate-800 border-4 border-slate-700 text-white placeholder-zinc-400 font-bold focus:outline-none focus:border-red-500 resize-none"

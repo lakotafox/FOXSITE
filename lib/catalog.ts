@@ -1,0 +1,146 @@
+// Products from FoxBuilt's 2026 dealer catalog, as the site shows them: one file per
+// category in public/products-<category>.json, each product with the model number,
+// dimensions and finish copied from its catalog page, and two photos cropped from that page
+// (public/images/catalog/<slug>-640.webp and -320.webp).
+//
+// Nothing here shows a price: Kyle quotes every order himself, so each product's card asks
+// for pricing through the contact form (lib/inquiry.ts) instead.
+
+export interface CatalogProduct {
+  id: number
+  slug?: string
+  title: string
+  image: string
+  imageSmall?: string // the 320 px photo; catalog products have one
+  imageWidth?: number
+  imageHeight?: number
+  imageSmallWidth?: number
+  imageSmallHeight?: number
+  description: string
+  features: string[]
+  price: string // always "Request pricing" for catalog products, and never shown as a price
+  model?: string // model or kit number, exactly as printed
+  parts?: string // for a workstation built from parts: the parts list as printed
+  series?: string
+  finish?: string
+  dimensions?: string
+  catalogPage?: number // the page number printed in the catalog
+}
+
+export interface CategoryFile {
+  products: Record<string, CatalogProduct[]>
+  productsCrops?: Record<string, unknown>
+  pageName?: string
+  lastUpdated?: string
+  updatedBy?: string
+}
+
+export interface Category {
+  id: string
+  name: string
+  group: string
+}
+
+// Every category the header and the editors know, with its default name and menu group
+export const CATEGORIES: Category[] = [
+  { id: 'executive-desks', name: 'Executive Desks', group: 'Desks & Workstations' },
+  { id: 'computer-desks', name: 'Computer Desks', group: 'Desks & Workstations' },
+  { id: 'standing-desks', name: 'Standing Desks', group: 'Desks & Workstations' },
+  { id: 'modular-benching', name: 'Modular Benching Systems', group: 'Desks & Workstations' },
+  { id: 'cubicle-workstations', name: 'Cubicle Workstations', group: 'Cubicles' },
+  { id: 'panel-systems', name: 'Panel Systems', group: 'Cubicles' },
+  { id: 'modular-cubicles', name: 'Modular Cubicles', group: 'Cubicles' },
+  { id: 'privacy-screens', name: 'Privacy Screens', group: 'Cubicles' },
+  { id: 'task-chairs', name: 'Task Chairs', group: 'Seating' },
+  { id: 'executive-chairs', name: 'Executive Chairs', group: 'Seating' },
+  { id: 'conference-chairs', name: 'Conference Chairs', group: 'Seating' },
+  { id: 'drafting-stools', name: 'Drafting Stools', group: 'Seating' },
+  { id: 'ergonomic-seating', name: 'Ergonomic Seating', group: 'Seating' },
+  { id: 'filing-cabinets', name: 'Filing Cabinets', group: 'Storage' },
+  { id: 'shelving-units', name: 'Shelving Units', group: 'Storage' },
+  { id: 'bookcases', name: 'Bookcases', group: 'Storage' },
+  { id: 'lockers', name: 'Lockers', group: 'Storage' },
+  { id: 'credenzas', name: 'Credenzas', group: 'Storage' },
+  { id: 'conference-tables', name: 'Conference Tables', group: 'Conference & Meeting' },
+  { id: 'meeting-chairs', name: 'Meeting Room Chairs', group: 'Conference & Meeting' },
+  { id: 'collaborative-tables', name: 'Collaborative Tables', group: 'Conference & Meeting' },
+  { id: 'av-carts', name: 'AV Carts', group: 'Conference & Meeting' },
+  { id: 'reception-desks', name: 'Reception Desks', group: 'Reception & Lounge' },
+  { id: 'sofas', name: 'Sofas', group: 'Reception & Lounge' },
+  { id: 'lounge-chairs', name: 'Lounge Chairs', group: 'Reception & Lounge' },
+  { id: 'coffee-tables', name: 'Coffee Tables', group: 'Reception & Lounge' },
+  { id: 'side-tables', name: 'Side Tables', group: 'Reception & Lounge' },
+]
+
+// The categories with products, each with its own page at /products/<id> that shows them
+// in its first HTML (app/products/[category]/page.tsx builds one per id). Add an id once its
+// public/products-<id>.json has products; scripts/check-build.mjs checks the two agree.
+export const CATEGORY_PAGES = [
+  'executive-desks',
+  'computer-desks',
+  'standing-desks',
+  'modular-benching',
+  'cubicle-workstations',
+  'panel-systems',
+  'privacy-screens',
+  'task-chairs',
+  'executive-chairs',
+  'conference-chairs',
+  'drafting-stools',
+  'ergonomic-seating',
+  'filing-cabinets',
+  'shelving-units',
+  'bookcases',
+  'lockers',
+  'credenzas',
+  'conference-tables',
+  'meeting-chairs',
+  'collaborative-tables',
+  'reception-desks',
+  'sofas',
+  'lounge-chairs',
+  'coffee-tables',
+  'side-tables',
+] as const
+
+export function categoryById(id: string): Category | undefined {
+  return CATEGORIES.find(category => category.id === id)
+}
+
+// Where a category's link goes: its own page when it has one, else the /products page,
+// which reads ?category= in the browser.
+export function categoryHref(id: string): string {
+  return (CATEGORY_PAGES as readonly string[]).includes(id) ? `/products/${id}` : `/products?category=${id}`
+}
+
+// A category file keeps its products under the camelCase key the editor writes
+// (executiveDesks); older code wrote the id itself (executive-desks).
+export function productsOf(file: CategoryFile | null | undefined, id: string): CatalogProduct[] {
+  const products = file?.products
+  if (!products) return []
+  const camel = id.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase())
+  return products[camel] || products[id] || []
+}
+
+// The product as Kyle reads it in a pricing request: its name and model or parts
+export function productLabel(product: Pick<CatalogProduct, 'title' | 'model' | 'parts'>): string {
+  if (product.model) return `${product.title} (Model ${product.model})`
+  if (product.parts) return `${product.title} (Parts: ${product.parts})`
+  return product.title
+}
+
+// A photo's alt text: what it shows, in the catalog's words
+export function imageAlt(product: Pick<CatalogProduct, 'title' | 'finish'>): string {
+  return product.finish ? `${product.title}, ${product.finish}` : product.title
+}
+
+// What the GA4 pricing_request event names the product by
+export function productId(product: Pick<CatalogProduct, 'model' | 'slug' | 'id'>): string {
+  return product.model || product.slug || String(product.id)
+}
+
+// The event a card's "Request pricing" sends, for the contact form on the same page
+export const PRICING_EVENT = 'foxbuilt:request-pricing'
+export interface PricingRequestDetail {
+  product: string // productLabel()
+}

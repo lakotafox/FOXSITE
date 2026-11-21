@@ -1,18 +1,12 @@
 'use client'
 
-import { useRef } from 'react'
-import Image from 'next/image'
 import CroppedImageWithLoader from '@/components/ui/CroppedImageWithLoader'
 import MagicBento, { ParticleCard } from '@/components/ui/MagicBento'
+import CatalogImage from './CatalogImage'
+import PricingButton from './PricingButton'
+import type { CatalogProduct } from '@/lib/catalog'
 
-interface Product {
-  id: number
-  title: string
-  image: string
-  description: string
-  features: string[]
-  price: string
-}
+type Product = CatalogProduct & { category?: string }
 
 interface ProductsSectionProps {
   products: Product[]
@@ -159,49 +153,74 @@ export default function ProductsSection({
                   }
                 }}
               >
-                <CroppedImageWithLoader 
-                  src={getImageUrl(product.image)} 
-                  alt={product.title} 
-                  crop={cropSettings[product.image] || { scale: 1, x: 50, y: 50 }}
-                  width={500}
-                  height={500}
-                  className="w-full h-full object-contain"
-                  unoptimized
-                />
+                {product.imageSmall ? (
+                  // a catalog product: its cropped photo on white, as on its category page
+                  <div className="absolute inset-0 bg-white">
+                    <CatalogImage
+                      product={product}
+                      sizes="(min-width: 768px) 400px, 92vw"
+                      className="h-full w-full object-contain p-3"
+                    />
+                  </div>
+                ) : (
+                  <CroppedImageWithLoader
+                    src={getImageUrl(product.image)}
+                    alt={product.title}
+                    crop={cropSettings[product.image] || { scale: 1, x: 50, y: 50 }}
+                    width={500}
+                    height={500}
+                    className="w-full h-full object-contain"
+                    unoptimized
+                  />
+                )}
               </div>
               
               <div className="card__content">
-                <h2 className="card__title">{product.title}</h2>
-                {product.description && (
-                  <p className="card__description">{product.description}</p>
+                {/* catalog names are long and differ at the end ("...with Credenza", "...with
+                    Return"), so they get three smaller lines instead of two */}
+                <h2
+                  className="card__title"
+                  style={product.imageSmall ? { fontSize: '1.125rem', WebkitLineClamp: 3, minHeight: '3.6em', maxHeight: '3.6em' } : undefined}
+                >
+                  {product.title}
+                </h2>
+                {product.imageSmall ? (
+                  // a catalog product: what buyers search for, as the catalog prints it
+                  <dl className="mt-2 grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-sm">
+                    {product.model && (<><dt className="text-zinc-500">Model #</dt><dd className="break-words font-mono text-[13px] text-zinc-100">{product.model}</dd></>)}
+                    {product.parts && (<><dt className="text-zinc-500">Parts</dt><dd className="line-clamp-2 break-words font-mono text-xs text-zinc-100">{product.parts}</dd></>)}
+                    {product.dimensions && (<><dt className="text-zinc-500">Dimensions</dt><dd className="text-zinc-200">{product.dimensions}</dd></>)}
+                    {product.finish && (<><dt className="text-zinc-500">Finish</dt><dd className="line-clamp-2 text-zinc-200">{product.finish}</dd></>)}
+                  </dl>
+                ) : (
+                  <>
+                    {product.description && (
+                      <p className="card__description">{product.description}</p>
+                    )}
+                    {product.features && (
+                      <ul className="card__features">
+                        {product.features.map((feature, idx) => (
+                          <li key={idx}>
+                            <span style={{
+                              backgroundColor: category === "new"
+                                ? "rgb(220, 38, 38)"
+                                : category === "battleTested"
+                                  ? "rgb(37, 99, 235)"
+                                  : "rgb(34, 197, 94)"
+                            }}></span>
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
                 )}
-                {product.features && (
-                  <ul className="card__features">
-                    {product.features.map((feature, idx) => (
-                      <li key={idx}>
-                        <span style={{
-                          backgroundColor: category === "new"
-                            ? "rgb(220, 38, 38)"
-                            : category === "battleTested"
-                              ? "rgb(37, 99, 235)"
-                              : "rgb(34, 197, 94)"
-                        }}></span>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {product.price && product.price !== 'Call for pricing' && (
-                  <div className="card__price" style={{
-                    color: category === "new"
-                      ? "rgb(220, 38, 38)"
-                      : category === "battleTested"
-                        ? "rgb(37, 99, 235)"
-                        : "rgb(34, 197, 94)"
-                  }}>
-                    {product.price}
-                  </div>
-                )}
+                {/* Never a price: Kyle quotes each order, so the card asks for one */}
+                <PricingButton
+                  product={product}
+                  category={product.category || category}
+                  className="mt-auto inline-flex items-center justify-center rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-red-500"
+                />
               </div>
             </ParticleCard>
           ))}

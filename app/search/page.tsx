@@ -11,7 +11,7 @@ import Footer from '@/components/sections/Footer'
 import VoidModal from '@/components/ui/VoidModal'
 import FlyingPosters from '@/components/ui/FlyingPosters'
 import { X } from 'lucide-react'
-import { getPublishedProductsPageItems } from '@/lib/products-page-data'
+import { productsOf } from '@/lib/catalog'
 
 // All categories with their products
 const allCategories = [
@@ -62,29 +62,19 @@ function SearchPageContent() {
     const loadAllProducts = async () => {
       const productsData: any = {}
       
-      // Load executive desks from main products.json
-      try {
-        const mainData = await getPublishedProductsPageItems()
-        productsData['executive-desks'] = mainData.products['executive-desks'] || []
-      } catch (e) {
-        console.log('No main products file')
-      }
-      
-      // Try to load category-specific files. A category without a file has no
-      // products to search, so nothing is made up for it.
-      for (const category of allCategories) {
-        if (category.id === 'executive-desks') continue // Already loaded
-        
+      // Load each category's file. A category without a file has no products to search,
+      // so nothing is made up for it. The files keep their products under the camelCase
+      // key the editor writes (executiveDesks), which productsOf() reads.
+      await Promise.all(allCategories.map(async category => {
         try {
           const response = await fetch(`/products-${category.id}.json`, { cache: 'no-store' })
           if (response.ok) {
-            const data = await response.json()
-            productsData[category.id] = data.products[category.id] || []
+            productsData[category.id] = productsOf(await response.json(), category.id)
           }
         } catch (e) {
           console.log(`No products file for ${category.id}`)
         }
-      }
+      }))
       
       setAllProducts(productsData)
     }
@@ -115,11 +105,14 @@ function SearchPageContent() {
       
       // Search through products
       products.forEach((product: any) => {
+        // Buyers search by model number too
         const productMatches = 
           product.title?.toLowerCase().includes(searchTerm) ||
+          product.model?.toLowerCase().includes(searchTerm) ||
+          product.parts?.toLowerCase().includes(searchTerm) ||
+          product.series?.toLowerCase().includes(searchTerm) ||
           product.description?.toLowerCase().includes(searchTerm) ||
           product.features?.some((f: string) => f.toLowerCase().includes(searchTerm)) ||
-          product.price?.toLowerCase().includes(searchTerm) ||
           categoryMatches
         
         if (productMatches) {

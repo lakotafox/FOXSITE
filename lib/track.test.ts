@@ -5,7 +5,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { track, trackCall, trackFormError, trackFormStart, trackLead } from './track'
+import { track, trackCall, trackFormError, trackFormStart, trackLead, trackPricingRequest } from './track'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
@@ -98,6 +98,14 @@ describe('trackLead and trackFormError', () => {
     const calls = fakeGA()
     trackFormError('Contact form', 'send_failed')
     expect(calls).toEqual([['event', 'form_error', { form_name: 'Contact form', error_type: 'send_failed' }]])
+  })
+})
+
+describe('trackPricingRequest', () => {
+  test("sends pricing_request with the product's model number and category", () => {
+    const calls = fakeGA()
+    trackPricingRequest('CLAUD2002N', 'executive-desks')
+    expect(calls).toEqual([['event', 'pricing_request', { item_id: 'CLAUD2002N', item_category: 'executive-desks' }]])
   })
 })
 

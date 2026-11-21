@@ -208,19 +208,21 @@ site sends its own events through `lib/track.ts`. No event carries anything a vi
 
 | Event | When | Parameters |
 | --- | --- | --- |
-| `contact` | A tap on any phone link | `location` (header, hero, catalog, about, footer, no_products, product, error_page, coming_soon, showroom), plus the old `event_category` `phone` and `event_label` `<location>_phone_click` |
+| `contact` | A tap on any phone link | `location` (header, hero, catalog, about, footer, no_products, category, catalog_page, product, error_page, coming_soon, showroom), plus the old `event_category` `phone` and `event_label` `<location>_phone_click` |
 | `form_start_custom` | The first click or tab into a form's boxes, once per form until the page reloads | `form_name` |
-| `generate_lead` | A form was sent | `form_name` (Homepage quote form, Contact form, Product form), plus the old `event_category`, `event_label` and `value` |
+| `generate_lead` | A form was sent | `form_name` (Homepage quote form, Contact form, Pricing request, Product form), plus the old `event_category`, `event_label` and `value` |
 | `form_error` | A form wasn't sent | `form_name`, `error_type` (invalid_contact or send_failed) |
+| `pricing_request` | A tap on a product card's "Request pricing", which fills in the contact form below it (sent, it is `generate_lead` with `form_name` Pricing request) | `item_id` (the model number, or the product's slug when it has none), `item_category` (the category's id) |
 
 ### One-time setup in GA4, before the first deploy that sends these
 1. **Admin > Data collection and modification > Data filters**: open the Internal Traffic
    filter (parameter `traffic_type`, value `internal`) and set it to **Active**. GA4 starts it
    in Testing, which only labels our own visits; they stay in the reports until it is Active.
    See https://support.google.com/analytics/answer/10104470.
-2. **Admin > Data display > Custom definitions**: create three event-scoped custom dimensions
-   for the parameters `location`, `form_name` and `error_type`. Reports and Explorations can
-   only use them once registered, and only for data from that day on.
+2. **Admin > Data display > Custom definitions**: create event-scoped custom dimensions for
+   the parameters `location`, `form_name`, `error_type`, `item_id` and `item_category`.
+   Reports and Explorations can only use them once registered, and only for data from that
+   day on.
 
 ### Leaving out our own visits
 - On each phone, laptop and browser we use, open https://foxbuiltstore.com/?internal=1 once.
