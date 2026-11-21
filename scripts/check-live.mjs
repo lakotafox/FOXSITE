@@ -12,6 +12,8 @@
 //   page's own robots meta must say "index", so the page is indexable once it goes live.
 // - A category page (/products/<category>) must show product cards in its HTML, and its
 //   first catalog photo must load as an image.
+// - The dealer catalog's PDF and page images (they print list prices) answer with
+//   "X-Robots-Tag: noindex", and catalog photos are cached for a week (config/netlify.toml).
 // Both modes check that /foxbot answers 301 to /; production also checks the old domain.
 // Plain Node 18 (its built-in fetch), no dependencies.
 
@@ -23,6 +25,12 @@ const OLD_DOMAIN_URLS = [
   'https://www.foxbuiltofficefurniture.com/',
   'https://foxbuiltofficefurniture.com/an-old-page',
 ]
+
+// Files from the dealer catalog, which prints list prices: kept out of search results
+const PRICED_FILES = ['/Catalog.pdf', '/catalog-pages/page-006.jpg']
+// A catalog photo, and the Cache-Control config/netlify.toml gives the photos
+const CATALOG_PHOTO = '/images/catalog/classic-laminate-executive-bowfront-desk-with-credenza-claud1000r-640.webp'
+const PHOTO_CACHE = /max-age=604800\b/
 
 const USAGE = 'usage: node scripts/check-live.mjs <origin> [--preview]'
 const args = process.argv.slice(2)
@@ -153,6 +161,21 @@ for (const loc of locs) {
   await check(new URL(loc).pathname, () => checkPage(loc))
 }
 await check('/foxbot answers 301 to /', () => checkRedirect(`${origin}/foxbot`, `${origin}/`))
+await check(`${PRICED_FILES.join(' and ')} (list prices) answer with X-Robots-Tag: noindex`, async () => {
+  const problems = []
+  for (const path of PRICED_FILES) {
+    const response = await fetch(origin + path, { method: 'HEAD', headers: { 'user-agent': 'foxbuilt-check-live' }, signal: AbortSignal.timeout(20000) })
+    if (response.status === 404) continue // taken down: nothing to keep out of search
+    const header = response.headers.get('x-robots-tag') || ''
+    if (!/noindex/i.test(header)) problems.push(`${path}: answers ${response.status} with X-Robots-Tag "${header}"`)
+  }
+  return problems
+})
+await check(`Catalog photos are cached for a week (${CATALOG_PHOTO})`, async () => {
+  const response = await get(origin + CATALOG_PHOTO)
+  const cache = response.headers.get('cache-control') || ''
+  return response.status === 200 && PHOTO_CACHE.test(cache) ? [] : [`answers ${describe(response)} with Cache-Control "${cache}"`]
+})
 if (!preview) {
   for (const url of OLD_DOMAIN_URLS) {
     await check(`${url} answers 301 to ${SITE}/`, () => checkRedirect(url, `${SITE}/`))

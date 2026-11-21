@@ -34,3 +34,25 @@
   to = "/"
   status = 301
   force = true
+
+# The dealer catalog prints list prices, and Kyle doesn't publish prices. Until he decides
+# whether the PDF and the flipbook page images stay, keep them out of search results (no
+# page links to the PDF any more; scripts/check-build.mjs fails one that does).
+[[headers]]
+  for = "/Catalog.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/catalog-pages/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# Catalog product photos (public/images/catalog): a browser keeps each for a week instead
+# of asking the server again on every visit, one round trip per photo on a slow phone. A
+# photo that is re-cropped later can show its old crop for up to a week to someone who saw
+# it before; give it a new file name if that matters (docs/DEVELOPER-GUIDE.md).
+[[headers]]
+  for = "/images/catalog/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
