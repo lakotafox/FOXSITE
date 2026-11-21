@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, ChevronDown, Download, Maximize, Minimize, ZoomIn, ZoomOut } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ChevronDown, Maximize, Minimize, ZoomIn, ZoomOut } from 'lucide-react'
 import useEmblaCarousel from 'embla-carousel-react'
 
 export default function TurnJSSimple() {
@@ -748,15 +748,8 @@ export default function TurnJSSimple() {
             )}
           </div>
 
-          {/* PDF Download */}
-          <a
-            href="/Catalog.pdf"
-            download="FoxBuilt-2026-Catalog.pdf"
-            className="bg-yellow-600 hover:bg-yellow-500 text-white text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full flex items-center gap-1 border border-yellow-500"
-          >
-            <Download className="w-3 h-3" />
-            PDF
-          </a>
+          {/* No PDF download: public/Catalog.pdf is the dealer catalog with its list prices,
+              which Kyle doesn't publish (scripts/check-build.mjs fails a page that links it) */}
 
           {/* Zoom controls (fullscreen only) */}
           {isFullscreen && (

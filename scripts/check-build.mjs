@@ -305,6 +305,10 @@ const rules = [
         .map(tag => attr(tag, 'href'))
         .filter(href => PRICED_FILES.includes(pathOf(href)))
         .map(href => `${page.name}: links to ${href}, the dealer catalog with its list prices`)),
+      // a link the browser draws later (the homepage flipbook's, say) is only in the scripts
+      ...publicFiles().filter(file => file.endsWith('.js')).flatMap(file =>
+        find(file, new RegExp(PRICED_FILES.map(escapeRegExp).join('|'), 'g'))
+          .map(found => `${found}: a public script names the dealer catalog with its list prices`)),
     ],
   },
   {
