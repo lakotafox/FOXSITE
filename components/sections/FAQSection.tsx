@@ -1,37 +1,54 @@
 'use client'
 
+import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
 
-const faqs = [
+// Only answers Kyle has confirmed (onsite-fixes.md, fix 3): no delivery area, no "bulk
+// discounts" or "volume pricing", no brands line, no "free" or "same day".
+const faqs: { question: string; answer: React.ReactNode }[] = [
   {
     question: 'Where can I buy office furniture in Utah?',
-    answer:
-      'FoxBuilt Office has a showroom at 420 W Industrial Dr in Pleasant Grove, UT. We serve businesses across Utah County, Salt Lake County, and the entire Wasatch Front. Stop by Monday through Friday 10am–5pm or call (801) 899-9406 to schedule a visit.',
+    answer: (
+      <>
+        Foxbuilt Office Furniture has a showroom at 420 W Industrial Dr, Bldg LL in Pleasant Grove, UT. Stop by Monday
+        through Friday, 10am–5pm, or call (801) 899-9406.
+      </>
+    ),
   },
   {
     question: 'How much does office furniture cost?',
-    answer:
-      'Office furniture pricing varies based on condition, brand, and customization. At FoxBuilt we carry new and pre-owned options. Call us at (801) 899-9406 for a free, no-obligation quote tailored to your budget.',
+    answer: (
+      <>
+        We sell new and used office furniture and quote every order, so there are no prices on the site. Call us at
+        (801) 899-9406 or send a request with what you need.
+      </>
+    ),
   },
   {
     question: 'Do you deliver and set up office furniture?',
-    answer:
-      'Yes. FoxBuilt offers delivery and professional installation throughout Utah. We handle everything from single desks to full office build-outs so your team can get to work right away. Contact us for delivery pricing.',
+    answer: <>Yes. We deliver and install. Call (801) 899-9406 for your area.</>,
   },
   {
     question: 'Can I buy used office furniture near me?',
-    answer:
-      'Absolutely. We carry a large selection of quality pre-owned desks, chairs, cubicles, and conference tables at our Pleasant Grove showroom. Inventory changes often — call (801) 899-9406 to ask about current stock.',
+    answer: (
+      <>
+        Yes. We sell <Link href="/used-office-furniture" prefetch={false} className="text-white underline underline-offset-4">used office furniture</Link>{' '}
+        and cubicles as well as new. What we have changes, so call (801) 899-9406 to ask.
+      </>
+    ),
   },
   {
-    question: 'Do you offer bulk discounts for businesses?',
-    answer:
-      'Yes — we regularly furnish entire offices and offer volume pricing for larger orders. Request a free quote and let us know the scope of your project.',
+    question: 'Do you take bulk orders?',
+    answer: <>Yes, we take bulk orders. Tell us how many seats you need.</>,
   },
   {
-    question: 'What brands of office furniture do you carry?',
-    answer:
-      'FoxBuilt carries a mix of top commercial brands and American-made lines. Our catalog includes over 160 pages of desks, seating, storage, and conference room furniture. Visit our showroom or browse the catalog online to see the full selection.',
+    question: 'Do you have a catalog?',
+    answer: (
+      <>
+        Yes. Our <Link href="/catalog" prefetch={false} className="text-white underline underline-offset-4">2026 catalog</Link>{' '}
+        has over 160 pages of desks, seating, storage and conference room furniture. Browse it online or at the showroom.
+      </>
+    ),
   },
 ]
 
@@ -46,8 +63,8 @@ export default function FAQSection() {
         {/* <details> keeps every answer in the page's HTML and opens without JavaScript.
             Sharing name="faq" keeps one answer open at a time, as before. */}
         <div className="divide-y divide-slate-700">
-          {faqs.map((faq, i) => (
-            <details key={i} name="faq" className="group">
+          {faqs.map(faq => (
+            <details key={faq.question} name="faq" className="group">
               <summary className="w-full text-left px-4 py-4 flex items-center justify-between hover:bg-slate-700/30 transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                 <span className="text-white font-semibold pr-4">{faq.question}</span>
                 <ChevronDown className="w-5 h-5 text-zinc-400 flex-shrink-0 transition-transform duration-200 group-open:rotate-180" />

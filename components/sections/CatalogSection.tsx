@@ -34,12 +34,12 @@ export default function CatalogSection() {
             >
               Call (801) 899-9406
             </a>
-            <button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            <a
+              href="#contact"
               className="border border-white/20 hover:border-white/40 hover:bg-white/5 text-white font-bold text-base md:text-lg px-6 py-3 rounded-md transition-colors"
             >
-              Get a Free Quote
-            </button>
+              Request pricing
+            </a>
           </div>
         </div>
       </div>

@@ -54,16 +54,17 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-20 bg-slate-900 text-white">
+    <section id="contact" className="py-20 bg-slate-900 text-white scroll-mt-20 md:scroll-mt-36">
       <div className="container mx-auto px-4">
         {/* Section Heading */}
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-black tracking-tight text-white">
-            Get a Free Quote
+            Request Pricing
           </h2>
           <div className="w-12 h-0.5 bg-red-600 mx-auto mt-3 mb-4" />
+          {/* No "free", "no obligation" or "same day" until Kyle confirms them */}
           <p className="text-zinc-400 text-base">
-            No obligation — we respond same day.
+            Tell us what you need and how to reach you.
           </p>
         </div>
 
@@ -124,7 +125,7 @@ export default function ContactSection() {
 
             {/* Trust Signals */}
             <p className="mt-6 text-zinc-500 text-sm">
-              No obligation &middot; Same-day response &middot; Serving Utah since 1999
+              Pleasant Grove, Utah &middot; Since 1999
             </p>
           </div>
         </div>
