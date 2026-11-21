@@ -8,12 +8,13 @@ import Footer from '@/components/sections/Footer'
 import { CATEGORY_PAGES } from '@/lib/catalog'
 import { readCategory } from '@/lib/catalog-server'
 
-// /catalog: the 2026 catalog as a flipbook and a PDF. The flipbook builds itself in the
-// browser, so everything else on the page (what the catalog covers, its table of contents
-// and the category pages made from it) is in the first HTML.
+// /catalog: the 2026 catalog as a flipbook, which loads when a visitor opens it, so
+// everything else on the page (what the catalog covers, its table of contents and the
+// category pages made from it) is in the first HTML. No link to public/Catalog.pdf: the
+// dealer catalog prints list prices, and Kyle doesn't publish prices (scripts/check-build.mjs
+// fails a page that links to it).
 
-const PAGES = 164 // pages in public/Catalog.pdf
-const PDF_MB = 34 // its size, for visitors on a slow connection
+const PAGES = 164 // pages in the catalog
 
 // The catalog's table of contents (its page 3), with the page numbers printed on its pages.
 // Chair mats, page 158, are only in the side tabs.
@@ -95,22 +96,13 @@ export default function CatalogPage() {
           <h2 className="text-2xl font-black tracking-tight text-white md:text-3xl">What&apos;s in the catalog</h2>
           <p className="mt-4 text-base leading-relaxed md:text-lg">
             FoxBuilt&apos;s 2026 office furniture catalog has {PAGES} pages: desking, panels, tables and seating,
-            plus pedestals, accessories and chair mats. Flip through it above, or download it as a PDF to read
-            offline. {products} of its products are also on our product pages, one page per category,
-            with their model numbers and dimensions. To ask about anything in it,{' '}
+            plus pedestals, accessories and chair mats. Flip through it above. {products} of its products are also
+            on our product pages, one page per category, with their model numbers and dimensions. To ask about
+            anything in it,{' '}
             <CallLink location="catalog_page" className="font-semibold text-red-400 underline-offset-4 hover:underline">
               call (801) 899-9406
             </CallLink>{' '}
             or send us a message below.
-          </p>
-          <p className="mt-6">
-            <a
-              href="/Catalog.pdf"
-              download
-              className="inline-flex items-center rounded-lg bg-red-600 px-5 py-3 font-bold text-white transition-colors hover:bg-red-500"
-            >
-              Download the catalog (PDF, {PDF_MB} MB)
-            </a>
           </p>
         </section>
 
@@ -121,7 +113,7 @@ export default function CatalogPage() {
             {SECTIONS.map(section => (
               <div key={section.name}>
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-400">
-                  {section.name} <span className="font-normal text-zinc-500">· page {section.starts}</span>
+                  {section.name} <span className="font-normal text-zinc-400">· page {section.starts}</span>
                 </h3>
                 {section.parts.length > 0 && <ul className="mt-3 space-y-1.5">
                   {section.parts.map(([part, pages]) => (

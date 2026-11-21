@@ -83,6 +83,8 @@ const MIN_CATEGORY_WORDS = 150 // a category page with even two products has mor
 // "List $1935") and no MSRP in product data, page text or structured data.
 const PRICE_WORDS = /\$\s*\d|\bList\b|\bMSRP\b/
 const PRICE_TEXT = 'Request pricing'
+// The dealer catalog's PDF prints list prices on most pages: no page may link to it.
+const PRICED_FILES = ['/Catalog.pdf']
 // The first photos on a category page load first (loading="eager", fetchpriority="high"); a
 // page may have at most this many, and every other catalog photo is lazy.
 const MAX_PRIORITY_PHOTOS = 2
@@ -299,6 +301,10 @@ const rules = [
         const found = said.match(new RegExp(PRICE_WORDS.source, 'g'))
         return found ? [`${page.name}: ${[...new Set(found)].map(match => `"${match}"`).join(', ')}`] : []
       }),
+      ...appPages().flatMap(page => tagsNamed(page.html, 'a')
+        .map(tag => attr(tag, 'href'))
+        .filter(href => PRICED_FILES.includes(pathOf(href)))
+        .map(href => `${page.name}: links to ${href}, the dealer catalog with its list prices`)),
     ],
   },
   {
@@ -570,6 +576,15 @@ function structuredData(html) {
       return [{ '@type': 'unreadable JSON-LD' }]
     }
   })
+}
+
+// The path a link points at, on the site ("" for one that isn't a URL)
+function pathOf(href) {
+  try {
+    return new URL(href, SITE).pathname
+  } catch {
+    return ''
+  }
 }
 
 // https://foxbuiltstore.com and https://foxbuiltstore.com/ name the same page.
