@@ -1,0 +1,85 @@
+{
+  "products": {
+    "panelSystems": [
+      {
+        "id": 1148,
+        "slug": "webb-panel-system",
+        "title": "Webb Panel System",
+        "image": "/images/catalog/webb-panel-system-640.webp",
+        "imageSmall": "/images/catalog/webb-panel-system-320.webp",
+        "imageWidth": 532,
+        "imageHeight": 480,
+        "imageSmallWidth": 266,
+        "imageSmallHeight": 240,
+        "description": "Customizable Webb Panels create adaptable environments, giving everyone the space they need to do their best work. From collaborative hubs to personal, distraction-free stations, these versatile panels create a seamless balance between privacy and interaction.",
+        "features": [
+          "Available panel heights: 39\", 53\" & 67\"",
+          "Thin contemporary base with 2\" thick panels in neutral gray fabric with silver edge trim",
+          "Slotted tracks run the full height of each panel",
+          "5\" snap-on raceways; 8 wire, 4 circuit electrical system with an isolated ground circuit available",
+          "Durable metal-to-metal wedge block connections"
+        ],
+        "price": "Request pricing",
+        "model": "",
+        "series": "Webb Panels",
+        "finish": "",
+        "dimensions": "",
+        "catalogPage": 62
+      },
+      {
+        "id": 1158,
+        "slug": "spacemax-commercial-grade-panel-system",
+        "title": "SpaceMax Commercial Grade Panel System",
+        "image": "/images/catalog/spacemax-commercial-grade-panel-system-640.webp",
+        "imageSmall": "/images/catalog/spacemax-commercial-grade-panel-system-320.webp",
+        "imageWidth": 640,
+        "imageHeight": 403,
+        "imageSmallWidth": 320,
+        "imageSmallHeight": 202,
+        "description": "SpaceMax is an affordable, heavy duty commercial grade panel system to be used as room dividers or in desk wrap applications. Easy to install, easy to reconfigure and a stylish contemporary design make SpaceMax a welcome addition to any office environment.",
+        "features": [
+          "2 1/4\" thick aluminum frame construction provides outstanding strength and durability",
+          "Quick, easy installation and reconfiguration with the EZLOCK connection system",
+          "Stocked in upgraded designer fabric with Charcoal trim",
+          "Upholstered panels in 66\"H and 42\"H; glazed view-through panels in 66\"H",
+          "Use as room dividers or in desk wrap applications"
+        ],
+        "price": "Request pricing",
+        "model": "",
+        "series": "SpaceMax Panels",
+        "finish": "",
+        "dimensions": "",
+        "catalogPage": 68
+      },
+      {
+        "id": 1159,
+        "slug": "spacemax-upholstered-panel-sp6624",
+        "title": "SpaceMax Upholstered Panel",
+        "image": "/images/catalog/spacemax-upholstered-panel-sp6624-640.webp",
+        "imageSmall": "/images/catalog/spacemax-upholstered-panel-sp6624-320.webp",
+        "imageWidth": 195,
+        "imageHeight": 225,
+        "imageSmallWidth": 195,
+        "imageSmallHeight": 225,
+        "description": "Upholstered SpaceMax panel in 66\" and 42\" heights, stocked in upgraded designer fabric with Charcoal trim. Built on a 2 1/4\" thick aluminum frame with SpaceMax's EZLOCK connection system.",
+        "features": [
+          "66\"H in 24\" to 72\" widths; 42\"H in 24\", 30\" and 36\" widths",
+          "2 1/4\" thick aluminum frame",
+          "EZLOCK connection system",
+          "Upgraded designer fabric with Charcoal trim",
+          "Support foot sold individually (SPBASE)"
+        ],
+        "price": "Request pricing",
+        "model": "SP6624, SP6630, SP6636, SP6642, SP6648, SP6660, SP6672, SP4224, SP4230, SP4236",
+        "series": "SpaceMax Panels",
+        "finish": "",
+        "dimensions": "24\"W x 66\"H, 30\"W x 66\"H, 36\"W x 66\"H, 42\"W x 66\"H, 48\"W x 66\"H, 60\"W x 66\"H, 72\"W x 66\"H, 24\"W x 42\"H, 30\"W x 42\"H, 36\"W x 42\"H",
+        "catalogPage": 68
+      }
+    ]
+  },
+  "productsCrops": {},
+  "pageName": "Panel Systems",
+  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "updatedBy": "Catalog import (2026 catalog)"
+}

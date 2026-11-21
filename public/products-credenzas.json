@@ -1,0 +1,101 @@
+{
+  "products": {
+    "credenzas": [
+      {
+        "id": 1013,
+        "slug": "classic-laminate-flex-credenza-pl245",
+        "title": "Classic Laminate Flex Credenza",
+        "image": "/images/catalog/classic-laminate-flex-credenza-pl245-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-flex-credenza-pl245-320.webp",
+        "imageWidth": 240,
+        "imageHeight": 161,
+        "imageSmallWidth": 240,
+        "imageSmallHeight": 161,
+        "description": "A stylish, versatile storage credenza that reverses to place the drawers or the cabinet on either side. Locking drawers keep valuables secure, while sliding doors give quick access to larger storage.",
+        "features": [
+          "Reversible: drawers or cabinet on either side",
+          "Locking drawers",
+          "Sliding doors for larger storage",
+          "Available in Aspen, Silver Birch, Newport Gray, Modern Walnut, Maple and Espresso"
+        ],
+        "price": "Request pricing",
+        "model": "PL245",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "29.5\"H x 47.25\"W x 16.5\"D",
+        "catalogPage": 19
+      },
+      {
+        "id": 1014,
+        "slug": "classic-laminate-buffet-drawer-pl272",
+        "title": "Classic Laminate Buffet Drawer",
+        "image": "/images/catalog/classic-laminate-buffet-drawer-pl272-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-buffet-drawer-pl272-320.webp",
+        "imageWidth": 208,
+        "imageHeight": 82,
+        "imageSmallWidth": 208,
+        "imageSmallHeight": 82,
+        "description": "A buffet drawer designed without a top, so it can be combined with other storage units to build anything from a traditional PL172 to a custom boardroom credenza.",
+        "features": [
+          "Designed without a top",
+          "Combines with other storage units",
+          "Designed to fit atop a PL113 and PL152"
+        ],
+        "price": "Request pricing",
+        "model": "PL272",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "36\"W X 22\"D X 9.5\"H",
+        "catalogPage": 19
+      },
+      {
+        "id": 1018,
+        "slug": "classic-laminate-71inw-storage-credenza-with-drawer-clast1025n",
+        "title": "Classic Laminate 71\"W Storage Credenza with Drawer",
+        "image": "/images/catalog/classic-laminate-71inw-storage-credenza-with-drawer-clast1025n-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-71inw-storage-credenza-with-drawer-clast1025n-320.webp",
+        "imageWidth": 274,
+        "imageHeight": 163,
+        "imageSmallWidth": 274,
+        "imageSmallHeight": 163,
+        "description": "A 71\"W Classic Laminate storage credenza, shown as a two-door cabinet beside a drawer over two doors.",
+        "features": [
+          "Two-door cabinet plus drawer over two doors (as shown)",
+          "8 laminate finish options"
+        ],
+        "price": "Request pricing",
+        "model": "CLAST1025N",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "71\"W X 22\"D X 39\"H",
+        "catalogPage": 19
+      },
+      {
+        "id": 1019,
+        "slug": "classic-laminate-71inw-storage-credenza-with-2-drawers-clast1023n",
+        "title": "Classic Laminate 71\"W Storage Credenza with 2 Drawers",
+        "image": "/images/catalog/classic-laminate-71inw-storage-credenza-with-2-drawers-clast1023n-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-71inw-storage-credenza-with-2-drawers-clast1023n-320.webp",
+        "imageWidth": 276,
+        "imageHeight": 163,
+        "imageSmallWidth": 276,
+        "imageSmallHeight": 163,
+        "description": "A 71\"W Classic Laminate storage credenza, shown with two drawers over four doors.",
+        "features": [
+          "Two drawers over four doors (as shown)",
+          "8 laminate finish options"
+        ],
+        "price": "Request pricing",
+        "model": "CLAST1023N",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "71\"W X 22\"D X 39\"H",
+        "catalogPage": 19
+      }
+    ]
+  },
+  "productsCrops": {},
+  "pageName": "Credenzas",
+  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "updatedBy": "Catalog import (2026 catalog)"
+}

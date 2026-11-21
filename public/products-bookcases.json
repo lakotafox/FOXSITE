@@ -1,0 +1,104 @@
+{
+  "products": {
+    "bookcases": [
+      {
+        "id": 1024,
+        "slug": "classic-laminate-71in-high-bookcase-pl156",
+        "title": "Classic Laminate 71\" High Bookcase",
+        "image": "/images/catalog/classic-laminate-71in-high-bookcase-pl156-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-71in-high-bookcase-pl156-320.webp",
+        "imageWidth": 229,
+        "imageHeight": 468,
+        "imageSmallWidth": 117,
+        "imageSmallHeight": 240,
+        "description": "A 71\" high Classic Laminate bookcase with 4 adjustable shelves and 1 fixed shelf.",
+        "features": [
+          "4 adjustable shelves",
+          "1 fixed shelf",
+          "Optional PLBCDK laminate door kit",
+          "8 laminate finish options"
+        ],
+        "price": "Request pricing",
+        "model": "PL156",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "32\"W x 14\"D x 71\"H",
+        "catalogPage": 20
+      },
+      {
+        "id": 1025,
+        "slug": "classic-laminate-48in-high-bookcase-pl155",
+        "title": "Classic Laminate 48\" High Bookcase",
+        "image": "/images/catalog/classic-laminate-48in-high-bookcase-pl155-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-48in-high-bookcase-pl155-320.webp",
+        "imageWidth": 222,
+        "imageHeight": 312,
+        "imageSmallWidth": 171,
+        "imageSmallHeight": 240,
+        "description": "A 48\" high Classic Laminate bookcase with 3 adjustable shelves.",
+        "features": [
+          "3 adjustable shelves",
+          "Optional PLBCDK laminate door kit",
+          "8 laminate finish options"
+        ],
+        "price": "Request pricing",
+        "model": "PL155",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "32\"W x 14\"D x 48\"H",
+        "catalogPage": 20
+      },
+      {
+        "id": 1026,
+        "slug": "classic-laminate-30in-high-bookcase-pl154",
+        "title": "Classic Laminate 30\" High Bookcase",
+        "image": "/images/catalog/classic-laminate-30in-high-bookcase-pl154-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-30in-high-bookcase-pl154-320.webp",
+        "imageWidth": 222,
+        "imageHeight": 216,
+        "imageSmallWidth": 222,
+        "imageSmallHeight": 216,
+        "description": "A 30\" high Classic Laminate bookcase with 1 adjustable shelf.",
+        "features": [
+          "1 adjustable shelf",
+          "Optional PLBCDK laminate door kit",
+          "8 laminate finish options"
+        ],
+        "price": "Request pricing",
+        "model": "PL154",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "32\"W x 14\"D x 30\"H",
+        "catalogPage": 20
+      },
+      {
+        "id": 1027,
+        "slug": "classic-laminate-71in-high-bookcase-with-laminate-door-kit-pl156",
+        "title": "Classic Laminate 71\" High Bookcase with Laminate Door Kit",
+        "image": "/images/catalog/classic-laminate-71in-high-bookcase-with-laminate-door-kit-pl156-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-71in-high-bookcase-with-laminate-door-kit-pl156-320.webp",
+        "imageWidth": 454,
+        "imageHeight": 425,
+        "imageSmallWidth": 256,
+        "imageSmallHeight": 240,
+        "description": "The 71\" high PL156 bookcase fitted with the PLBCDK laminate door kit, which mounts on the bottom section.",
+        "features": [
+          "4 adjustable shelves",
+          "1 fixed shelf",
+          "Laminate door kit mounts on bottom only",
+          "8 laminate finish options"
+        ],
+        "price": "Request pricing",
+        "model": "PL156, PLBCDK",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "",
+        "catalogPage": 20
+      }
+    ]
+  },
+  "productsCrops": {},
+  "pageName": "Bookcases",
+  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "updatedBy": "Catalog import (2026 catalog)"
+}

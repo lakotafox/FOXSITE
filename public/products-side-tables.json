@@ -1,0 +1,56 @@
+{
+  "products": {
+    "sideTables": [
+      {
+        "id": 1214,
+        "slug": "laminate-top-end-table-with-solid-wood-base-pl220",
+        "title": "Laminate Top End Table with Solid Wood Base",
+        "image": "/images/catalog/laminate-top-end-table-with-solid-wood-base-pl220-640.webp",
+        "imageSmall": "/images/catalog/laminate-top-end-table-with-solid-wood-base-pl220-320.webp",
+        "imageWidth": 190,
+        "imageHeight": 162,
+        "imageSmallWidth": 190,
+        "imageSmallHeight": 162,
+        "description": "End table with a laminate top on a solid wood base, 24\" wide, 24\" deep and 20\" high. Available in Aspen, Cherry, Espresso, Newport Gray, Modern Walnut and Silver Birch.",
+        "features": [
+          "Laminate top",
+          "Solid wood base",
+          "24\"W x 24\"D x 20\"H",
+          "Available in Aspen, Cherry, Espresso, Newport Gray, Modern Walnut & Silver Birch"
+        ],
+        "price": "Request pricing",
+        "model": "PL220",
+        "series": "",
+        "finish": "",
+        "dimensions": "24\"W x 24\"D x 20\"H",
+        "catalogPage": 89
+      },
+      {
+        "id": 1216,
+        "slug": "laminate-top-laptop-table-elelt1000n",
+        "title": "Laminate Top Laptop Table",
+        "image": "/images/catalog/laminate-top-laptop-table-elelt1000n-640.webp",
+        "imageSmall": "/images/catalog/laminate-top-laptop-table-elelt1000n-320.webp",
+        "imageWidth": 162,
+        "imageHeight": 166,
+        "imageSmallWidth": 162,
+        "imageSmallHeight": 166,
+        "description": "Laptop table with a laminate top, 22\" deep, 15.5\" wide and 25.5\" high.",
+        "features": [
+          "Laminate top",
+          "22\"D x 15.5\"W x 25.5\"H"
+        ],
+        "price": "Request pricing",
+        "model": "ELELT1000N",
+        "series": "",
+        "finish": "",
+        "dimensions": "22\"D x 15.5\"W x 25.5\"H",
+        "catalogPage": 89
+      }
+    ]
+  },
+  "productsCrops": {},
+  "pageName": "Side Tables",
+  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "updatedBy": "Catalog import (2026 catalog)"
+}

@@ -1,0 +1,128 @@
+{
+  "products": {
+    "lockers": [
+      {
+        "id": 1015,
+        "slug": "classic-laminate-15-75inw-modular-storage-wardrobe-clast1020n",
+        "title": "Classic Laminate 15.75\"W Modular Storage Wardrobe",
+        "image": "/images/catalog/classic-laminate-15-75inw-modular-storage-wardrobe-clast1020n-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-15-75inw-modular-storage-wardrobe-clast1020n-320.webp",
+        "imageWidth": 144,
+        "imageHeight": 313,
+        "imageSmallWidth": 110,
+        "imageSmallHeight": 240,
+        "description": "A 15.75\"W modular version of the popular PL207 wardrobe, part of a line designed for flexible configuration with a choice of B/B/F or F/F pedestal.",
+        "features": [
+          "1 adjustable shelf",
+          "Shown with B/B/F pedestal",
+          "8 laminate finish options"
+        ],
+        "price": "Request pricing",
+        "model": "CLAST1020N",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "15.75\"W X 24\"D X 66\"H",
+        "catalogPage": 19
+      },
+      {
+        "id": 1020,
+        "slug": "classic-laminate-wardrobe-storage-unit-pl207",
+        "title": "Classic Laminate Wardrobe Storage Unit",
+        "image": "/images/catalog/classic-laminate-wardrobe-storage-unit-pl207-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-wardrobe-storage-unit-pl207-320.webp",
+        "imageWidth": 224,
+        "imageHeight": 385,
+        "imageSmallWidth": 140,
+        "imageSmallHeight": 240,
+        "description": "The popular Classic Laminate PL207 wardrobe storage unit with 1 adjustable shelf.",
+        "features": [
+          "1 adjustable shelf",
+          "Wardrobe storage",
+          "Now also offered in modular versions",
+          "8 laminate finish options"
+        ],
+        "price": "Request pricing",
+        "model": "PL207",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "22\"W X 24\"D X 66\"H",
+        "catalogPage": 19
+      },
+      {
+        "id": 1021,
+        "slug": "classic-laminate-22inw-modular-storage-wardrobe-clast1018n",
+        "title": "Classic Laminate 22\"W Modular Storage Wardrobe",
+        "image": "/images/catalog/classic-laminate-22inw-modular-storage-wardrobe-clast1018n-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-22inw-modular-storage-wardrobe-clast1018n-320.webp",
+        "imageWidth": 191,
+        "imageHeight": 334,
+        "imageSmallWidth": 137,
+        "imageSmallHeight": 240,
+        "description": "A modular version of the popular PL207 wardrobe, designed for flexible configuration with left or right wardrobe placement and a choice of B/B/F or F/F pedestal.",
+        "features": [
+          "1 adjustable shelf",
+          "Left or right wardrobe placement",
+          "Shown with B/B/F pedestal",
+          "8 laminate finish options"
+        ],
+        "price": "Request pricing",
+        "model": "CLAST1018N",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "22\"W X 24\"D X 66\"H",
+        "catalogPage": 19
+      },
+      {
+        "id": 1022,
+        "slug": "classic-laminate-22inw-modular-storage-wardrobe-clast1019n",
+        "title": "Classic Laminate 22\"W Modular Storage Wardrobe",
+        "image": "/images/catalog/classic-laminate-22inw-modular-storage-wardrobe-clast1019n-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-22inw-modular-storage-wardrobe-clast1019n-320.webp",
+        "imageWidth": 212,
+        "imageHeight": 334,
+        "imageSmallWidth": 152,
+        "imageSmallHeight": 240,
+        "description": "A modular version of the popular PL207 wardrobe, designed for flexible configuration with left or right wardrobe placement and a choice of B/B/F or F/F pedestal.",
+        "features": [
+          "1 adjustable shelf",
+          "Left or right wardrobe placement",
+          "Shown with F/F pedestal",
+          "8 laminate finish options"
+        ],
+        "price": "Request pricing",
+        "model": "CLAST1019N",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "22\"W X 24\"D X 66\"H",
+        "catalogPage": 19
+      },
+      {
+        "id": 1023,
+        "slug": "classic-laminate-15-75inw-modular-storage-wardrobe-clast1021n",
+        "title": "Classic Laminate 15.75\"W Modular Storage Wardrobe",
+        "image": "/images/catalog/classic-laminate-15-75inw-modular-storage-wardrobe-clast1021n-640.webp",
+        "imageSmall": "/images/catalog/classic-laminate-15-75inw-modular-storage-wardrobe-clast1021n-320.webp",
+        "imageWidth": 143,
+        "imageHeight": 313,
+        "imageSmallWidth": 110,
+        "imageSmallHeight": 240,
+        "description": "A 15.75\"W modular version of the popular PL207 wardrobe, part of a line designed for flexible configuration with a choice of B/B/F or F/F pedestal.",
+        "features": [
+          "1 adjustable shelf",
+          "Shown with F/F pedestal",
+          "8 laminate finish options"
+        ],
+        "price": "Request pricing",
+        "model": "CLAST1021N",
+        "series": "Classic Laminate Series",
+        "finish": "",
+        "dimensions": "15.75\"W X 24\"D X 66\"H",
+        "catalogPage": 19
+      }
+    ]
+  },
+  "productsCrops": {},
+  "pageName": "Lockers",
+  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "updatedBy": "Catalog import (2026 catalog)"
+}

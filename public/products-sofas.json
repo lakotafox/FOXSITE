@@ -1,0 +1,155 @@
+{
+  "products": {
+    "sofas": [
+      {
+        "id": 1217,
+        "slug": "konfurb-konnect-reception-seating-with-konnect-panels",
+        "title": "Konfurb Konnect Reception Seating with Konnect Panels",
+        "image": "/images/catalog/konfurb-konnect-reception-seating-with-konnect-panels-640.webp",
+        "imageSmall": "/images/catalog/konfurb-konnect-reception-seating-with-konnect-panels-320.webp",
+        "imageWidth": 634,
+        "imageHeight": 480,
+        "imageSmallWidth": 317,
+        "imageSmallHeight": 240,
+        "description": "A typical Konfurb Konnect panel configuration: two Corner Drop In Seats and one Drop In Armless Seat set into the Konnect frame, enclosed by five clip-on Konnect Panels. The panels create a semi-private breakout area with subtle acoustic separation and enhanced privacy.",
+        "features": [
+          "2 Corner Drop In Seats (CHK82332) and 1 Drop In Armless Seat (CHK82331)",
+          "5 Konnect Panels (82338) that clip onto the seating",
+          "Panels available in Ocean Blue; seats available in Bouclé Greige",
+          "Components drop into the frame and reconfigure in seconds without tools",
+          "Modular reception seating and panel system"
+        ],
+        "price": "Request pricing",
+        "model": "",
+        "parts": "CHK82332(2), CHK82331, 82338(5)",
+        "series": "Konfurb Konnect Reception Seating",
+        "finish": "",
+        "dimensions": "",
+        "catalogPage": 96
+      },
+      {
+        "id": 1218,
+        "slug": "konfurb-konnect-center-upholstered-power-module-82334",
+        "title": "Konfurb Konnect Center Upholstered Power Module",
+        "image": "/images/catalog/konfurb-konnect-center-upholstered-power-module-82334-640.webp",
+        "imageSmall": "/images/catalog/konfurb-konnect-center-upholstered-power-module-82334-320.webp",
+        "imageWidth": 182,
+        "imageHeight": 184,
+        "imageSmallWidth": 182,
+        "imageSmallHeight": 184,
+        "description": "Center upholstered power module for Konfurb Konnect reception seating, with built-in USB and USB-C power. Available in Bouclé Greige.",
+        "features": [
+          "Built-in USB and USB-C power",
+          "Upholstered center module",
+          "Available in Bouclé Greige"
+        ],
+        "price": "Request pricing",
+        "model": "82334",
+        "series": "Konfurb Konnect Reception Seating",
+        "finish": "Bouclé Greige",
+        "dimensions": "",
+        "catalogPage": 97
+      },
+      {
+        "id": 1228,
+        "slug": "arlo-reception-sofa-67331",
+        "title": "Arlo Reception Sofa",
+        "image": "/images/catalog/arlo-reception-sofa-67331-640.webp",
+        "imageSmall": "/images/catalog/arlo-reception-sofa-67331-320.webp",
+        "imageWidth": 640,
+        "imageHeight": 263,
+        "imageSmallWidth": 320,
+        "imageSmallHeight": 132,
+        "description": "The perfect complement to the contemporary work space or home, the Arlo sofa has a wide open architecture, outstanding comfort and heavy duty spring construction. Stocked in Light Gray Premium Bouclé fabric.",
+        "features": [
+          "Wide open architecture",
+          "Outstanding comfort",
+          "Heavy duty spring construction",
+          "Stocked in Light Gray Premium Bouclé fabric (Designer Fabric)"
+        ],
+        "price": "Request pricing",
+        "model": "67331",
+        "series": "Arlo Reception Seating",
+        "finish": "Light Gray",
+        "dimensions": "82\"W x 32.5\"D x 29\"H",
+        "catalogPage": 99
+      },
+      {
+        "id": 1231,
+        "slug": "tribeca-reception-sofa-and-loveseat-9683",
+        "title": "Tribeca Reception Sofa and Loveseat",
+        "image": "/images/catalog/tribeca-reception-sofa-and-loveseat-9683-640.webp",
+        "imageSmall": "/images/catalog/tribeca-reception-sofa-and-loveseat-9683-320.webp",
+        "imageWidth": 640,
+        "imageHeight": 324,
+        "imageSmallWidth": 320,
+        "imageSmallHeight": 162,
+        "description": "Sleek European styling makes Tribeca Reception Seating the perfect choice for office or home, with contemporary design, durable construction and outstanding comfort. Stocked in Black Antimicrobial Vinyl.",
+        "features": [
+          "Sleek European styling",
+          "Contemporary design",
+          "Durable construction",
+          "Stocked in Black Antimicrobial Vinyl"
+        ],
+        "price": "Request pricing",
+        "model": "9683, 9682",
+        "series": "Tribeca Reception Seating",
+        "finish": "Black",
+        "dimensions": "Sofa 70\"W x 29\"D x 32\"H; Loveseat 50\"W x 29\"D x 32\"H",
+        "catalogPage": 100
+      },
+      {
+        "id": 1233,
+        "slug": "hagen-reception-sofa-9073",
+        "title": "Hagen Reception Sofa",
+        "image": "/images/catalog/hagen-reception-sofa-9073-640.webp",
+        "imageSmall": "/images/catalog/hagen-reception-sofa-9073-320.webp",
+        "imageWidth": 610,
+        "imageHeight": 345,
+        "imageSmallWidth": 320,
+        "imageSmallHeight": 181,
+        "description": "The perfect complement to the contemporary work space or home, Hagen has a wide open architecture, mid-century modern design and outstanding comfort, with heavy duty spring construction and deep cushioning. Stocked in Slate Designer Fabric.",
+        "features": [
+          "Wide open architecture",
+          "Mid-century modern design",
+          "Heavy duty spring construction",
+          "Deep cushioning",
+          "Stocked in Slate Designer Fabric"
+        ],
+        "price": "Request pricing",
+        "model": "9073",
+        "series": "Hagen Reception Seating",
+        "finish": "Slate",
+        "dimensions": "73\"W x 31\"D x 32.5\"H",
+        "catalogPage": 101
+      },
+      {
+        "id": 1235,
+        "slug": "enzo-reception-sofa-68231",
+        "title": "Enzo Reception Sofa",
+        "image": "/images/catalog/enzo-reception-sofa-68231-640.webp",
+        "imageSmall": "/images/catalog/enzo-reception-sofa-68231-320.webp",
+        "imageWidth": 560,
+        "imageHeight": 255,
+        "imageSmallWidth": 320,
+        "imageSmallHeight": 146,
+        "description": "Contemporary styling and a modern design make Enzo Seating a fit for any office environment, with sleek black legs that provide stability and add a touch of sophistication. Stocked in Charcoal Antimicrobial Vinyl.",
+        "features": [
+          "Contemporary styling and modern design",
+          "Sleek black legs provide stability",
+          "Stocked in Charcoal Antimicrobial Vinyl"
+        ],
+        "price": "Request pricing",
+        "model": "68231",
+        "series": "Enzo Reception Seating",
+        "finish": "Charcoal",
+        "dimensions": "76.5\"W x 32\"D x 31\"H",
+        "catalogPage": 102
+      }
+    ]
+  },
+  "productsCrops": {},
+  "pageName": "Sofas",
+  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "updatedBy": "Catalog import (2026 catalog)"
+}

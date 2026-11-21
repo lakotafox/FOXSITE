@@ -1,0 +1,202 @@
+{
+  "products": {
+    "draftingStools": [
+      {
+        "id": 1281,
+        "slug": "konfurb-ax-series-drafting-chair-97054",
+        "title": "Konfurb AX Series Drafting Chair",
+        "image": "/images/catalog/konfurb-ax-series-drafting-chair-97054-640.webp",
+        "imageSmall": "/images/catalog/konfurb-ax-series-drafting-chair-97054-320.webp",
+        "imageWidth": 273,
+        "imageHeight": 480,
+        "imageSmallWidth": 136,
+        "imageSmallHeight": 240,
+        "description": "The Konfurb AX Drafting Chair features a metal foot ring and base, and is stocked in a gray mesh back with a gray fabric seat and charcoal frame.",
+        "features": [
+          "Metal foot ring",
+          "Metal base",
+          "Gray mesh back",
+          "Gray fabric seat",
+          "Charcoal frame"
+        ],
+        "price": "Request pricing",
+        "model": "97054",
+        "series": "Konfurb AX Series",
+        "finish": "Gray Mesh Back with Gray Fabric Seat and Charcoal Frame",
+        "dimensions": "",
+        "catalogPage": 118
+      },
+      {
+        "id": 1282,
+        "slug": "konfurb-harmony-series-drafting-chair-42141",
+        "title": "Konfurb Harmony Series Drafting Chair",
+        "image": "/images/catalog/konfurb-harmony-series-drafting-chair-42141-640.webp",
+        "imageSmall": "/images/catalog/konfurb-harmony-series-drafting-chair-42141-320.webp",
+        "imageWidth": 587,
+        "imageHeight": 480,
+        "imageSmallWidth": 293,
+        "imageSmallHeight": 240,
+        "description": "The Konfurb Harmony Drafting Chair is available in a black or white frame with a black base and a fabric seat in your choice of color.",
+        "features": [
+          "Black or White frame",
+          "Black base",
+          "Fabric seat in your choice of color",
+          "Seat options: Mustard, Teal, Brick Red, Gray"
+        ],
+        "price": "Request pricing",
+        "model": "42141",
+        "series": "Konfurb Harmony Series",
+        "finish": "Black or White Frame, Black Base",
+        "dimensions": "",
+        "catalogPage": 118
+      },
+      {
+        "id": 1283,
+        "slug": "konfurb-niro-drafting-stool-17851",
+        "title": "Konfurb Niro Drafting Stool",
+        "image": "/images/catalog/konfurb-niro-drafting-stool-17851-640.webp",
+        "imageSmall": "/images/catalog/konfurb-niro-drafting-stool-17851-320.webp",
+        "imageWidth": 299,
+        "imageHeight": 480,
+        "imageSmallWidth": 150,
+        "imageSmallHeight": 240,
+        "description": "The Konfurb Niro Stool has clean sculpted lines, a breathable 3D mesh back, and an adjustable-height foot ring for optimal support. It comes in Black.",
+        "features": [
+          "Clean sculpted lines",
+          "Breathable 3D mesh back",
+          "Adjustable-height foot ring",
+          "Black"
+        ],
+        "price": "Request pricing",
+        "model": "17851",
+        "series": "Konfurb Niro Series",
+        "finish": "Black",
+        "dimensions": "",
+        "catalogPage": 119
+      },
+      {
+        "id": 1284,
+        "slug": "matrix-drafting-stool-9805",
+        "title": "Matrix Drafting Stool",
+        "image": "/images/catalog/matrix-drafting-stool-9805-640.webp",
+        "imageSmall": "/images/catalog/matrix-drafting-stool-9805-320.webp",
+        "imageWidth": 307,
+        "imageHeight": 480,
+        "imageSmallWidth": 154,
+        "imageSmallHeight": 240,
+        "description": "The Matrix Drafting Stool features a unique geometric lattice back and a foot ring. It comes with a black frame and charcoal fabric seat.",
+        "features": [
+          "Geometric lattice back",
+          "Foot ring",
+          "Black frame",
+          "Charcoal fabric seat"
+        ],
+        "price": "Request pricing",
+        "model": "9805",
+        "series": "Matrix Series",
+        "finish": "Black frame and charcoal fabric seat",
+        "dimensions": "",
+        "catalogPage": 119
+      },
+      {
+        "id": 1285,
+        "slug": "spice-drafting-chair-7851",
+        "title": "Spice! Drafting Chair",
+        "image": "/images/catalog/spice-drafting-chair-7851-640.webp",
+        "imageSmall": "/images/catalog/spice-drafting-chair-7851-320.webp",
+        "imageWidth": 285,
+        "imageHeight": 480,
+        "imageSmallWidth": 143,
+        "imageSmallHeight": 240,
+        "description": "The Spice! Drafting Chair features a metal foot ring and base and comes in Black. It is shown with the optional height/width adjustable T-arms (Model No. 311AK).",
+        "features": [
+          "Metal foot ring and base",
+          "Black",
+          "Optional height/width adjustable T-arm (Model No. 311AK)"
+        ],
+        "price": "Request pricing",
+        "model": "7851",
+        "series": "Spice! Series",
+        "finish": "Black",
+        "dimensions": "",
+        "catalogPage": 119
+      },
+      {
+        "id": 1286,
+        "slug": "coolmesh-pro-deluxe-drafting-chair-8051",
+        "title": "CoolMesh Pro Deluxe Drafting Chair",
+        "image": "/images/catalog/coolmesh-pro-deluxe-drafting-chair-8051-640.webp",
+        "imageSmall": "/images/catalog/coolmesh-pro-deluxe-drafting-chair-8051-320.webp",
+        "imageWidth": 276,
+        "imageHeight": 480,
+        "imageSmallWidth": 138,
+        "imageSmallHeight": 240,
+        "description": "The CoolMesh Pro Deluxe Drafting Chair features a metal foot ring and base and comes in Black Mesh with a fabric seat in your choice of color. It is shown with the optional height/width adjustable T-arms (Model No. 311AK).",
+        "features": [
+          "Metal foot ring and base",
+          "Black Mesh",
+          "Fabric seat in your choice of color",
+          "Optional height/width adjustable T-arm (Model No. 311AK)"
+        ],
+        "price": "Request pricing",
+        "model": "8051",
+        "series": "CoolMesh Pro Series",
+        "finish": "Black Mesh",
+        "dimensions": "",
+        "catalogPage": 119
+      },
+      {
+        "id": 1324,
+        "slug": "valuemesh-basic-task-with-stool-kit-8501",
+        "title": "ValueMesh Basic Task with Stool Kit",
+        "image": "/images/catalog/valuemesh-basic-task-with-stool-kit-8501-640.webp",
+        "imageSmall": "/images/catalog/valuemesh-basic-task-with-stool-kit-8501-320.webp",
+        "imageWidth": 170,
+        "imageHeight": 264,
+        "imageSmallWidth": 155,
+        "imageSmallHeight": 240,
+        "description": "The ValueMesh Basic Task chair (Model No. 8501) shown with the Stool Kit, Model No. 100SK. Stocked with a black mesh back and black fabric seat.",
+        "features": [
+          "Stool Kit, Model No. 100SK",
+          "Black mesh back",
+          "Black fabric seat"
+        ],
+        "price": "Request pricing",
+        "model": "8501, 100SK",
+        "series": "ValueMesh Series",
+        "finish": "Black Mesh back with Black Fabric seat",
+        "dimensions": "",
+        "catalogPage": 141
+      },
+      {
+        "id": 1350,
+        "slug": "vitality-medical-stool-chk32601silblust",
+        "title": "Vitality Medical Stool",
+        "image": "/images/catalog/vitality-medical-stool-chk32601silblust-640.webp",
+        "imageSmall": "/images/catalog/vitality-medical-stool-chk32601silblust-320.webp",
+        "imageWidth": 250,
+        "imageHeight": 292,
+        "imageSmallWidth": 205,
+        "imageSmallHeight": 240,
+        "description": "Vitality medical stool with a 27\" seat height, stocked in Slate Blue Antimicrobial PU with a silver frame. Part of the Vitality Series for clinics, waiting rooms and medical reception areas, with antimicrobial PU upholstery, removable seats for efficient cleaning and a heavy duty frame with a 400lb weight rating.",
+        "features": [
+          "27\" seat height",
+          "Antimicrobial PU upholstery",
+          "Removable seats for efficient cleaning",
+          "Heavy duty frame with 400lb weight rating",
+          "Stocked in Slate Blue Antimicrobial PU with Silver Frame"
+        ],
+        "price": "Request pricing",
+        "model": "CHK32601SILBLUST",
+        "series": "Vitality Series",
+        "finish": "Slate Blue Antimicrobial PU with Silver Frame",
+        "dimensions": "27\" Seat Height",
+        "catalogPage": 153
+      }
+    ]
+  },
+  "productsCrops": {},
+  "pageName": "Drafting Stools",
+  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "updatedBy": "Catalog import (2026 catalog)"
+}
