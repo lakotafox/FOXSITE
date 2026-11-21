@@ -4,7 +4,7 @@ import { openGraphBase } from '@/lib/site-metadata'
 export const metadata: Metadata = {
   title: '2026 Office Furniture Catalog | FoxBuilt Store',
   description:
-    'Browse our full 160+ page office furniture catalog. Executive desks, chairs, cubicles, conference tables, and storage solutions. FoxBuilt Office — serving Utah since 1999.',
+    "FoxBuilt's 2026 office furniture catalog, 164 pages of desking, panels, tables and seating. Flip through it online or download the PDF, then ask FoxBuilt in Pleasant Grove, Utah about anything in it.",
   alternates: { canonical: '/catalog' },
   openGraph: { ...openGraphBase, url: '/catalog' },
 }
