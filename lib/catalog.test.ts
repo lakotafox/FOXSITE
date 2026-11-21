@@ -30,9 +30,16 @@ function categoryFile(id: string): CategoryFile | null {
 }
 
 describe('helpers', () => {
-  test('a category with products links to its own page, the others to /products?category=', () => {
+  test('a category with products links to its own page, the others to /products', () => {
     expect(categoryHref('executive-desks')).toBe('/products/executive-desks')
-    expect(categoryHref('av-carts')).toBe('/products?category=av-carts')
+    expect(categoryHref('av-carts')).toBe('/products')
+  })
+
+  test('config/netlify.toml sends /products?category=<id> to the page of every category with one', () => {
+    const toml = readFileSync(join(ROOT, 'config', 'netlify.toml'), 'utf8')
+    const redirected = [...toml.matchAll(/to = "\/products\/([a-z-]+)"\s+query = \{category = "([a-z-]+)"\}/g)]
+    expect(redirected.every(([, to, query]) => to === query)).toBe(true)
+    expect(redirected.map(([, to]) => to).sort()).toEqual([...CATEGORY_PAGES].sort())
   })
 
   test('productsOf reads the camelCase key the editor writes, and the old kebab-case one', () => {

@@ -13,8 +13,8 @@ import { openGraphBase } from '@/lib/site-metadata'
 
 // One page per category with products, built from public/products-<category>.json, with
 // every product in the first HTML: the page Google reads for "executive desks Utah", say,
-// and for a model number. /products?category=<id> still works and shows the same products
-// in the browser.
+// and for a model number. Old /products?category=<id> links are sent here (in the browser by
+// ProductsPageClient, and with a 301 by config/netlify.toml).
 
 const SITE = 'https://foxbuiltstore.com'
 

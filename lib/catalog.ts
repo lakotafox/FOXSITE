@@ -107,10 +107,9 @@ export function categoryById(id: string): Category | undefined {
   return CATEGORIES.find(category => category.id === id)
 }
 
-// Where a category's link goes: its own page when it has one, else the /products page,
-// which reads ?category= in the browser.
+// Where a category's link goes: its own page when it has one, else the /products tiles
 export function categoryHref(id: string): string {
-  return (CATEGORY_PAGES as readonly string[]).includes(id) ? `/products/${id}` : `/products?category=${id}`
+  return (CATEGORY_PAGES as readonly string[]).includes(id) ? `/products/${id}` : '/products'
 }
 
 // A category file keeps its products under the camelCase key the editor writes

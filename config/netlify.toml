@@ -35,6 +35,185 @@
   status = 301
   force = true
 
+# Old links to the products page's category view, /products?category=<id>: each category
+# with its own page goes there (lib/catalog.ts CATEGORY_PAGES; keep the two lists the same).
+# force = true because /products exists. Other or missing categories stay on /products, whose
+# page sends known ones on in the browser too (components/products/ProductsPageClient.tsx).
+[[redirects]]
+  from = "/products"
+  to = "/products/executive-desks"
+  query = {category = "executive-desks"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/computer-desks"
+  query = {category = "computer-desks"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/standing-desks"
+  query = {category = "standing-desks"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/modular-benching"
+  query = {category = "modular-benching"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/cubicle-workstations"
+  query = {category = "cubicle-workstations"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/panel-systems"
+  query = {category = "panel-systems"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/privacy-screens"
+  query = {category = "privacy-screens"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/task-chairs"
+  query = {category = "task-chairs"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/executive-chairs"
+  query = {category = "executive-chairs"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/conference-chairs"
+  query = {category = "conference-chairs"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/drafting-stools"
+  query = {category = "drafting-stools"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/ergonomic-seating"
+  query = {category = "ergonomic-seating"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/filing-cabinets"
+  query = {category = "filing-cabinets"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/shelving-units"
+  query = {category = "shelving-units"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/bookcases"
+  query = {category = "bookcases"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/lockers"
+  query = {category = "lockers"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/credenzas"
+  query = {category = "credenzas"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/conference-tables"
+  query = {category = "conference-tables"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/meeting-chairs"
+  query = {category = "meeting-chairs"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/collaborative-tables"
+  query = {category = "collaborative-tables"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/reception-desks"
+  query = {category = "reception-desks"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/sofas"
+  query = {category = "sofas"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/lounge-chairs"
+  query = {category = "lounge-chairs"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/coffee-tables"
+  query = {category = "coffee-tables"}
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/side-tables"
+  query = {category = "side-tables"}
+  status = 301
+  force = true
+
 # The dealer catalog prints list prices, and Kyle doesn't publish prices. Until he decides
 # whether the PDF and the flipbook page images stay, keep them out of search results (no
 # page links to the PDF any more; scripts/check-build.mjs fails one that does).

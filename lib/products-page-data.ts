@@ -304,35 +304,3 @@ export function saveProductsPageItems(products: any) {
     localStorage.setItem('foxbuilt-products-page', JSON.stringify(products))
   }
 }
-
-// Helper function to get products page items from published JSON
-export async function getPublishedProductsPageItems() {
-  try {
-    const response = await fetch('/products.json', { cache: 'no-store' })
-    if (response.ok) {
-      const data = await response.json()
-      if (data.products) {
-        return { products: data.products, crops: data.productsCrops || {}, pageName: data.pageName }
-      }
-    }
-  } catch (e) {
-    console.log('No published products file, using defaults')
-  }
-  
-  // Fallback to localStorage
-  if (typeof window !== 'undefined') {
-    const saved = localStorage.getItem('foxbuilt-products-page')
-    const savedCrops = localStorage.getItem('foxbuilt-products-page-crops')
-    if (saved) {
-      try {
-        const products = JSON.parse(saved)
-        const crops = savedCrops ? JSON.parse(savedCrops) : {}
-        return { products, crops }
-      } catch (e) {
-        console.error('Error parsing saved products:', e)
-      }
-    }
-  }
-  
-  return { products: defaultProductsPageItems, crops: {} }
-}
