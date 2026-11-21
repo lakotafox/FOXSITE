@@ -9,12 +9,17 @@ import { CATEGORIES, CATEGORY_PAGES } from '@/lib/catalog'
 // pills come into view (about 220 KB on a phone). The pages are static, so a tap is quick.
 export default function CategoryTabs({
   current,
+  group: onlyGroup,
   className = '',
 }: {
   current?: string // the category of the page it is on
+  group?: string // show only this group's categories, without the group heading
   className?: string
 }) {
-  const withPages = CATEGORIES.filter(category => (CATEGORY_PAGES as readonly string[]).includes(category.id))
+  const withPages = CATEGORIES.filter(
+    category =>
+      (CATEGORY_PAGES as readonly string[]).includes(category.id) && (!onlyGroup || category.group === onlyGroup),
+  )
   const groups = [...new Set(withPages.map(category => category.group))]
 
   const pill = (category: (typeof withPages)[number]) => {
@@ -42,7 +47,7 @@ export default function CategoryTabs({
       <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map(group => (
           <div key={group}>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">{group}</p>
+            {!onlyGroup && <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">{group}</p>}
             <ul className="flex flex-wrap gap-2">{withPages.filter(category => category.group === group).map(pill)}</ul>
           </div>
         ))}

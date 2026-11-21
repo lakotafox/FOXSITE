@@ -7,7 +7,7 @@ import ProductCard from '@/components/products/ProductCard'
 import ProductGrid from '@/components/products/ProductGrid'
 import CategoryTabs from '@/components/products/CategoryTabs'
 import CallLink from '@/components/products/CallLink'
-import { CATEGORY_PAGES, categoryDescription, categoryTitle } from '@/lib/catalog'
+import { CATEGORIES, CATEGORY_PAGES, categoryDescription, categoryTitle } from '@/lib/catalog'
 import { readCategory, seriesOf } from '@/lib/catalog-server'
 import { openGraphBase } from '@/lib/site-metadata'
 
@@ -53,6 +53,7 @@ const jsonForScript = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u
 export default async function CategoryPage({ params }: Props) {
   const { category } = await params
   const { name, products } = describe(category)
+  const group = CATEGORIES.find(c => c.id === category)?.group ?? 'Products'
   const url = `${SITE}/products/${category}`
 
   // What the page lists, for search engines: each product's name, its card on this page
@@ -137,8 +138,17 @@ export default async function CategoryPage({ params }: Props) {
 
         <section className="border-t border-white/10 bg-slate-900">
           <div className="container mx-auto px-4 py-10">
-            <p className="mb-6 text-lg font-bold text-white">More furniture</p>
-            <CategoryTabs current={category} />
+            {/* Only this category's own group, so the page doesn't end on a wall of 25 links;
+                /products has the tiles for every group. */}
+            <p className="mb-4 text-lg font-bold text-white">More in {group}</p>
+            <CategoryTabs current={category} group={group} />
+            <Link
+              href="/products"
+              prefetch={false}
+              className="mt-6 inline-flex items-center rounded-lg border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:border-white/50"
+            >
+              Browse all products
+            </Link>
             <p className="mt-8 max-w-3xl text-sm leading-relaxed text-zinc-400">
               See furniture in person at our showroom, 420 W
               Industrial Dr, Bldg LL, Pleasant Grove, Utah, open Monday to Friday, 10am to 5pm.
