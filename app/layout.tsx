@@ -6,9 +6,9 @@ import { openGraphBase } from '@/lib/site-metadata'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://foxbuiltstore.com'),
-  title: 'FoxBuilt - Custom Office Furniture | Utah County & Salt Lake County',
-  description: 'Handcrafted American office furniture serving businesses in Salt Lake City, Provo, Orem, Lehi, Pleasant Grove and surrounding areas. Proudly serving Utah County and Salt Lake County since 1999. Executive desks, office chairs, conference tables, executive chairs, and custom workspace solutions.',
-  keywords: 'office furniture Utah, custom office furniture, executive desks, conference tables, office chair, desk chair, swivel office chair, executive chair, ergonomic workstations, American made furniture, office furniture showroom, Utah County furniture, Salt Lake County furniture',
+  // No keywords line: Google doesn't read it
+  title: 'New & Used Office Furniture in Pleasant Grove, UT | FoxBuilt',
+  description: 'New and used office furniture and cubicles at our Pleasant Grove, Utah showroom. Space planning, delivery and installation. Open Mon–Fri 10am–5pm. Call (801) 899-9406.',
   icons: {
     icon: [
       { url: '/favicon.png', type: 'image/png' },
@@ -62,12 +62,14 @@ html {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FurnitureStore",
+              // Each page's own details point at the store by this id
+              "@id": "https://foxbuiltstore.com/#store",
               "name": "Foxbuilt Office Furniture",
               "image": "https://foxbuiltstore.com/images/foxbuilt-logo.png",
               "url": "https://foxbuiltstore.com",
               "telephone": "+1-801-899-9406",
               "email": "kyle@foxbuiltofficefurniture.com",
-              "description": "Office furniture store in Pleasant Grove, Utah serving Utah County and Salt Lake County since 1999. New and pre-owned desks, chairs, cubicles, and full office setups.",
+              "description": "Office furniture store in Pleasant Grove, Utah, since 1999. New and used office furniture and cubicles, space planning, delivery and installation.",
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "420 W Industrial Dr, Bldg LL",
@@ -76,10 +78,11 @@ html {
                 "postalCode": "84062",
                 "addressCountry": "US"
               },
+              // The pin on the Google listing (the old point was the city centre)
               "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": 40.3641,
-                "longitude": -111.7385
+                "latitude": 40.36354,
+                "longitude": -111.74650
               },
               "openingHoursSpecification": [
                 {
@@ -89,13 +92,8 @@ html {
                   "closes": "17:00"
                 }
               ],
-              "priceRange": "$$",
+              // No price level and no area served until Kyle confirms them
               "foundingDate": "1999",
-              "areaServed": [
-                { "@type": "State", "name": "Utah" },
-                { "@type": "AdministrativeArea", "name": "Utah County" },
-                { "@type": "AdministrativeArea", "name": "Salt Lake County" }
-              ],
               // The Google listing for the same store
               "sameAs": ["https://maps.google.com/?cid=4003627985772109406"]
             })
