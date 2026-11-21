@@ -13,11 +13,16 @@ import Script from 'next/script'
 // lib/track.ts.
 const INTERNAL_TRAFFIC_KEY = 'foxbuilt_internal_traffic'
 
+// gtag.js (about 200 KB) loads once the page has finished loading and the browser is idle
+// (lazyOnload), so on a slow phone it doesn't compete with the page's own text, photos and
+// scripts. The small config below still runs as soon as the page is interactive: it defines
+// gtag(), and every event sent before gtag.js arrives (page_view, a tap on Request pricing)
+// waits in dataLayer and goes out when it does.
 export default function GoogleAnalytics({ GA_MEASUREMENT_ID }: { GA_MEASUREMENT_ID: string }) {
   return (
     <>
       <Script
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
       />
       <Script

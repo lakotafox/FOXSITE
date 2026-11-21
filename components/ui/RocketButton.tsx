@@ -62,8 +62,15 @@ export default function RocketButton({
       } ${className}`}
       aria-label="Back to top"
     >
+      {/* 192 px WebP (4 KB) of rocket.png (60 KB): sharp at the 96 px it shows at on a 2x
+          screen. Lazy: it sits by the contact form at the bottom of the page, so a slow phone
+          fetches it only when the visitor scrolls near it. */}
       <img 
-        src="/rocket.png" 
+        src="/images/rocket-192.webp" 
+        width={192}
+        height={194}
+        loading="lazy"
+        decoding="async"
         alt="Launch to top" 
         className={`drop-shadow-lg ${imageClassName}`}
       />

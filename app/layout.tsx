@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
 import './globals.css'
 import GoogleAnalytics from './google-analytics'
 import { openGraphBase } from '@/lib/site-metadata'
@@ -43,13 +42,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      {/* No viewport tag here: Next.js writes "width=device-width, initial-scale=1", and
+          visitors can zoom. No Geist Mono either: nothing used it (font-mono is the system's
+          monospace), yet every page preloaded its 57 KB file. */}
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
         <style>{`
 html {
   font-family: ${GeistSans.style.fontFamily};
   --font-sans: ${GeistSans.variable};
-  --font-mono: ${GeistMono.variable};
 }
         `}</style>
       </head>

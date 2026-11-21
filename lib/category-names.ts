@@ -1,17 +1,23 @@
 // Helper functions for category names
+//
+// The names Kyle publishes from the visibility editor are saved in category-visibility.json
+// (its categoryNames), and the site is rebuilt when he publishes, so they come with the
+// build. There is no /category-names.json: asking for it cost every page a 404.
 
-export async function getCategoryNames() {
-  try {
-    // Try to fetch from published file
-    const response = await fetch('/category-names.json', { cache: 'no-store' })
-    if (response.ok) {
-      return await response.json()
-    }
-  } catch (e) {
-    console.log('No custom category names found, using defaults')
+import publishedVisibility from '@/public/category-visibility.json'
+
+type CategoryNames = { groups: Record<string, string>; subcategories: Record<string, string> }
+
+export async function getCategoryNames(): Promise<CategoryNames> {
+  const defaults = defaultCategoryNames()
+  const published = (publishedVisibility as { categoryNames?: Partial<CategoryNames> }).categoryNames
+  return {
+    groups: { ...defaults.groups, ...published?.groups },
+    subcategories: { ...defaults.subcategories, ...published?.subcategories },
   }
-  
-  // Default category names
+}
+
+function defaultCategoryNames(): CategoryNames {
   return {
     groups: {
       'desks-workstations': 'Desks & Workstations',
