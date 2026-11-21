@@ -412,6 +412,15 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                   Home
                 </Link>
               )}
+
+              {/* Every category, as photo tiles */}
+              <Link
+                href="/products"
+                prefetch={false}
+                className="text-white hover:text-red-500 font-medium whitespace-nowrap transition-colors px-6"
+              >
+                Products
+              </Link>
               
               {/* Desks & Workstations Dropdown */}
               {categoryVisibility.showDesksWorkstations !== false && (
@@ -586,6 +595,18 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
               </Link>
             </div>
           )}
+
+          {/* Every category, as photo tiles */}
+          <div className="border-b">
+            <Link
+              href="/products"
+              prefetch={false}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-6 py-4 text-lg font-medium hover:bg-gray-50"
+            >
+              Products
+            </Link>
+          </div>
           
           {/* Desks & Workstations */}
           {categoryVisibility.showDesksWorkstations !== false && (

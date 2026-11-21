@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ChevronRight, Star, Shield, Truck } from 'lucide-react'
 import ImageWithLoader from '@/components/ui/ImageWithLoader'
@@ -111,6 +112,13 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
           >
             Call (801) 899-9406
           </a>
+          <Link
+            href="/products"
+            prefetch={false}
+            className="bg-white hover:bg-zinc-200 text-slate-900 font-bold text-base md:text-lg px-6 py-3 rounded-md shadow-lg transition-colors"
+          >
+            Browse products
+          </Link>
           <button
             onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             className="border border-white/20 hover:border-white/40 hover:bg-white/5 text-white font-bold text-base md:text-lg px-6 py-3 rounded-md transition-colors"
