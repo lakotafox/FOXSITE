@@ -200,6 +200,25 @@ NEXT_PUBLIC_GITHUB_TOKEN=github_pat_xxx
 - Auto-deploy from GitHub main branch
 - Build command: `npm run build`
 - Publish directory: `out`
+- `netlify.toml` is a link to `config/netlify.toml`; edit that file.
+
+### Catalog products and their pages
+- Each category with products has its own page, `/products/<category>`, built from
+  `public/products-<category>.json` with every product in the first HTML.
+- Photos (`public/images/catalog`) are cached by browsers for a week (`config/netlify.toml`).
+  A re-cropped photo keeps its file name, so someone who saw the old crop can keep seeing it
+  for up to a week; to show a new crop at once, give it a new file name and update the
+  product's `image` and `imageSmall`.
+- The first two photos on a category page load at once with `fetchpriority="high"`; every
+  other photo is lazy. Cards never show a photo larger than its own pixels.
+- The pages describe their products to search engines as plain `ListItem` entries (name, the
+  card's URL, photo), not `Product` items: Google wants a Product to carry an offer (a
+  price), a review or a rating, and Kyle publishes none of them. Don't add offers, prices or
+  ratings to quiet a Search Console warning.
+- The dealer catalog (`public/Catalog.pdf`, the flipbook and `public/catalog-pages/*.jpg`)
+  prints list prices. No page links to the PDF (`scripts/check-build.mjs` fails one that
+  does), and the PDF and page images are sent with `X-Robots-Tag: noindex`. Whether they stay
+  on the site is Kyle's call. The /catalog flipbook loads only when a visitor opens it.
 
 ## Analytics (GA4)
 
