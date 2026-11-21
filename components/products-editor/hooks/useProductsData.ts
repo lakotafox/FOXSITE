@@ -414,7 +414,9 @@ export function useProductsData(categoryId?: string) {
           title: getDefaultTitle(categoryId, i),
           image: defaultImages[i] || '/images/showroom-1.jpg',
           description: '',
-          features: ['Premium Quality', 'Professional Grade', 'Warranty Included'],
+          // No made-up selling points: a new product starts with no features, so nothing
+          // (a warranty, say) goes live that Kyle didn't write himself
+          features: [],
           price: ''
         }))
       }

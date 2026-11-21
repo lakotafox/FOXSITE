@@ -103,7 +103,7 @@ export default function GalleryPage() {
             Office Furniture Ideas
           </h1>
           <p className="text-zinc-400 mt-3">
-            A few office setups for inspiration. To see what we have in stock, visit our showroom at <span className="whitespace-nowrap">420 W Industrial Dr, Bldg LL</span>, Pleasant Grove, Utah.
+            A few office setups for inspiration. To see furniture in person, visit our showroom at <span className="whitespace-nowrap">420 W Industrial Dr, Bldg LL</span>, Pleasant Grove, Utah.
           </p>
         </div>
 
