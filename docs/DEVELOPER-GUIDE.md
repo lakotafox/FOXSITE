@@ -215,6 +215,15 @@ NEXT_PUBLIC_GITHUB_TOKEN=github_pat_xxx
   card's URL, photo), not `Product` items: Google wants a Product to carry an offer (a
   price), a review or a rating, and Kyle publishes none of them. Don't add offers, prices or
   ratings to quiet a Search Console warning.
+- `/products` opens on a photo tile per group (`components/products/CategoryTiles.tsx`, built on
+  the server and passed into the client page, `ProductsPageClient.tsx`). Each tile's photo is
+  a product picked by slug in `GROUPS`; if that product leaves its file, the category's first
+  photo stands in.
+- A category page's cards stay server HTML. `ProductGrid` adds, in the browser only, the old
+  cards' MagicBento glow (`bento-effects.ts`, loaded on wide screens with a mouse and no
+  reduced motion) and `PhotoViewer`, which opens from a card's photo. The photo is a plain
+  link to the image, so it works without JavaScript; the viewer reads the products from the
+  cards, so keep the card's `h2` title and its `Model #` row.
 - The dealer catalog (`public/Catalog.pdf`, the flipbook and `public/catalog-pages/*.jpg`)
   prints list prices. No page links to the PDF (`scripts/check-build.mjs` fails one that
   does), and the PDF and page images are sent with `X-Robots-Tag: noindex`. Whether they stay
