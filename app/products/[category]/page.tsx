@@ -1,0 +1,155 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import SiteHeader from '@/components/sections/SiteHeader'
+import Footer from '@/components/sections/Footer'
+import ContactForm from '@/components/products/ContactForm'
+import ProductCard from '@/components/products/ProductCard'
+import CategoryTabs from '@/components/products/CategoryTabs'
+import CallLink from '@/components/products/CallLink'
+import { CATEGORY_PAGES } from '@/lib/catalog'
+import { listWords, readCategory, seriesOf } from '@/lib/catalog-server'
+import { openGraphBase } from '@/lib/site-metadata'
+
+// One page per category with products, built from public/products-<category>.json, with
+// every product in the first HTML: the page Google reads for "executive desks Utah", say,
+// and for a model number. /products?category=<id> still works and shows the same products
+// in the browser.
+
+const SITE = 'https://foxbuiltstore.com'
+
+type Props = { params: Promise<{ category: string }> }
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return CATEGORY_PAGES.map(category => ({ category }))
+}
+
+function describe(id: string) {
+  const { name, products } = readCategory(id)
+  const series = seriesOf(products)
+  const count = products.length
+  const models = `${count} ${count === 1 ? 'model' : 'models'}`
+  const title = `${name}: ${models} | FoxBuilt Office Furniture, Utah`
+  const description =
+    `${name} from FoxBuilt's 2026 office furniture catalog: ${models}` +
+    (series.length ? `, including ${listWords(series)}` : '') +
+    `, with model numbers and dimensions. Ask FoxBuilt in Pleasant Grove, Utah for pricing.`
+  return { name, products, title, description }
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { category } = await params
+  const { title, description } = describe(category)
+  return {
+    title,
+    description,
+    alternates: { canonical: `/products/${category}` },
+    openGraph: { ...openGraphBase, url: `/products/${category}`, title, description },
+  }
+}
+
+// JSON for a <script> tag: "<" escaped so no product text can end the tag early
+const jsonForScript = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c')
+
+export default async function CategoryPage({ params }: Props) {
+  const { category } = await params
+  const { name, products } = describe(category)
+  const counts = Object.fromEntries(CATEGORY_PAGES.map(id => [id, readCategory(id).products.length]))
+  const url = `${SITE}/products/${category}`
+
+  // What the page lists, for search engines: each product's name, photo and model number.
+  // No brand, no offer and no price: the catalog's prices are list prices Kyle doesn't
+  // publish, and every order is quoted.
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    url,
+    numberOfItems: products.length,
+    itemListElement: products.map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Product',
+        name: product.title,
+        image: `${SITE}${product.image}`,
+        ...(product.model && !product.model.includes(',') ? { sku: product.model } : {}),
+      },
+    })),
+  }
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE}/products` },
+      { '@type': 'ListItem', position: 3, name, item: url },
+    ],
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-800">
+      <SiteHeader />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(itemList) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(breadcrumbs) }} />
+
+      <main className="pt-16 md:pt-[152px]">
+        <section className="border-b border-white/10 bg-slate-900">
+          <div className="container mx-auto px-4 py-8 md:py-10">
+            <nav aria-label="Breadcrumb" className="text-sm text-zinc-400">
+              <ol className="flex flex-wrap items-center gap-1.5">
+                <li><Link href="/" className="hover:text-white">Home</Link></li>
+                <li aria-hidden="true">/</li>
+                <li><Link href="/products" className="hover:text-white">Products</Link></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-zinc-200">{name}</li>
+              </ol>
+            </nav>
+            <h1 className="mt-4 text-3xl font-black tracking-tight text-white md:text-5xl">{name}</h1>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-300 md:text-lg">
+              {products.length} {name.toLowerCase()} from FoxBuilt&apos;s 2026 office furniture catalog, each with its
+              model number and dimensions as the catalog prints them. We quote every order, so there are no prices
+              here: tap <strong className="text-white">Request pricing</strong> on a product, or{' '}
+              <CallLink location="category" className="font-semibold text-red-400 underline-offset-4 hover:underline">
+                call (801) 899-9406
+              </CallLink>
+              . Our showroom is at 420 W Industrial Dr, Bldg LL, Pleasant Grove, Utah, open Monday to Friday, 10am to
+              5pm.
+            </p>
+          </div>
+        </section>
+
+        <section aria-label={`${name}: products`} className="container mx-auto px-4 py-10">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {products.map(product => (
+              <ProductCard key={product.slug || product.id} product={product} category={category} />
+            ))}
+          </div>
+          {products.length === 0 && (
+            <p className="text-center text-zinc-300">
+              Ask us about {name.toLowerCase()}: <CallLink location="category" className="text-red-400" />.
+            </p>
+          )}
+        </section>
+
+        <section className="border-t border-white/10 bg-slate-900">
+          <div className="container mx-auto px-4 py-10">
+            <p className="mb-6 text-lg font-bold text-white">More from the 2026 catalog</p>
+            <CategoryTabs current={category} counts={counts} />
+            <p className="mt-8 text-sm text-zinc-400">
+              Every product above is in our{' '}
+              <Link href="/catalog" className="text-zinc-200 underline underline-offset-4 hover:text-white">
+                2026 catalog
+              </Link>
+              , page by page.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <ContactForm />
+      <Footer />
+    </div>
+  )
+}

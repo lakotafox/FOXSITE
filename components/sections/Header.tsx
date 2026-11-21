@@ -10,6 +10,7 @@ import MapConfirmModal from '@/components/ui/MapConfirmModal'
 import RollingYearCounter from '@/components/ui/RollingYearCounter'
 import { builtCategoryVisibility, getCategoryVisibility } from '@/lib/category-visibility'
 import { getCategoryNames } from '@/lib/category-names'
+import { categoryHref } from '@/lib/catalog'
 import { trackCall } from '@/lib/track'
 
 interface HeaderProps {
@@ -425,16 +426,16 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                 {activeDropdown === 'desks' && (
                   <div className="absolute top-full left-0 mt-1 bg-slate-700 rounded-md shadow-lg py-2 min-w-[250px] z-50">
                     {categoryVisibility['executive-desks'] !== false && (
-                      <Link href="/products?category=executive-desks" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{dynamicPageName}</Link>
+                      <Link href={categoryHref('executive-desks')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{dynamicPageName}</Link>
                     )}
                     {categoryVisibility['computer-desks'] !== false && (
-                      <Link href="/products?category=computer-desks" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['computer-desks'] || 'Computer Desks'}</Link>
+                      <Link href={categoryHref('computer-desks')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['computer-desks'] || 'Computer Desks'}</Link>
                     )}
                     {categoryVisibility['standing-desks'] !== false && (
-                      <Link href="/products?category=standing-desks" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['standing-desks'] || 'Standing Desks'}</Link>
+                      <Link href={categoryHref('standing-desks')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['standing-desks'] || 'Standing Desks'}</Link>
                     )}
                     {categoryVisibility['modular-benching'] !== false && (
-                      <Link href="/products?category=modular-benching" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['modular-benching'] || 'Modular Benching Systems'}</Link>
+                      <Link href={categoryHref('modular-benching')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['modular-benching'] || 'Modular Benching Systems'}</Link>
                     )}
                   </div>
                 )}
@@ -454,16 +455,16 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                 {activeDropdown === 'cubicles' && (
                   <div className="absolute top-full left-0 mt-1 bg-slate-700 rounded-md shadow-lg py-2 min-w-[250px] z-50">
                     {categoryVisibility['cubicle-workstations'] !== false && (
-                      <Link href="/products?category=cubicle-workstations" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['cubicle-workstations'] || 'Cubicle Workstations'}</Link>
+                      <Link href={categoryHref('cubicle-workstations')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['cubicle-workstations'] || 'Cubicle Workstations'}</Link>
                     )}
                     {categoryVisibility['panel-systems'] !== false && (
-                      <Link href="/products?category=panel-systems" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['panel-systems'] || 'Panel Systems'}</Link>
+                      <Link href={categoryHref('panel-systems')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['panel-systems'] || 'Panel Systems'}</Link>
                     )}
                     {categoryVisibility['modular-cubicles'] !== false && (
-                      <Link href="/products?category=modular-cubicles" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['modular-cubicles'] || 'Modular Cubicles'}</Link>
+                      <Link href={categoryHref('modular-cubicles')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['modular-cubicles'] || 'Modular Cubicles'}</Link>
                     )}
                     {categoryVisibility['privacy-screens'] !== false && (
-                      <Link href="/products?category=privacy-screens" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['privacy-screens'] || 'Privacy Screens'}</Link>
+                      <Link href={categoryHref('privacy-screens')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['privacy-screens'] || 'Privacy Screens'}</Link>
                     )}
                   </div>
                 )}
@@ -482,11 +483,11 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                 </button>
                 {activeDropdown === 'seating' && (
                   <div className="absolute top-full left-0 mt-1 bg-slate-700 rounded-md shadow-lg py-2 min-w-[250px] z-50">
-                    <Link href="/products?category=task-chairs" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['task-chairs'] || 'Task Chairs'}</Link>
-                    <Link href="/products?category=executive-chairs" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['executive-chairs'] || 'Executive Chairs'}</Link>
-                    <Link href="/products?category=conference-chairs" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['conference-chairs'] || 'Conference Chairs'}</Link>
-                    <Link href="/products?category=drafting-stools" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['drafting-stools'] || 'Drafting Stools'}</Link>
-                    <Link href="/products?category=ergonomic-seating" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['ergonomic-seating'] || 'Ergonomic Seating'}</Link>
+                    <Link href={categoryHref('task-chairs')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['task-chairs'] || 'Task Chairs'}</Link>
+                    <Link href={categoryHref('executive-chairs')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['executive-chairs'] || 'Executive Chairs'}</Link>
+                    <Link href={categoryHref('conference-chairs')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['conference-chairs'] || 'Conference Chairs'}</Link>
+                    <Link href={categoryHref('drafting-stools')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['drafting-stools'] || 'Drafting Stools'}</Link>
+                    <Link href={categoryHref('ergonomic-seating')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['ergonomic-seating'] || 'Ergonomic Seating'}</Link>
                   </div>
                 )}
               </div>
@@ -504,11 +505,11 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                 </button>
                 {activeDropdown === 'storage' && (
                   <div className="absolute top-full left-0 mt-1 bg-slate-700 rounded-md shadow-lg py-2 min-w-[250px] z-50">
-                    <Link href="/products?category=filing-cabinets" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['filing-cabinets'] || 'Filing Cabinets'}</Link>
-                    <Link href="/products?category=shelving-units" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['shelving-units'] || 'Shelving Units'}</Link>
-                    <Link href="/products?category=bookcases" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['bookcases'] || 'Bookcases'}</Link>
-                    <Link href="/products?category=lockers" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['lockers'] || 'Lockers'}</Link>
-                    <Link href="/products?category=credenzas" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['credenzas'] || 'Credenzas'}</Link>
+                    <Link href={categoryHref('filing-cabinets')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['filing-cabinets'] || 'Filing Cabinets'}</Link>
+                    <Link href={categoryHref('shelving-units')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['shelving-units'] || 'Shelving Units'}</Link>
+                    <Link href={categoryHref('bookcases')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['bookcases'] || 'Bookcases'}</Link>
+                    <Link href={categoryHref('lockers')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['lockers'] || 'Lockers'}</Link>
+                    <Link href={categoryHref('credenzas')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['credenzas'] || 'Credenzas'}</Link>
                   </div>
                 )}
               </div>
@@ -526,10 +527,10 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                 </button>
                 {activeDropdown === 'conference' && (
                   <div className="absolute top-full left-0 mt-1 bg-slate-700 rounded-md shadow-lg py-2 min-w-[250px] z-50">
-                    <Link href="/products?category=conference-tables" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['conference-tables'] || 'Conference Tables'}</Link>
-                    <Link href="/products?category=meeting-chairs" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['meeting-chairs'] || 'Meeting Room Chairs'}</Link>
-                    <Link href="/products?category=collaborative-tables" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['collaborative-tables'] || 'Collaborative Tables'}</Link>
-                    <Link href="/products?category=av-carts" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['av-carts'] || 'AV Carts'}</Link>
+                    <Link href={categoryHref('conference-tables')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['conference-tables'] || 'Conference Tables'}</Link>
+                    <Link href={categoryHref('meeting-chairs')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['meeting-chairs'] || 'Meeting Room Chairs'}</Link>
+                    <Link href={categoryHref('collaborative-tables')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['collaborative-tables'] || 'Collaborative Tables'}</Link>
+                    <Link href={categoryHref('av-carts')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['av-carts'] || 'AV Carts'}</Link>
                   </div>
                 )}
               </div>
@@ -547,11 +548,11 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                 </button>
                 {activeDropdown === 'reception' && (
                   <div className="absolute top-full left-0 mt-1 bg-slate-700 rounded-md shadow-lg py-2 min-w-[250px] z-50">
-                    <Link href="/products?category=reception-desks" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['reception-desks'] || 'Reception Desks'}</Link>
-                    <Link href="/products?category=sofas" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['sofas'] || 'Sofas'}</Link>
-                    <Link href="/products?category=lounge-chairs" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['lounge-chairs'] || 'Lounge Chairs'}</Link>
-                    <Link href="/products?category=coffee-tables" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['coffee-tables'] || 'Coffee Tables'}</Link>
-                    <Link href="/products?category=side-tables" className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['side-tables'] || 'Side Tables'}</Link>
+                    <Link href={categoryHref('reception-desks')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['reception-desks'] || 'Reception Desks'}</Link>
+                    <Link href={categoryHref('sofas')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['sofas'] || 'Sofas'}</Link>
+                    <Link href={categoryHref('lounge-chairs')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['lounge-chairs'] || 'Lounge Chairs'}</Link>
+                    <Link href={categoryHref('coffee-tables')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['coffee-tables'] || 'Coffee Tables'}</Link>
+                    <Link href={categoryHref('side-tables')} className="block px-4 py-2 text-white hover:bg-slate-600 hover:text-red-500">{categoryNames?.subcategories?.['side-tables'] || 'Side Tables'}</Link>
                   </div>
                 )}
               </div>
@@ -598,10 +599,10 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
             </button>
             {expandedCategory === 'desks' && (
               <div className="bg-gray-50">
-                <Link href="/products?category=executive-desks" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{dynamicPageName}</Link>
-                <Link href="/products?category=computer-desks" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['computer-desks'] || 'Computer Desks'}</Link>
-                <Link href="/products?category=standing-desks" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['standing-desks'] || 'Standing Desks'}</Link>
-                <Link href="/products?category=modular-benching" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['modular-benching'] || 'Modular Benching Systems'}</Link>
+                <Link href={categoryHref('executive-desks')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{dynamicPageName}</Link>
+                <Link href={categoryHref('computer-desks')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['computer-desks'] || 'Computer Desks'}</Link>
+                <Link href={categoryHref('standing-desks')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['standing-desks'] || 'Standing Desks'}</Link>
+                <Link href={categoryHref('modular-benching')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['modular-benching'] || 'Modular Benching Systems'}</Link>
               </div>
             )}
           </div>
@@ -619,10 +620,10 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
             </button>
             {expandedCategory === 'cubicles' && (
               <div className="bg-gray-50">
-                <Link href="/products?category=cubicle-workstations" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['cubicle-workstations'] || 'Cubicle Workstations'}</Link>
-                <Link href="/products?category=panel-systems" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['panel-systems'] || 'Panel Systems'}</Link>
-                <Link href="/products?category=modular-cubicles" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['modular-cubicles'] || 'Modular Cubicles'}</Link>
-                <Link href="/products?category=privacy-screens" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['privacy-screens'] || 'Privacy Screens'}</Link>
+                <Link href={categoryHref('cubicle-workstations')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['cubicle-workstations'] || 'Cubicle Workstations'}</Link>
+                <Link href={categoryHref('panel-systems')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['panel-systems'] || 'Panel Systems'}</Link>
+                <Link href={categoryHref('modular-cubicles')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['modular-cubicles'] || 'Modular Cubicles'}</Link>
+                <Link href={categoryHref('privacy-screens')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['privacy-screens'] || 'Privacy Screens'}</Link>
               </div>
             )}
           </div>
@@ -640,11 +641,11 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
             </button>
             {expandedCategory === 'seating' && (
               <div className="bg-gray-50">
-                <Link href="/products?category=task-chairs" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['task-chairs'] || 'Task Chairs'}</Link>
-                <Link href="/products?category=executive-chairs" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['executive-chairs'] || 'Executive Chairs'}</Link>
-                <Link href="/products?category=conference-chairs" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['conference-chairs'] || 'Conference Chairs'}</Link>
-                <Link href="/products?category=drafting-stools" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['drafting-stools'] || 'Drafting Stools'}</Link>
-                <Link href="/products?category=ergonomic-seating" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['ergonomic-seating'] || 'Ergonomic Seating'}</Link>
+                <Link href={categoryHref('task-chairs')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['task-chairs'] || 'Task Chairs'}</Link>
+                <Link href={categoryHref('executive-chairs')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['executive-chairs'] || 'Executive Chairs'}</Link>
+                <Link href={categoryHref('conference-chairs')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['conference-chairs'] || 'Conference Chairs'}</Link>
+                <Link href={categoryHref('drafting-stools')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['drafting-stools'] || 'Drafting Stools'}</Link>
+                <Link href={categoryHref('ergonomic-seating')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['ergonomic-seating'] || 'Ergonomic Seating'}</Link>
               </div>
             )}
           </div>
@@ -662,11 +663,11 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
             </button>
             {expandedCategory === 'storage' && (
               <div className="bg-gray-50">
-                <Link href="/products?category=filing-cabinets" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['filing-cabinets'] || 'Filing Cabinets'}</Link>
-                <Link href="/products?category=shelving-units" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['shelving-units'] || 'Shelving Units'}</Link>
-                <Link href="/products?category=bookcases" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['bookcases'] || 'Bookcases'}</Link>
-                <Link href="/products?category=lockers" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['lockers'] || 'Lockers'}</Link>
-                <Link href="/products?category=credenzas" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['credenzas'] || 'Credenzas'}</Link>
+                <Link href={categoryHref('filing-cabinets')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['filing-cabinets'] || 'Filing Cabinets'}</Link>
+                <Link href={categoryHref('shelving-units')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['shelving-units'] || 'Shelving Units'}</Link>
+                <Link href={categoryHref('bookcases')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['bookcases'] || 'Bookcases'}</Link>
+                <Link href={categoryHref('lockers')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['lockers'] || 'Lockers'}</Link>
+                <Link href={categoryHref('credenzas')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['credenzas'] || 'Credenzas'}</Link>
               </div>
             )}
           </div>
@@ -684,10 +685,10 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
             </button>
             {expandedCategory === 'conference' && (
               <div className="bg-gray-50">
-                <Link href="/products?category=conference-tables" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['conference-tables'] || 'Conference Tables'}</Link>
-                <Link href="/products?category=meeting-chairs" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['meeting-chairs'] || 'Meeting Room Chairs'}</Link>
-                <Link href="/products?category=collaborative-tables" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['collaborative-tables'] || 'Collaborative Tables'}</Link>
-                <Link href="/products?category=av-carts" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['av-carts'] || 'AV Carts'}</Link>
+                <Link href={categoryHref('conference-tables')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['conference-tables'] || 'Conference Tables'}</Link>
+                <Link href={categoryHref('meeting-chairs')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['meeting-chairs'] || 'Meeting Room Chairs'}</Link>
+                <Link href={categoryHref('collaborative-tables')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['collaborative-tables'] || 'Collaborative Tables'}</Link>
+                <Link href={categoryHref('av-carts')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['av-carts'] || 'AV Carts'}</Link>
               </div>
             )}
           </div>
@@ -705,11 +706,11 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
             </button>
             {expandedCategory === 'reception' && (
               <div className="bg-gray-50">
-                <Link href="/products?category=reception-desks" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['reception-desks'] || 'Reception Desks'}</Link>
-                <Link href="/products?category=sofas" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['sofas'] || 'Sofas'}</Link>
-                <Link href="/products?category=lounge-chairs" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['lounge-chairs'] || 'Lounge Chairs'}</Link>
-                <Link href="/products?category=coffee-tables" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['coffee-tables'] || 'Coffee Tables'}</Link>
-                <Link href="/products?category=side-tables" onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['side-tables'] || 'Side Tables'}</Link>
+                <Link href={categoryHref('reception-desks')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['reception-desks'] || 'Reception Desks'}</Link>
+                <Link href={categoryHref('sofas')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['sofas'] || 'Sofas'}</Link>
+                <Link href={categoryHref('lounge-chairs')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['lounge-chairs'] || 'Lounge Chairs'}</Link>
+                <Link href={categoryHref('coffee-tables')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['coffee-tables'] || 'Coffee Tables'}</Link>
+                <Link href={categoryHref('side-tables')} onClick={() => setMobileMenuOpen(false)} className="block px-12 py-3 hover:bg-gray-100">{categoryNames?.subcategories?.['side-tables'] || 'Side Tables'}</Link>
               </div>
             )}
           </div>

@@ -64,7 +64,8 @@ export default function ProductCard({ product, category }: { product: CatalogPro
           </details>
         )}
         <PricingButton
-          product={product}
+          // only what the button uses: the page carries a client component's props twice
+          product={{ id: product.id, slug: product.slug, title: product.title, model: product.model, parts: product.parts }}
           category={category}
           className="mt-auto inline-flex items-center justify-center rounded-lg bg-red-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         />

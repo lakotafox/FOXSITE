@@ -13,6 +13,7 @@ import ContactForm from '@/components/products/ContactForm'
 import RequestPricing from '@/components/products/RequestPricing'
 import ASCIISection from '@/components/sections/ASCIISection'
 import Footer from '@/components/sections/Footer'
+import CategoryTabs from '@/components/products/CategoryTabs'
 import { getPublishedProductsPageItems } from '@/lib/products-page-data'
 import { getCategoryNames } from '@/lib/category-names'
 
@@ -335,6 +336,14 @@ export default function ProductsPage() {
           <h1 className="text-sm md:text-base font-bold text-center uppercase tracking-widest text-zinc-400">
             Office furniture in <span className="whitespace-nowrap">Pleasant Grove, Utah</span>
           </h1>
+        </div>
+      </section>
+
+      {/* Every category with products, linked to its own page (/products/<category>), which
+          shows its products in the first HTML. ?category= below keeps working. */}
+      <section className="bg-slate-900 pt-6 pb-8">
+        <div className="container mx-auto px-4">
+          <CategoryTabs />
         </div>
       </section>
 
