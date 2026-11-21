@@ -3,22 +3,17 @@ import { CATEGORIES, CATEGORY_PAGES } from '@/lib/catalog'
 
 // The categories with products, as plain links to their pages (/products/<id>), grouped as
 // in the header's menus. They are in the first HTML, so search engines find every category
-// page from /products, /catalog and each category page.
+// page from /catalog and each category page (/products has CategoryTiles instead).
 //
 // The links don't prefetch: Next would otherwise download all 25 pages' data as soon as the
 // pills come into view (about 220 KB on a phone). The pages are static, so a tap is quick.
-//
-// layout "row" (for /products): one line of pills that scrolls sideways on a phone instead
-// of filling its first screen, and wraps without group names on a wider screen.
 export default function CategoryTabs({
   current,
   counts,
-  layout = 'grouped',
   className = '',
 }: {
   current?: string // the category of the page it is on
   counts?: Record<string, number> // products per category, when the page knows them
-  layout?: 'grouped' | 'row'
   className?: string
 }) {
   const withPages = CATEGORIES.filter(category => (CATEGORY_PAGES as readonly string[]).includes(category.id))
@@ -44,16 +39,6 @@ export default function CategoryTabs({
           ) : null}
         </Link>
       </li>
-    )
-  }
-
-  if (layout === 'row') {
-    return (
-      <nav aria-label="Product categories" className={className}>
-        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
-          {withPages.map(pill)}
-        </ul>
-      </nav>
     )
   }
 
