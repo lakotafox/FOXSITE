@@ -167,7 +167,7 @@
         "price": "Request pricing",
         "model": "14010",
         "series": "Wren Series",
-        "finish": "Black",
+        "finish": "Brown, Black, or Gray",
         "dimensions": "",
         "catalogPage": 136
       },
@@ -313,6 +313,6 @@
   },
   "productsCrops": {},
   "pageName": "Conference Chairs",
-  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "lastUpdated": "2026-11-21T12:00:00.000Z",
   "updatedBy": "Catalog import (2026 catalog)"
 }

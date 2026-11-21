@@ -52,31 +52,6 @@
         "catalogPage": 55
       },
       {
-        "id": 1134,
-        "slug": "15in-high-pet-privacy-panel",
-        "title": "15\" High PET Privacy Panel",
-        "image": "/images/catalog/15in-high-pet-privacy-panel-640.webp",
-        "imageSmall": "/images/catalog/15in-high-pet-privacy-panel-320.webp",
-        "imageWidth": 214,
-        "imageHeight": 177,
-        "imageSmallWidth": 214,
-        "imageSmallHeight": 177,
-        "description": "PET privacy panel, 15\" high, that mounts above or below the work surface and must be used with PLTSBUDMSGL or PLTSBUDMDUAL mounting brackets. PET panel finishes are Ash, Blue, Charcoal and Green.",
-        "features": [
-          "PLTPETP1524 24\"W, PLTPETP1542 42\"W, PLTPETP1554 54\"W x 15\"H",
-          "PLTPETP1558 58\"W, PLTPETP1564 64\"W, PLTPETP1569 69\"W x 15\"H",
-          "Finishes: Ash, Blue, Charcoal, Green",
-          "Mounts above or below the work surface",
-          "Requires PLTSBUDMSGL or PLTSBUDMDUAL brackets"
-        ],
-        "price": "Request pricing",
-        "model": "",
-        "series": "",
-        "finish": "",
-        "dimensions": "",
-        "catalogPage": 55
-      },
-      {
         "id": 1135,
         "slug": "fabric-privacy-divider",
         "title": "Fabric Privacy Divider",
@@ -162,7 +137,7 @@
           "Mounts above or below the work surface",
           "Lightweight, eco-friendly PET",
           "Colors: Ash, Blue, Charcoal and Green",
-          "Must be used with mounting brackets"
+          "Must be used with PLTSBUDMSGL or PLTSBUDMDUAL mounting brackets (catalog page 55)"
         ],
         "price": "Request pricing",
         "model": "PLTPETP1524, PLTPETP1542, PLTPETP1554, PLTPETP1558, PLTPETP1564, PLTPETP1569",
@@ -200,6 +175,6 @@
   },
   "productsCrops": {},
   "pageName": "Privacy Screens",
-  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "lastUpdated": "2026-11-21T12:00:00.000Z",
   "updatedBy": "Catalog import (2026 catalog)"
 }

@@ -30,7 +30,7 @@
       {
         "id": 1139,
         "slug": "deluxe-electric-height-adjustable-table-plteab4872e3s2mwf24",
-        "title": "Deluxe Electric Height Adjustable Table",
+        "title": "Deluxe Electric Height Adjustable Table Base",
         "image": "/images/catalog/deluxe-electric-height-adjustable-table-plteab4872e3s2mwf24-640.webp",
         "imageSmall": "/images/catalog/deluxe-electric-height-adjustable-table-plteab4872e3s2mwf24-320.webp",
         "imageWidth": 335,
@@ -49,13 +49,13 @@
         "model": "PLTEAB4872E3S2MWF24",
         "series": "Height Adjustable Tables",
         "finish": "",
-        "dimensions": "24\" x 72\"",
+        "dimensions": "",
         "catalogPage": 57
       },
       {
         "id": 1140,
         "slug": "deluxe-electric-height-adjustable-corner-table-pltecab6078e3s3mlwf",
-        "title": "Deluxe Electric Height Adjustable Corner Table",
+        "title": "Deluxe Electric Height Adjustable Corner Table Base",
         "image": "/images/catalog/deluxe-electric-height-adjustable-corner-table-pltecab6078e3s3mlwf-640.webp",
         "imageSmall": "/images/catalog/deluxe-electric-height-adjustable-corner-table-pltecab6078e3s3mlwf-320.webp",
         "imageWidth": 374,
@@ -80,7 +80,7 @@
       {
         "id": 1141,
         "slug": "standard-electric-height-adjustable-table-plteab4872ulwf24",
-        "title": "Standard Electric Height Adjustable Table",
+        "title": "Standard Electric Height Adjustable Table Base",
         "image": "/images/catalog/standard-electric-height-adjustable-table-plteab4872ulwf24-640.webp",
         "imageSmall": "/images/catalog/standard-electric-height-adjustable-table-plteab4872ulwf24-320.webp",
         "imageWidth": 266,
@@ -99,7 +99,7 @@
         "model": "PLTEAB4872ULWF24",
         "series": "Height Adjustable Tables",
         "finish": "",
-        "dimensions": "24\" x 60\"",
+        "dimensions": "",
         "catalogPage": 57
       },
       {
@@ -131,14 +131,14 @@
       {
         "id": 1143,
         "slug": "deluxe-electric-height-adjustable-desk-hadsd5001n",
-        "title": "Deluxe Electric Height Adjustable Desk",
+        "title": "Deluxe Electric Height Adjustable Desk Base",
         "image": "/images/catalog/deluxe-electric-height-adjustable-desk-hadsd5001n-640.webp",
         "imageSmall": "/images/catalog/deluxe-electric-height-adjustable-desk-hadsd5001n-320.webp",
         "imageWidth": 248,
         "imageHeight": 144,
         "imageSmallWidth": 248,
         "imageSmallHeight": 144,
-        "description": "Deluxe Electric Height Adjustable Desk Base (HADSD5001N) with a PLT3072 30\" x 72\" work surface: 3 stage legs, 2 motors, height range with top 25.5\" to 51\" and a 265 lbs weight rating. Laminate base in Aspen, Espresso, Modern Walnut, White, Newport Gray or Silver Birch, with height adjustable legs in Silver, White or Black.",
+        "description": "Deluxe Electric Height Adjustable Desk Base (HADSD5001N), shown with the 30\" x 72\" Work Surface (PLT3072): 3 stage legs, 2 motors, height range with top 25.5\" to 51\" and a 265 lbs weight rating. Laminate base available in Aspen, Espresso, Modern Walnut, White, Newport Gray or Silver Birch, with height adjustable legs in Silver, White or Black.",
         "features": [
           "Anti-collision protection and programmable memory handset",
           "Adjustable glides",
@@ -150,7 +150,7 @@
         "model": "HADSD5001N",
         "series": "Height Adjustable Desk",
         "finish": "",
-        "dimensions": "30\" x 72\"",
+        "dimensions": "",
         "catalogPage": 58
       },
       {
@@ -209,6 +209,6 @@
   },
   "productsCrops": {},
   "pageName": "Standing Desks",
-  "lastUpdated": "2026-11-20T23:59:00.000Z",
+  "lastUpdated": "2026-11-21T12:00:00.000Z",
   "updatedBy": "Catalog import (2026 catalog)"
 }
