@@ -108,7 +108,8 @@ const MIN_LANDING_WORDS = 300
 // A hub shows real products, not only links: at least this many product cards
 const MIN_HUB_CARDS = 8
 // The homepage's first screen says what and where (fix 1), under this title (fix 6)
-const HOME_H1 = 'New and used office furniture in Pleasant Grove, Utah'
+// The homepage H1 holds the name and one line saying what and where; it must name both
+const HOME_H1 = 'office furniture · Pleasant Grove, UT'
 const HOME_TITLE = 'New & Used Office Furniture in Pleasant Grove, UT | FoxBuilt'
 // Lines Kyle hasn't confirmed (onsite-fixes.md, fix 3), matched in the public pages' text,
 // titles, descriptions and structured data. When Kyle confirms one, take it off this list.
@@ -429,13 +430,13 @@ const rules = [
   },
   {
     task: 'pages',
-    title: `/ says what and where in its H1 ("${HOME_H1}"), under the title "${HOME_TITLE}"`,
+    title: `/ says what and where in its H1 (containing "${HOME_H1}"), under the title "${HOME_TITLE}"`,
     check: () => {
       const page = pageAt('/')
       if (!page) return ['/: no page in out/']
       const problems = []
       const h1s = headings(page.html)
-      if (h1s.length !== 1 || h1s[0] !== HOME_H1) problems.push(`${page.name}: H1 is ${JSON.stringify(h1s)}`)
+      if (h1s.length !== 1 || !h1s[0].includes(HOME_H1)) problems.push(`${page.name}: H1 is ${JSON.stringify(h1s)}`)
       const title = decode((page.html.match(/<title>([^<]*)<\/title>/) || [])[1] || '')
       if (title !== HOME_TITLE) problems.push(`${page.name}: title is "${title}"`)
       if (/<meta\b[^>]*name="keywords"/i.test(page.html)) problems.push(`${page.name}: still has a keywords meta tag`)

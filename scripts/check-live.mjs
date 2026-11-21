@@ -43,7 +43,7 @@ const LANDING_PAGES = {
   '/products/cubicle-workstations': 'Office cubicles and workstations',
   '/office-furniture-installation': 'Office furniture delivery and installation from Ogden to Salem',
 }
-const HOME_H1 = 'New and used office furniture in Pleasant Grove, Utah'
+const HOME_H1 = 'office furniture · Pleasant Grove, UT'
 
 const USAGE = 'usage: node scripts/check-live.mjs <origin> [--preview]'
 const args = process.argv.slice(2)
@@ -113,7 +113,7 @@ function checkLanding(html, h1) {
 // The homepage: says what and where in its H1, and shows the number in its header
 function checkHome(html) {
   const problems = []
-  if (!h1sOf(html).includes(HOME_H1)) problems.push(`no H1 "${HOME_H1}" (H1: ${JSON.stringify(h1sOf(html))})`)
+  if (!h1sOf(html).some(h1 => h1.includes(HOME_H1))) problems.push(`no H1 "${HOME_H1}" (H1: ${JSON.stringify(h1sOf(html))})`)
   const header = (html.match(/<header\b[\s\S]*?<\/header>/) || [''])[0]
   if (!/href="tel:\+18018999406"[^>]*>\s*\(801\) 899-9406\s*</.test(header)) problems.push('no "(801) 899-9406" as text in the header')
   return problems
