@@ -333,17 +333,21 @@ export default function ProductsPage() {
       {/* Page Title - with proper spacing from fixed header */}
       <section className="bg-slate-900 pt-8 mt-14 md:mt-[200px]">
         <div className="container mx-auto px-4">
-          <h1 className="text-sm md:text-base font-bold text-center uppercase tracking-widest text-zinc-400">
+          <h1 className="text-2xl md:text-4xl font-black tracking-tight text-white">
             Office furniture in <span className="whitespace-nowrap">Pleasant Grove, Utah</span>
           </h1>
+          <p className="mt-2 max-w-3xl text-base text-zinc-300">
+            Pick a category to see its products from our 2026 catalog, with model numbers and sizes. We quote every order.
+          </p>
         </div>
       </section>
 
       {/* Every category with products, linked to its own page (/products/<category>), which
-          shows its products in the first HTML. ?category= below keeps working. */}
-      <section className="bg-slate-900 pt-6 pb-8">
+          shows its products in the first HTML. One sideways-scrolling row on a phone, so the
+          pills don't fill its first screen. ?category= below keeps working. */}
+      <section className="bg-slate-900 pt-5 pb-6">
         <div className="container mx-auto px-4">
-          <CategoryTabs />
+          <CategoryTabs layout="row" />
         </div>
       </section>
 
