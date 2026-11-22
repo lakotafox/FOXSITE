@@ -1,79 +1,17 @@
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import CatalogFlipbook from '@/components/catalog/CatalogFlipbook'
-import CategoryTabs from '@/components/products/CategoryTabs'
 import CallLink from '@/components/products/CallLink'
 import ContactForm from '@/components/products/ContactForm'
 import Footer from '@/components/sections/Footer'
 
-// /catalog: the 2026 catalog as a flipbook, which loads when a visitor opens it, so
-// everything else on the page (what the catalog covers, its table of contents and the
-// category pages made from it) is in the first HTML. No link to public/Catalog.pdf: the
-// dealer catalog prints list prices, and Kyle doesn't publish prices (scripts/check-build.mjs
-// fails a page that links to it).
+// /catalog: the 2026 catalog as the site's own flipbook, then one line and a button to the
+// products. No link to public/Catalog.pdf: the dealer catalog prints list prices, and Kyle
+// doesn't publish prices (scripts/check-build.mjs fails a page that links to it).
 
 const PAGES = 164 // pages in the catalog
 
-// The catalog's table of contents (its page 3), with the page numbers printed on its pages.
-// Chair mats, page 158, are only in the side tabs.
-const SECTIONS: { name: string; starts: string; parts: [string, string][] }[] = [
-  {
-    name: 'Desking',
-    starts: '02',
-    parts: [
-      ['Classic Laminate', '02–32'],
-      ['Riser Series', '34–35'],
-      ['Elements Collection', '38–43'],
-      ['Encore Collection', '44–45'],
-      ['Signature Collection', '46–50'],
-      ['Struxture Series', '52–53'],
-      ['Height Adjustable', '56–58'],
-      ['Pedestals', '156–157'],
-    ],
-  },
-  {
-    name: 'Panels',
-    starts: '60',
-    parts: [
-      ['Drawing Services', '61'],
-      ['Webb Panels', '62–67'],
-      ['SpaceMax Panels', '68'],
-      ['Borders', '70–71'],
-    ],
-  },
-  {
-    name: 'Tables & Presentations',
-    starts: '72',
-    parts: [
-      ['Training Room Tables', '72–75'],
-      ['Gathering Tables', '76–77'],
-      ['Conference Tables', '78–85'],
-      ['Occasional Tables', '86–89'],
-    ],
-  },
-  {
-    name: 'Seating',
-    starts: '90',
-    parts: [
-      ['Chair Guide', '92–95'],
-      ['Reception & Lounge', '96–103'],
-      ['Guest & Multi-Purpose', '104–117'],
-      ['Drafting & Bar Height', '118–122'],
-      ['Management & Conference', '123–141'],
-      ['Task', '142–152'],
-      ['Healthcare', '153'],
-      ['Big & Tall', '154–155'],
-    ],
-  },
-  {
-    name: 'Chair Mats',
-    starts: '158',
-    parts: [],
-  },
-]
-
 export default function CatalogPage() {
-
   return (
     <div className="min-h-screen bg-slate-900">
       {/* Top bar */}
@@ -87,50 +25,22 @@ export default function CatalogPage() {
 
       <CatalogFlipbook />
 
+      {/* One line and a button under the flipbook: the product pages carry the details. */}
       <main className="border-t border-white/10 bg-slate-900 text-zinc-300">
-        <section className="container mx-auto max-w-5xl px-4 py-12">
-          <h2 className="text-2xl font-black tracking-tight text-white md:text-3xl">What&apos;s in the catalog</h2>
-          <p className="mt-4 text-base leading-relaxed md:text-lg">
-            FoxBuilt&apos;s 2026 office furniture catalog has {PAGES} pages: desking, panels, tables and seating,
-            plus pedestals, accessories and chair mats. Flip through it above. Many of its products are also
-            on our product pages, one page per category, with their model numbers and dimensions. To ask about
-            anything in it,{' '}
+        <section className="container mx-auto max-w-3xl px-4 py-10 text-center">
+          <p className="text-base leading-relaxed md:text-lg">
+            Our {PAGES}-page 2026 catalog: desks, cubicles, tables and seating. Questions?{' '}
             <CallLink location="catalog_page" className="font-semibold text-red-400 underline-offset-4 hover:underline">
-              call (801) 899-9406
-            </CallLink>{' '}
-            or send us a message below.
+              Call (801) 899-9406
+            </CallLink>
           </p>
-        </section>
-
-        <section className="container mx-auto max-w-5xl px-4 pb-12">
-          <h2 className="text-xl font-bold text-white">Sections and pages</h2>
-          <p className="mt-2 text-sm text-zinc-400">The page numbers printed in the catalog.</p>
-          <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {SECTIONS.map(section => (
-              <div key={section.name}>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-400">
-                  {section.name} <span className="font-normal text-zinc-400">· page {section.starts}</span>
-                </h3>
-                {section.parts.length > 0 && <ul className="mt-3 space-y-1.5">
-                  {section.parts.map(([part, pages]) => (
-                    <li key={part} className="flex justify-between gap-4 border-b border-white/5 pb-1.5">
-                      <span className="text-zinc-200">{part}</span>
-                      <span className="tabular-nums text-zinc-400">
-                        {pages.includes('–') ? 'pages' : 'page'} {pages}
-                      </span>
-                    </li>
-                  ))}
-                </ul>}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="border-t border-white/10">
-          <div className="container mx-auto max-w-5xl px-4 py-12">
-            <h2 className="mb-6 text-xl font-bold text-white">Products from the catalog, by category</h2>
-            <CategoryTabs />
-          </div>
+          <Link
+            href="/products"
+            prefetch={false}
+            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-md bg-white px-6 py-3 font-bold text-slate-900 transition-colors hover:bg-zinc-200"
+          >
+            Browse all products →
+          </Link>
         </section>
       </main>
 
