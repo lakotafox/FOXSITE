@@ -35,15 +35,12 @@ export default function ProductsPageClient({ categories }: { categories: React.R
       {/* Header with full navigation */}
       <Header showAddress={showAddress} setShowAddress={setShowAddress} />
 
-      {/* A plain title and one line on what to do, then a big photo tile per group of
-          categories: on a phone the first tile shows on the first screen, instead of rows
-          of small category pills. */}
+      {/* A short title (the page's one H1, for search engines too), then a big photo tile per
+          group: the tiles explain themselves, so no instruction line. No town in the title:
+          the homepage and the delivery page cover where we are. */}
       <section className="bg-slate-900 pt-8 mt-14 md:mt-[152px]">
         <div className="container mx-auto px-4">
-          <h1 className="text-2xl md:text-4xl font-black tracking-tight text-white">
-            Office furniture in <span className="whitespace-nowrap">Pleasant Grove, Utah</span>
-          </h1>
-          <p className="mt-2 max-w-3xl text-base text-zinc-300">Pick a category to browse.</p>
+          <h1 className="text-2xl md:text-4xl font-black tracking-tight text-white">Office furniture</h1>
         </div>
       </section>
 
