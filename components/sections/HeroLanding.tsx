@@ -103,7 +103,7 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
           <Star3DCSS filled={true} size={20} />
           <Star3DCSS filled={true} size={20} />
           <Star3DCSS filled={true} size={20} />
-          <span className="text-white text-sm md:text-base font-semibold ml-2">5.0 on Google</span>
+          <span className="text-white text-sm md:text-base font-semibold ml-2">5.0 on Google · 115 reviews</span>
         </a>
 
       </div>
