@@ -62,11 +62,8 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
         {/* One heading: the name big, then what we sell and where in one small line. Both are
             in the H1, so Google reads "office furniture in Pleasant Grove" as the page's topic. */}
         <h1 className="bg-black/50 backdrop-blur-sm border-2 border-white/20 rounded-lg px-4 md:px-8 py-3 md:py-4 inline-block">
-          <span className="block text-3xl md:text-6xl lg:text-7xl font-bold leading-tight uppercase">
-            <span className="text-red-500">Fox</span>
-            <span className="text-white">Built</span>{' '}
-            <span className="text-blue-500">Office</span>{' '}
-            <span className="text-white">Furniture</span>
+          <span className="block text-white text-3xl md:text-6xl lg:text-7xl font-bold leading-tight uppercase">
+            FoxBuilt Office Furniture
           </span>
           {/* Plain text, so it reads 1999 from the first frame */}
           <span className="block text-white text-sm md:text-xl font-bold mt-1">EST. 1999</span>
