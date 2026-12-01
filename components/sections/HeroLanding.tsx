@@ -68,7 +68,7 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
           {/* Plain text, so it reads 1999 from the first frame */}
           <span className="block text-white text-sm md:text-xl font-bold mt-1">EST. 1999</span>
           <span className="block mt-2 text-sm md:text-lg font-medium text-zinc-200">
-            New &amp; used office furniture · Pleasant Grove, UT
+            New &amp; Used Office Furniture · Pleasant Grove, UT
           </span>
         </h1>
 
