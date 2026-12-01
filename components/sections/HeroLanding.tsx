@@ -34,7 +34,7 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-zinc-900">
-      {/* Background Image with Overlay */}
+      {/* Background photo, no tint (Khabe): the text carries its own shadow */}
       <div className="absolute inset-0 z-0">
         {galleryImages.length > 0 && getImageUrl && (
           <div className="absolute inset-0">
@@ -46,7 +46,6 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
               priority
               onLoadComplete={() => setImagesLoaded(true)}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/70 to-slate-900/40" />
           </div>
         )}
         {/* Fallback gradient if no images */}
@@ -61,7 +60,7 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
 
         {/* One heading: the name big, then what we sell and where in one small line. Both are
             in the H1, so Google reads "office furniture in Pleasant Grove" as the page's topic. */}
-        <h1 className="inline-block px-4 [text-shadow:0_2px_12px_rgba(0,0,0,0.75)]">
+        <h1 className="inline-block px-4 [text-shadow:0_2px_4px_rgba(0,0,0,0.9),0_4px_24px_rgba(0,0,0,0.8)]">
           <span className="block text-white text-3xl md:text-6xl lg:text-7xl font-bold leading-tight uppercase">
             FoxBuilt Office Furniture
           </span>
@@ -103,7 +102,7 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
           <Star3DCSS filled={true} size={20} />
           <Star3DCSS filled={true} size={20} />
           <Star3DCSS filled={true} size={20} />
-          <span className="text-white text-sm md:text-base font-semibold ml-2">5.0 on Google · 115 reviews</span>
+          <span className="text-white text-sm md:text-base font-semibold ml-2 [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.8)]">5.0 on Google · 115 reviews</span>
         </a>
 
       </div>
