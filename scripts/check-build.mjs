@@ -109,7 +109,7 @@ const MIN_LANDING_WORDS = 300
 const MIN_HUB_CARDS = 8
 // The homepage's first screen says what and where (fix 1), under this title (fix 6)
 // The homepage H1 holds the name and one line saying what and where; it must name both
-const HOME_H1 = 'office furniture · Pleasant Grove, UT'
+const HOME_H1 = 'Office Furniture · Pleasant Grove, UT'
 const HOME_TITLE = 'New & Used Office Furniture in Pleasant Grove, UT | FoxBuilt'
 // Lines Kyle hasn't confirmed (onsite-fixes.md, fix 3), matched in the public pages' text,
 // titles, descriptions and structured data. When Kyle confirms one, take it off this list.
