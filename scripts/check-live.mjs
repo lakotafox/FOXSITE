@@ -14,6 +14,8 @@
 //   first catalog photo must load as an image. So must a hub (/products/office-chairs).
 // - The landing pages are in the sitemap, and each shows its H1, a tel: link and a Request
 //   pricing link in its HTML; / shows its own H1 and the number in its header.
+// - The draft pages (DRAFT_PAGES) are not in the sitemap, / doesn't link to them, and where
+//   one is deployed, every robots tag on it says noindex (in both modes).
 // - The dealer catalog's PDF and page images (they print list prices) answer with
 //   "X-Robots-Tag: noindex", and catalog photos are cached for a week (config/netlify.toml).
 // Both modes check that /foxbot answers 301 to /; production also checks the old domain.
@@ -44,6 +46,9 @@ const LANDING_PAGES = {
   '/office-furniture-installation': 'Office furniture delivery and installation from Ogden to Salem',
 }
 const HOME_H1 = 'Office Furniture · Pleasant Grove, UT'
+// The draft pages, kept from Google and visitors until Kyle OKs them (scripts/check-build.mjs
+// has the same list and says how one goes live)
+const DRAFT_PAGES = ['/kyle-fox', '/office-furniture-salt-lake-city']
 
 const USAGE = 'usage: node scripts/check-live.mjs <origin> [--preview]'
 const args = process.argv.slice(2)
@@ -161,6 +166,15 @@ function robots(html) {
   return [...new Set(said)].join(' / ')
 }
 
+// The path a link points at on the site, without a trailing slash ("" for one that isn't a URL)
+function pathOf(href) {
+  try {
+    return new URL(href, SITE).pathname.replace(/\/+$/, '') || '/'
+  } catch {
+    return ''
+  }
+}
+
 // https://foxbuiltstore.com and https://foxbuiltstore.com/ name the same page.
 function normalUrl(url) {
   const parsed = new URL(url, SITE)
@@ -197,11 +211,38 @@ await check(`${origin}/sitemap.xml lists the pages`, async () => {
     .map(entry => new URL(entry.replace(/<\/?loc>/g, '').trim(), SITE).href)
   if (!locs.length) return ['no <loc> entries']
   const paths = locs.map(loc => new URL(loc).pathname)
-  return Object.keys(LANDING_PAGES).filter(path => !paths.includes(path)).map(path => `lacks ${path}`)
+  return [
+    ...Object.keys(LANDING_PAGES).filter(path => !paths.includes(path)).map(path => `lacks ${path}`),
+    ...DRAFT_PAGES.filter(path => paths.some(listed => (listed.replace(/\/+$/, '') || '/') === path)).map(path => `lists ${path}, a draft`),
+  ]
 })
 for (const loc of locs) {
   await check(new URL(loc).pathname, () => checkPage(loc))
 }
+await check(`The draft pages (${DRAFT_PAGES.join(', ')}) say noindex where deployed, and / doesn't link to them`, async () => {
+  const problems = []
+  for (const path of DRAFT_PAGES) {
+    const response = await get(origin + path)
+    if (response.status === 404) continue // not deployed here: nothing to keep out of search
+    if (response.status !== 200) {
+      problems.push(`${path}: answers ${describe(response)}, want 200 or 404`)
+      continue
+    }
+    const html = await response.text()
+    const said = tagsNamed(html, 'meta')
+      .filter(tag => /^(robots|googlebot)$/i.test(attr(tag, 'name')))
+      .map(tag => attr(tag, 'content'))
+    if (!said.length || said.some(content => !/noindex/i.test(content))) problems.push(`${path}: robots meta is "${robots(html) || 'missing'}", want noindex`)
+  }
+  const home = await get(`${origin}/`)
+  if (home.status === 200) {
+    const links = tagsNamed(await home.text(), 'a').map(tag => attr(tag, 'href'))
+    for (const path of DRAFT_PAGES) {
+      if (links.some(href => pathOf(href) === path)) problems.push(`/ links to ${path}, a draft`)
+    }
+  }
+  return problems
+})
 await check('/foxbot answers 301 to /', () => checkRedirect(`${origin}/foxbot`, `${origin}/`))
 await check(`${PRICED_FILES.join(' and ')} (list prices) answer with X-Robots-Tag: noindex`, async () => {
   const problems = []
