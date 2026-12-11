@@ -9,7 +9,7 @@
 //
 // Each rule names the Milestone 1 task it checks, "catalog" for the products from the
 // 2026 catalog (their category pages, photos and data), or "pages" for the landing pages
-// (/used-office-furniture, /office-furniture-installation, the hubs under /products) and the homepage's first screen and
+// (/used-office-furniture, /office-furniture-installation, /home-office-furniture, the hubs under /products) and the homepage's first screen and
 // lines Kyle hasn't confirmed (acquisition/onsite-fixes.md); most fail until that work lands,
 // and the rest guard against it breaking something. Plain Node 18 with no dependencies, so
 // it could become a postbuild step later. Netlify doesn't run it today.
@@ -103,10 +103,13 @@ const LANDING_PAGES = {
   '/products/office-desks': 'Office desks',
   '/products/cubicle-workstations': 'Office cubicles and workstations',
   '/office-furniture-installation': 'Office furniture delivery and installation from Ogden to Salem',
+  '/home-office-furniture': 'Home office furniture in Utah County',
 }
 const MIN_LANDING_WORDS = 300
 // A hub shows real products, not only links: at least this many product cards
 const MIN_HUB_CARDS = 8
+// Landing pages outside /products that show cards the same way, held to the same rule
+const LANDING_HUBS = ['/home-office-furniture']
 // The homepage's first screen says what and where (fix 1), under this title (fix 6)
 // The homepage H1 holds the name and one line saying what and where; it must name both
 const HOME_H1 = 'Office Furniture · Pleasant Grove, UT'
@@ -524,13 +527,13 @@ const rules = [
   },
   {
     task: 'pages',
-    title: `Each hub shows real products (${MIN_HUB_CARDS}+ cards from at least two categories); the used page shows none of the catalog's new products`,
+    title: `Each hub, and ${LANDING_HUBS.join(', ')}, shows real products (${MIN_HUB_CARDS}+ cards from at least two categories); the used page shows none of the catalog's new products`,
     check: () => {
       const problems = []
-      for (const hub of hubPagesInCode()) {
-        const page = pageAt(`/products/${hub}`)
+      for (const route of [...hubPagesInCode().map(hub => `/products/${hub}`), ...LANDING_HUBS]) {
+        const page = pageAt(route)
         if (!page) {
-          problems.push(`/products/${hub}: no page in out/`)
+          problems.push(`${route}: no page in out/`)
           continue
         }
         const cards = (page.html.match(/<article\b/g) || []).length
