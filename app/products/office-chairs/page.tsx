@@ -10,6 +10,7 @@ import {
   JsonLd,
   LandingHero,
   LinkRow,
+  LISTING_URL,
   TextSection,
   VisitBlock,
   breadcrumbData,
@@ -24,7 +25,10 @@ import { openGraphBase } from '@/lib/site-metadata'
 // holds the chair types together and shows a few chairs of each type. Its own folder, so it
 // is built instead of a category page (app/products/[category] builds only CATEGORY_PAGES).
 // Text: ~/foxbuilt-work/acquisition/pages/office-chairs.md, with every [ASK KYLE] line left
-// out (sitting in chairs at the showroom, used chairs, makers' names).
+// out (used chairs, makers' names). Trying chairs at the showroom is confirmed: the Google
+// listing says "Try it before you buy it. Test out the desk chair, drawer and more" (seen
+// 7 Dec 2026), so "Where to try office chairs in person" uses the search's exact words
+// (LONG-SEARCH-PLAN.md).
 
 const PATH = '/products/office-chairs'
 const TITLE = 'Office Chairs in Utah County | FoxBuilt, Pleasant Grove'
@@ -65,6 +69,11 @@ const faqs: Faq[] = [
   {
     question: 'Do you have big and tall chairs?',
     answer: 'Yes. Our 2026 catalog has big and tall chairs rated to 400 pounds.',
+  },
+  {
+    question: 'Where can I try office chairs in person?',
+    answer:
+      'At our showroom, 420 W Industrial Dr, Bldg LL, Pleasant Grove. Walk in Monday to Friday, 10am to 5pm, and sit in the chairs before you buy.',
   },
   {
     question: 'Where are you?',
@@ -120,6 +129,20 @@ export default function OfficeChairsPage() {
           <div className="pt-2">
             <CtaButtons location="mid" />
           </div>
+        </TextSection>
+
+        <TextSection id="try-in-person" title="Where to try office chairs in person" tone="darker">
+          <p>
+            At our showroom in Pleasant Grove. Sit in the desk chairs and test them before you buy, along with desks,
+            drawers and more.
+          </p>
+          <p>
+            Foxbuilt Office Furniture, 420 W Industrial Dr, Bldg LL, Pleasant Grove, UT 84062. Walk in Monday to Friday,
+            10am to 5pm, or call (801) 899-9406.
+          </p>
+          <p>
+            <a href={LISTING_URL} target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a>.
+          </p>
         </TextSection>
 
         <FaqSection faqs={faqs} />

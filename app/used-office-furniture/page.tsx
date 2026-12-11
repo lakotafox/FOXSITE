@@ -24,6 +24,10 @@ import { openGraphBase } from '@/lib/site-metadata'
 // no used item, type, quantity, condition, brand or price, and doesn't say the used pieces
 // are on the showroom floor (K5). His used items go in a list here later, one card each, in
 // his words and photos. No catalog products here: they are new.
+//
+// "Discount and second-hand office furniture in Utah" uses the searches' words
+// (LONG-SEARCH-PLAN.md) and names only what Kyle confirmed: used desks, chairs and cubicles
+// alongside new. No price, and no line saying used costs less, until he says yes to one.
 
 const PATH = '/used-office-furniture'
 const TITLE = 'Used Office Furniture in Utah County | FoxBuilt'
@@ -88,6 +92,17 @@ export default function UsedOfficeFurniturePage() {
             quickest way to find out is to call or stop by.
           </p>
         </LandingHero>
+
+        <TextSection id="discount-second-hand" title="Discount and second-hand office furniture in Utah">
+          <p>
+            Looking for discount or second-hand office furniture? Foxbuilt Office Furniture in Pleasant Grove sells used
+            desks, chairs and cubicles alongside new furniture.
+          </p>
+          <p>
+            What we have used changes as pieces sell, so call (801) 899-9406 or stop by the showroom Monday to Friday, 10am
+            to 5pm, to ask what we have right now.
+          </p>
+        </TextSection>
 
         <TextSection title="Tell us what you need" tone="darker">
           <p>

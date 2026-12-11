@@ -27,7 +27,12 @@ import { AREA_SERVED, openGraphBase } from '@/lib/site-metadata'
 // minimum order, a lead time, "free delivery", or a named past job.
 //
 // One page only. No page per city and no copies with the city name swapped: Google calls
-// those doorway pages. The towns are plain text lists.
+// those doorway pages. The towns are plain text lists. The one exception is Salt Lake City:
+// Kyle has jobs there all the time, so it has its own page (/office-furniture-salt-lake-city)
+// with its own content, and the Salt Lake City section here links to it.
+//
+// "Office furniture assembled and delivered" and "Office furniture delivery in Salt Lake
+// City" use the searches' exact words (LONG-SEARCH-PLAN.md).
 //
 // "Also within reach" lists towns outside the four counties that two public routers
 // (OpenStreetMap's OSRM and Valhalla demo servers, 21 Nov 2026) put at 2 hours 20 minutes or
@@ -158,6 +163,18 @@ export default function DeliveryAreaPage() {
           </p>
         </LandingHero>
 
+        <TextSection id="assembled-and-delivered" title="Office furniture assembled and delivered">
+          <p>
+            We deliver your office furniture, assemble it and install it: desks, chairs, cubicles and workstations,
+            conference tables and storage. Most of our jobs are between Ogden and Salem, and we go to towns up to about 2
+            to 2.5 hours from our Pleasant Grove showroom.
+          </p>
+          <p>
+            We have done furniture space planning for customers for years, so we can help plan the layout too. Send the
+            room sizes or a floor plan.
+          </p>
+        </TextSection>
+
         <TextSection id="main-area" title="Our main area: Weber, Davis, Salt Lake and Utah counties" tone="darker">
           <p>
             About 9 in 10 of our jobs are between Ogden and Salem. We deliver and install in these cities and towns, and
@@ -175,7 +192,17 @@ export default function DeliveryAreaPage() {
           </div>
         </TextSection>
 
-        <TextSection id="also-within-reach" title="Also within reach">
+        <TextSection id="salt-lake-city" title="Office furniture delivery in Salt Lake City">
+          <p>
+            We deliver and install office furniture in Salt Lake City and across Salt Lake County, and we do jobs there
+            regularly. Salt Lake City is about 35 miles north of our Pleasant Grove showroom.
+          </p>
+          <p>
+            More on our <Link href="/office-furniture-salt-lake-city" prefetch={false}>office furniture in Salt Lake City</Link>.
+          </p>
+        </TextSection>
+
+        <TextSection id="also-within-reach" title="Also within reach" tone="darker">
           <p>
             We also deliver to towns up to about 2 to 2.5 hours by road from the showroom. Drive times change with traffic
             and weather, so call (801) 899-9406 with your address to confirm before you order.
@@ -194,7 +221,7 @@ export default function DeliveryAreaPage() {
           </div>
         </TextSection>
 
-        <TextSection title="What we deliver and install" tone="darker">
+        <TextSection title="What we deliver and install">
           <p>
             New and used office furniture: desks, chairs, cubicles and workstations, conference tables, reception desks
             and storage. We take bulk orders, and we plan the space with you so everything fits.
@@ -213,7 +240,7 @@ export default function DeliveryAreaPage() {
           </p>
         </TextSection>
 
-        <TextSection title="When you call, tell us">
+        <TextSection title="When you call, tell us" tone="darker">
           <ul className="list-disc space-y-1 pl-5">
             <li>The address, and which floor</li>
             <li>Stairs, an elevator or ground level</li>
