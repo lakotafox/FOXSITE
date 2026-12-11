@@ -9,7 +9,8 @@
 //
 // Each rule names the Milestone 1 task it checks, "catalog" for the products from the
 // 2026 catalog (their category pages, photos and data), or "pages" for the landing pages
-// (/used-office-furniture, /office-furniture-installation, /home-office-furniture, the hubs under /products) and the homepage's first screen and
+// (/used-office-furniture, /office-furniture-installation, /home-office-furniture, the hubs under /products), the draft pages
+// (DRAFT_PAGES: built but kept from Google and visitors until Kyle OKs them), the homepage's first screen and
 // lines Kyle hasn't confirmed (acquisition/onsite-fixes.md); most fail until that work lands,
 // and the rest guard against it breaking something. Plain Node 18 with no dependencies, so
 // it could become a postbuild step later. Netlify doesn't run it today.
@@ -68,6 +69,14 @@ const HOME_DETAILS = {
 
 // Utility pages kept out of Google (Task 5).
 const NOINDEX_PAGES = ['/search', '/product-detail', '/games']
+
+// Draft pages: in the build so the owner can look at them on a test copy, but not for Google
+// or visitors yet. Each must say noindex in every robots tag, stay out of the sitemap, and
+// have no link to it from any other page (the menu and footer are on every page, so they are
+// covered). A draft goes live only after Kyle OKs it (the comment at the top of its
+// page.tsx says what he must OK): then it comes off this list, goes into public/sitemap.xml,
+// and a landing page moves to LANDING_PAGES. scripts/check-live.mjs has the same list.
+const DRAFT_PAGES = ['/kyle-fox', '/office-furniture-salt-lake-city']
 
 // Hero photo budget (Task 6).
 const KB = 1024
@@ -527,6 +536,29 @@ const rules = [
   },
   {
     task: 'pages',
+    title: `The draft pages (${DRAFT_PAGES.join(', ')}) say noindex in every robots tag, are not in the sitemap, and no other page links to them`,
+    check: () => {
+      const listed = sitemapEntries().map(entry => new URL(entry.loc, SITE).pathname.replace(/\/+$/, '') || '/')
+      return DRAFT_PAGES.flatMap(route => {
+        const page = pageAt(route)
+        if (!page) return [`${route}: no page in out/ (live or deleted? then take it off DRAFT_PAGES)`]
+        const problems = []
+        const said = robotsTags(page.html)
+        if (!said.length || said.some(content => !/noindex/i.test(content))) {
+          problems.push(`${page.name}: robots meta is "${robots(page.html) || 'missing'}", want noindex`)
+        }
+        if (listed.includes(route)) problems.push(`sitemap.xml lists ${route}, a draft`)
+        for (const other of appPages()) {
+          if (other.route === route) continue
+          const linked = tagsNamed(other.html, 'a').some(tag => (pathOf(attr(tag, 'href')).replace(/\/+$/, '') || '/') === route)
+          if (linked) problems.push(`${other.name} links to ${route}, a draft`)
+        }
+        return problems
+      })
+    },
+  },
+  {
+    task: 'pages',
     title: `Each hub, and ${LANDING_HUBS.join(', ')}, shows real products (${MIN_HUB_CARDS}+ cards from at least two categories); the used page shows none of the catalog's new products`,
     check: () => {
       const problems = []
@@ -687,10 +719,14 @@ function attr(tag, name) {
 
 // What the robots (and googlebot) meta tags say, e.g. "index, follow".
 function robots(html) {
-  const said = tagsNamed(html, 'meta')
+  return [...new Set(robotsTags(html))].join(' / ')
+}
+
+// Each robots (or googlebot) meta tag's content, one per tag
+function robotsTags(html) {
+  return tagsNamed(html, 'meta')
     .filter(tag => /^(robots|googlebot)$/i.test(attr(tag, 'name')))
     .map(tag => attr(tag, 'content'))
-  return [...new Set(said)].join(' / ')
 }
 
 function sitemapEntries() {
