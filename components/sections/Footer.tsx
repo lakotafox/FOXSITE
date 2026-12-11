@@ -11,6 +11,7 @@ const pageLinks = [
   { href: '/products/office-chairs', label: 'Office chairs' },
   { href: '/products/cubicle-workstations', label: 'Cubicles' },
   { href: '/used-office-furniture', label: 'Used office furniture' },
+  { href: '/home-office-furniture', label: 'Home office furniture' },
   { href: '/office-furniture-installation', label: 'Where we deliver' },
   { href: '/catalog', label: 'Catalog' },
   { href: '/gallery', label: 'Gallery' },

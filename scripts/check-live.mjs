@@ -42,6 +42,7 @@ const LANDING_PAGES = {
   '/products/office-desks': 'Office desks',
   '/products/cubicle-workstations': 'Office cubicles and workstations',
   '/office-furniture-installation': 'Office furniture delivery and installation from Ogden to Salem',
+  '/home-office-furniture': 'Home office furniture in Utah County',
 }
 const HOME_H1 = 'Office Furniture · Pleasant Grove, UT'
 
