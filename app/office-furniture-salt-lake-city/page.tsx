@@ -18,7 +18,8 @@ import {
 } from '@/components/landing/LandingParts'
 import { openGraphBase } from '@/lib/site-metadata'
 
-// DRAFT, NOT LIVE. Office furniture in Salt Lake City: the plan's "Salt Lake City is now TOP
+// LIVE since 13 Dec 2026 (Kyle OKed the text: regular jobs there, 9am to 5pm, since 1999; no
+// distance, say "the greater Salt Lake area"). Office furniture in Salt Lake City: the plan's "Salt Lake City is now TOP
 // priority" page (~/foxbuilt-work/acquisition/pages/LONG-SEARCH-PLAN.md, update of 2 Dec
 // 2026). Kyle has jobs in Salt Lake City all the time, so this is a real page about real
 // work there, not a doorway page with a town name swapped in. Its only location is the
@@ -33,7 +34,7 @@ import { openGraphBase } from '@/lib/site-metadata'
 // least one real Salt Lake City job for recentJobs below: set DRAFT to false, add the page
 // to public/sitemap.xml with a lastmod, move it from DRAFT_PAGES to LANDING_PAGES in both
 // check scripts (H1 below), and link it from the homepage and /office-furniture-installation.
-const DRAFT = true
+const DRAFT = false
 
 const PATH = '/office-furniture-salt-lake-city'
 const TITLE = 'Office Furniture in Salt Lake City | Delivered and Installed | FoxBuilt'
@@ -76,8 +77,8 @@ const faqs: Faq[] = [
     question: 'Where can I buy office furniture in Salt Lake City?',
     answer: (
       <p>
-        From Foxbuilt Office Furniture. Our showroom is in Pleasant Grove, about 35 miles south of Salt Lake City, open
-        Monday to Friday, 10am to 5pm, and we deliver and install in Salt Lake City. Call (801) 899-9406 or tap{' '}
+        From Foxbuilt Office Furniture. Our showroom is in Pleasant Grove, open
+        Monday to Friday, 9am to 5pm, and we deliver and install in Salt Lake City and the greater Salt Lake area. Call (801) 899-9406 or tap{' '}
         <a href="#contact">Request pricing</a>.
       </p>
     ),
@@ -85,7 +86,7 @@ const faqs: Faq[] = [
   {
     question: 'Do you deliver office furniture to Salt Lake City?',
     answer:
-      'Yes. We deliver and install in Salt Lake City and across Salt Lake County, and we have jobs there regularly. Call (801) 899-9406 with your address.',
+      'Yes. We deliver and install in Salt Lake City and across the greater Salt Lake area, and we have jobs there regularly. Call (801) 899-9406 with your address.',
   },
   {
     question: 'Where can I buy cubicles in Salt Lake City?',
@@ -137,8 +138,7 @@ export default function SaltLakeCityPage() {
       <main className="pt-16 md:pt-[152px]">
         <LandingHero crumbs={crumbs} title={H1} directions>
           <p>
-            Foxbuilt Office Furniture delivers and installs new and used office furniture in Salt Lake City and across
-            Salt Lake County. Our showroom is in Pleasant Grove, about 35 miles south, open Monday to Friday, 10am to
+            Foxbuilt Office Furniture delivers and installs new and used office furniture in Salt Lake City and across the greater Salt Lake area. Our showroom is in Pleasant Grove, open Monday to Friday, 9am to
             5pm.
           </p>
         </LandingHero>
@@ -229,9 +229,7 @@ export default function SaltLakeCityPage() {
 
         <TextSection title="Delivery and installation from Pleasant Grove">
           <p>
-            Our only location is our 7,000-square-foot warehouse and showroom at 420 W Industrial Dr, Bldg LL, Pleasant
-            Grove, about 35 miles south of Salt Lake City. We deliver and install in Salt Lake City and across Salt Lake
-            County, and we have jobs there regularly. We have sold office furniture since 1999, and customers give us
+            Our only location is our 7,000-square-foot warehouse and showroom at 420 W Industrial Dr, Bldg LL, Pleasant Grove. We deliver and install in Salt Lake City and across the greater Salt Lake area, and we have jobs there regularly. We have sold office furniture since 1999, and customers give us
             5.0 stars from 115 Google reviews.
           </p>
           <p>

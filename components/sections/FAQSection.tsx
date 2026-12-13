@@ -14,7 +14,7 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     answer: (
       <>
         Foxbuilt Office Furniture has a showroom at 420 W Industrial Dr, Bldg LL in Pleasant Grove, UT. Stop by Monday
-        through Friday, 10am–5pm, or call (801) 899-9406.
+        through Friday, 9am–5pm, or call (801) 899-9406.
       </>
     ),
   },
@@ -82,7 +82,7 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     question: 'Where can I try office chairs in person?',
     answer: (
       <>
-        At our showroom, 420 W Industrial Dr, Bldg LL in Pleasant Grove. Walk in Monday through Friday, 10am–5pm, and
+        At our showroom, 420 W Industrial Dr, Bldg LL in Pleasant Grove. Walk in Monday through Friday, 9am–5pm, and
         try chairs, drawers and desks before you buy.
       </>
     ),

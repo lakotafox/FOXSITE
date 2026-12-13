@@ -45,11 +45,12 @@ const LANDING_PAGES = {
   '/products/cubicle-workstations': 'Office cubicles and workstations',
   '/office-furniture-installation': 'Office furniture delivery and installation from Ogden to Salem',
   '/home-office-furniture': 'Home office furniture in Utah County',
+  '/office-furniture-salt-lake-city': 'Office furniture in Salt Lake City',
 }
 const HOME_H1 = 'Office Furniture · Pleasant Grove, UT'
 // The draft pages, kept from Google and visitors until Kyle OKs them (scripts/check-build.mjs
 // has the same list and says how one goes live)
-const DRAFT_PAGES = ['/kyle-fox', '/office-furniture-salt-lake-city']
+const DRAFT_PAGES = ['/kyle-fox']
 
 const USAGE = 'usage: node scripts/check-live.mjs <origin> [--preview]'
 const args = process.argv.slice(2)

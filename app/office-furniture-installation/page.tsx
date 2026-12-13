@@ -194,8 +194,8 @@ export default function DeliveryAreaPage() {
 
         <TextSection id="salt-lake-city" title="Office furniture delivery in Salt Lake City">
           <p>
-            We deliver and install office furniture in Salt Lake City and across Salt Lake County, and we do jobs there
-            regularly. Salt Lake City is about 35 miles north of our Pleasant Grove showroom.
+            We deliver and install office furniture in Salt Lake City and across the greater Salt Lake area, and we do jobs there
+            regularly.
           </p>
           <p>
             More on our <Link href="/office-furniture-salt-lake-city" prefetch={false}>office furniture in Salt Lake City</Link>.

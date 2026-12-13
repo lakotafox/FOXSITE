@@ -35,7 +35,7 @@ import { openGraphBase } from '@/lib/site-metadata'
 const PATH = '/home-office-furniture'
 const TITLE = 'Home Office Furniture in Utah County | FoxBuilt, Pleasant Grove'
 const DESCRIPTION =
-  'Computer desks, sit-to-stand desks, task chairs, filing cabinets and bookcases for your home office. New and used. Pleasant Grove showroom, Mon–Fri 10am–5pm.'
+  'Computer desks, sit-to-stand desks, task chairs, filing cabinets and bookcases for your home office. New and used. Pleasant Grove showroom, Mon–Fri 9am–5pm.'
 const H1 = 'Home office furniture in Utah County'
 
 export const metadata: Metadata = {
@@ -137,7 +137,7 @@ const faqs: Faq[] = [
   {
     question: 'Where can I compare home office collections before buying?',
     answer:
-      'At 420 W Industrial Dr, Bldg LL, Pleasant Grove. Walk in Monday to Friday, 10am to 5pm, and try the chairs, desks and drawers.',
+      'At 420 W Industrial Dr, Bldg LL, Pleasant Grove. Walk in Monday to Friday, 9am to 5pm, and try the chairs, desks and drawers.',
   },
   {
     question: 'Who sells affordable furniture for working from home?',
@@ -173,7 +173,7 @@ export default function HomeOfficeFurniturePage() {
 
       <main className="pt-16 md:pt-[152px]">
         <LandingHero crumbs={crumbs} title={H1} directions>
-          <p>From Foxbuilt Office Furniture in Pleasant Grove. Showroom open Monday to Friday, 10am to 5pm.</p>
+          <p>From Foxbuilt Office Furniture in Pleasant Grove. Showroom open Monday to Friday, 9am to 5pm.</p>
           <p>Desks, sit-to-stand desks, chairs, filing cabinets and bookcases for working from home, new and used.</p>
         </LandingHero>
 
@@ -205,7 +205,7 @@ export default function HomeOfficeFurniturePage() {
           <p>
             Look at how long it has been open and what its customers say. FoxBuilt has sold office furniture since
             1999 and has <a href={LISTING_URL} target="_blank" rel="noopener noreferrer">5.0 stars from 115 Google reviews</a>.
-            You can also walk in and talk to us in person, Monday to Friday, 10am to 5pm.
+            You can also walk in and talk to us in person, Monday to Friday, 9am to 5pm.
           </p>
         </TextSection>
 

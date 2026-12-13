@@ -17,7 +17,7 @@ export default function ShowroomDetails() {
         </li>
         <li>
           <Clock className={iconClass} aria-hidden="true" />
-          Mon–Fri 10am–5pm
+          Mon–Fri 9am–5pm
         </li>
         <li>
           <CalendarDays className={iconClass} aria-hidden="true" />

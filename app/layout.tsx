@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://foxbuiltstore.com'),
   // No keywords line: Google doesn't read it
   title: 'New & Used Office Furniture in Pleasant Grove, UT | FoxBuilt',
-  description: 'New and used office furniture and cubicles at our Pleasant Grove, Utah showroom. Space planning, delivery and installation. Open Mon–Fri 10am–5pm. Call (801) 899-9406.',
+  description: 'New and used office furniture and cubicles at our Pleasant Grove, Utah showroom. Space planning, delivery and installation. Open Mon–Fri 9am–5pm. Call (801) 899-9406.',
   icons: {
     icon: [
       { url: '/favicon.png', type: 'image/png' },
@@ -88,7 +88,7 @@ html {
                 {
                   "@type": "OpeningHoursSpecification",
                   "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                  "opens": "10:00",
+                  "opens": "09:00",
                   "closes": "17:00"
                 }
               ],

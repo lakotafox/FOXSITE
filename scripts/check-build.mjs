@@ -76,7 +76,7 @@ const NOINDEX_PAGES = ['/search', '/product-detail', '/games']
 // covered). A draft goes live only after Kyle OKs it (the comment at the top of its
 // page.tsx says what he must OK): then it comes off this list, goes into public/sitemap.xml,
 // and a landing page moves to LANDING_PAGES. scripts/check-live.mjs has the same list.
-const DRAFT_PAGES = ['/kyle-fox', '/office-furniture-salt-lake-city']
+const DRAFT_PAGES = ['/kyle-fox']
 
 // Hero photo budget (Task 6).
 const KB = 1024
@@ -113,6 +113,7 @@ const LANDING_PAGES = {
   '/products/cubicle-workstations': 'Office cubicles and workstations',
   '/office-furniture-installation': 'Office furniture delivery and installation from Ogden to Salem',
   '/home-office-furniture': 'Home office furniture in Utah County',
+  '/office-furniture-salt-lake-city': 'Office furniture in Salt Lake City',
 }
 const MIN_LANDING_WORDS = 300
 // A hub shows real products, not only links: at least this many product cards
