@@ -18,7 +18,7 @@ import {
 } from '@/components/landing/LandingParts'
 import { openGraphBase } from '@/lib/site-metadata'
 
-// LIVE since 13 Dec 2026 (Kyle OKed the text: regular jobs there, 9am to 5pm, since 1999; no
+// LIVE since 13 Dec 2026 (Kyle OKed the text: regular jobs there, since 1999, hours 10am to 5pm; no
 // distance, say "the greater Salt Lake area"). Office furniture in Salt Lake City: the plan's "Salt Lake City is now TOP
 // priority" page (~/foxbuilt-work/acquisition/pages/LONG-SEARCH-PLAN.md, update of 2 Dec
 // 2026). Kyle has jobs in Salt Lake City all the time, so this is a real page about real
@@ -78,7 +78,7 @@ const faqs: Faq[] = [
     answer: (
       <p>
         From Foxbuilt Office Furniture. Our showroom is in Pleasant Grove, open
-        Monday to Friday, 9am to 5pm, and we deliver and install in Salt Lake City and the greater Salt Lake area. Call (801) 899-9406 or tap{' '}
+        Monday to Friday, 10am to 5pm, and we deliver and install in Salt Lake City and the greater Salt Lake area. Call (801) 899-9406 or tap{' '}
         <a href="#contact">Request pricing</a>.
       </p>
     ),
@@ -138,7 +138,7 @@ export default function SaltLakeCityPage() {
       <main className="pt-16 md:pt-[152px]">
         <LandingHero crumbs={crumbs} title={H1} directions>
           <p>
-            Foxbuilt Office Furniture delivers and installs new and used office furniture in Salt Lake City and across the greater Salt Lake area. Our showroom is in Pleasant Grove, open Monday to Friday, 9am to
+            Foxbuilt Office Furniture delivers and installs new and used office furniture in Salt Lake City and across the greater Salt Lake area. Our showroom is in Pleasant Grove, open Monday to Friday, 10am to
             5pm.
           </p>
         </LandingHero>

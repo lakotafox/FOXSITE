@@ -162,7 +162,7 @@ export default function KyleFoxPage() {
         <TextSection title="Foxbuilt Office Furniture, in Pleasant Grove since 1999">
           <p>
             Foxbuilt Office Furniture has sold office furniture since 1999. Kyle runs the store from a 7,000-square-foot
-            warehouse and showroom at 420 W Industrial Dr, Bldg LL, Pleasant Grove, open Monday to Friday, 9am to 5pm.
+            warehouse and showroom at 420 W Industrial Dr, Bldg LL, Pleasant Grove, open Monday to Friday, 10am to 5pm.
             It sells new and used office furniture and cubicles, plans office spaces, and delivers and installs from
             Ogden to Salem.
           </p>

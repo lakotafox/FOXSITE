@@ -49,7 +49,7 @@ export default function Footer({ children }: { children?: React.ReactNode }) {
               420 W Industrial Dr, Bldg LL<br />
               Pleasant Grove, UT 84062
             </a>
-            <p className="text-zinc-500 text-sm mt-2">Mon–Fri: 9am – 5pm</p>
+            <p className="text-zinc-500 text-sm mt-2">Mon–Fri: 10am – 5pm</p>
             <Link href="/office-furniture-installation" prefetch={false} className="block text-zinc-400 hover:text-white text-sm mt-2 transition-colors">
               We deliver and install from Ogden to Salem
             </Link>

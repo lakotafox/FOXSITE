@@ -150,7 +150,7 @@ export default async function CategoryPage({ params }: Props) {
             </Link>
             <p className="mt-8 max-w-3xl text-sm leading-relaxed text-zinc-400">
               See furniture in person at our showroom, 420 W
-              Industrial Dr, Bldg LL, Pleasant Grove, Utah, open Monday to Friday, 9am to 5pm.
+              Industrial Dr, Bldg LL, Pleasant Grove, Utah, open Monday to Friday, 10am to 5pm.
             </p>
           </div>
         </section>

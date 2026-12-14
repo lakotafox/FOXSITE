@@ -32,7 +32,7 @@ import { openGraphBase } from '@/lib/site-metadata'
 const PATH = '/used-office-furniture'
 const TITLE = 'Used Office Furniture in Utah County | FoxBuilt'
 const DESCRIPTION =
-  'FoxBuilt sells used office furniture and cubicles. Showroom in Pleasant Grove, open Mon–Fri 9am–5pm. Call (801) 899-9406 or request pricing.'
+  'FoxBuilt sells used office furniture and cubicles. Showroom in Pleasant Grove, open Mon–Fri 10am–5pm. Call (801) 899-9406 or request pricing.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -61,7 +61,7 @@ const faqs: Faq[] = [
   },
   {
     question: 'Can I come in before I buy?',
-    answer: 'Yes. The showroom is at 420 W Industrial Dr, Bldg LL, Pleasant Grove, open Monday to Friday, 9am to 5pm.',
+    answer: 'Yes. The showroom is at 420 W Industrial Dr, Bldg LL, Pleasant Grove, open Monday to Friday, 10am to 5pm.',
   },
   {
     question: 'Do you deliver and install?',
@@ -86,7 +86,7 @@ export default function UsedOfficeFurniturePage() {
 
       <main className="pt-16 md:pt-[152px]">
         <LandingHero crumbs={crumbs} title="Used office furniture in Utah County" directions>
-          <p>From Foxbuilt Office Furniture in Pleasant Grove. Showroom open Monday to Friday, 9am to 5pm.</p>
+          <p>From Foxbuilt Office Furniture in Pleasant Grove. Showroom open Monday to Friday, 10am to 5pm.</p>
           <p>
             We sell used office furniture and cubicles as well as new. What we have used changes as pieces sell, so the
             quickest way to find out is to call or stop by.
@@ -99,7 +99,7 @@ export default function UsedOfficeFurniturePage() {
             desks, chairs and cubicles alongside new furniture.
           </p>
           <p>
-            What we have used changes as pieces sell, so call (801) 899-9406 or stop by the showroom Monday to Friday, 9am
+            What we have used changes as pieces sell, so call (801) 899-9406 or stop by the showroom Monday to Friday, 10am
             to 5pm, to ask what we have right now.
           </p>
         </TextSection>

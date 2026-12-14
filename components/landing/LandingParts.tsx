@@ -201,7 +201,7 @@ export function VisitBlock() {
           <h2 className="text-2xl font-bold text-white">Visit the showroom</h2>
           <p className="mt-3 font-semibold text-white">Foxbuilt Office Furniture</p>
           <p>420 W Industrial Dr, Bldg LL, Pleasant Grove, UT 84062</p>
-          <p>Monday to Friday, 9am to 5pm</p>
+          <p>Monday to Friday, 10am to 5pm</p>
           <p className="mt-2">
             <CallLink location="bottom" className="font-semibold text-red-400 hover:text-red-300">(801) 899-9406</CallLink>
             {' · '}

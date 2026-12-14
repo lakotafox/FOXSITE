@@ -73,11 +73,11 @@ const faqs: Faq[] = [
   {
     question: 'Where can I try office chairs in person?',
     answer:
-      'At our showroom, 420 W Industrial Dr, Bldg LL, Pleasant Grove. Walk in Monday to Friday, 9am to 5pm, and sit in the chairs before you buy.',
+      'At our showroom, 420 W Industrial Dr, Bldg LL, Pleasant Grove. Walk in Monday to Friday, 10am to 5pm, and sit in the chairs before you buy.',
   },
   {
     question: 'Where are you?',
-    answer: 'Our showroom is at 420 W Industrial Dr, Bldg LL, Pleasant Grove, open Monday to Friday, 9am to 5pm.',
+    answer: 'Our showroom is at 420 W Industrial Dr, Bldg LL, Pleasant Grove, open Monday to Friday, 10am to 5pm.',
   },
   {
     question: 'How do I get a price?',
@@ -138,7 +138,7 @@ export default function OfficeChairsPage() {
           </p>
           <p>
             Foxbuilt Office Furniture, 420 W Industrial Dr, Bldg LL, Pleasant Grove, UT 84062. Walk in Monday to Friday,
-            9am to 5pm, or call (801) 899-9406.
+            10am to 5pm, or call (801) 899-9406.
           </p>
           <p>
             <a href={LISTING_URL} target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a>.

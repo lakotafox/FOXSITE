@@ -47,7 +47,7 @@ export default function ShowroomCTA() {
                     </a>
                   </div>
                   <div className="text-lg font-bold text-zinc-200">
-                    <p>Monday–Friday: 9:00am–5:00pm</p>
+                    <p>Monday–Friday: 10:00am–5:00pm</p>
                   </div>
                 </div>
               </div>
