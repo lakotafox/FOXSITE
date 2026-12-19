@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Forms</title>
+</head>
+<body>
+<!-- Netlify Forms reads this hidden form when it deploys the site, and keeps every inquiry
+     that lib/inquiry.ts posts here. The field names must match netlifyFields() there. -->
+<form name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="text" name="bot-field">
+  <input type="text" name="name">
+  <input type="text" name="contact">
+  <textarea name="message"></textarea>
+  <input type="text" name="form">
+  <input type="text" name="product">
+  <input type="text" name="page">
+</form>
+</body>
+</html>
