@@ -1,14 +1,23 @@
 // Sends an inquiry from any of the website's forms to FoxBuilt's inbox.
 //
 // The homepage quote form, the contact form on /products and /search, and the message form
-// on a product's details all go through the EmailJS service and template that the /products
-// form already used. The template, not this code, decides where the email goes, so no inbox
-// address sits in this public repo. To use another template on some deploys (a test one on
-// Deploy Previews, say), set NEXT_PUBLIC_EMAILJS_TEMPLATE_ID for that deploy context in
-// Netlify. Next.js reads it when it builds the site. Each send also tells GA4 how it went
-// (lib/track.ts), with the form's name and nothing the visitor typed.
+// on a product's details all send each inquiry two ways at once:
+// - Netlify Forms keeps it (Netlify's Forms tab) and emails it to the addresses set in its
+//   form notifications. The hidden form in public/__forms.html tells Netlify the fields.
+// - EmailJS sends the email the /products form always sent. From 20 Nov to 19 Dec 2026 every
+//   EmailJS send failed and no inquiry reached Kyle, so it is no longer the only way.
+// The visitor sees "sent" when either one worked. Neither address sits in this public repo:
+// Netlify's notification settings and the EmailJS template decide where the emails go. To
+// use another EmailJS template on some deploys (a test one on Deploy Previews, say), set
+// NEXT_PUBLIC_EMAILJS_TEMPLATE_ID for that deploy context in Netlify. Next.js reads it when
+// it builds the site. Each send also tells GA4 how it went (lib/track.ts), with the form's
+// name and nothing the visitor typed.
 
 import { trackFormError, trackLead } from './track'
+
+// The page Netlify found the hidden form in; a POST there is a form submission.
+const NETLIFY_FORM_URL = '/__forms.html'
+const NETLIFY_FORM_NAME = 'inquiry'
 
 const EMAILJS_SEND_URL = 'https://api.emailjs.com/api/v1.0/email/send'
 const EMAILJS_SERVICE_ID = 'service_axmx4b8'
@@ -83,14 +92,34 @@ export async function sendInquiry(inquiry: Inquiry): Promise<InquiryResult> {
     return { status: 'invalid', message: problem }
   }
 
-  try {
-    await postToEmailJS(templateParams(inquiry))
-    trackLead(inquiry.form)
-    return { status: 'sent' }
-  } catch (error) {
-    console.error('Inquiry not sent:', error)
+  const [saved, emailed] = await Promise.allSettled([
+    postToNetlify(netlifyFields(inquiry)),
+    postToEmailJS(templateParams(inquiry)),
+  ])
+  if (saved.status === 'rejected') console.error('Inquiry not saved to Netlify:', saved.reason)
+  if (emailed.status === 'rejected') console.error('Inquiry not sent through EmailJS:', emailed.reason)
+
+  if (saved.status === 'rejected' && emailed.status === 'rejected') {
     trackFormError(inquiry.form, 'send_failed')
     return { status: 'failed', message: FAILED_MESSAGE }
+  }
+  // It reached Kyle one way; say which way broke, so a dead service shows up in GA4
+  if (saved.status === 'rejected') trackFormError(inquiry.form, 'netlify_failed')
+  if (emailed.status === 'rejected') trackFormError(inquiry.form, 'emailjs_failed')
+  trackLead(inquiry.form)
+  return { status: 'sent' }
+}
+
+// What Netlify Forms keeps: the hidden form in public/__forms.html must list the same names.
+export function netlifyFields(inquiry: Inquiry): Record<string, string> {
+  return {
+    'form-name': NETLIFY_FORM_NAME,
+    name: inquiry.name.trim() || 'Website visitor',
+    contact: inquiry.contact.trim(),
+    message: inquiry.message.trim() || '(No message)',
+    form: inquiry.form,
+    product: inquiry.product ?? '',
+    page: inquiry.page ?? currentPage(),
   }
 }
 
@@ -111,24 +140,35 @@ export function inquirySender() {
   }
 }
 
+// A form submission the way a plain HTML form posts one, which is what Netlify Forms reads.
+async function postToNetlify(fields: Record<string, string>) {
+  const response = await postWithTimeout(NETLIFY_FORM_URL, {
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(fields).toString(),
+  })
+  if (!response.ok) throw new Error(`Netlify Forms answered ${response.status}`)
+}
+
 // The same request the EmailJS browser library makes, sent directly, so the page doesn't
 // load a third-party script to send it.
 async function postToEmailJS(templateParams: Record<string, string>) {
+  const response = await postWithTimeout(EMAILJS_SEND_URL, {
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      service_id: EMAILJS_SERVICE_ID,
+      template_id: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || DEFAULT_TEMPLATE_ID,
+      user_id: EMAILJS_PUBLIC_KEY,
+      template_params: templateParams,
+    }),
+  })
+  if (!response.ok) throw new Error(`EmailJS answered ${response.status}: ${await response.text()}`)
+}
+
+async function postWithTimeout(url: string, init: { headers: Record<string, string>; body: string }) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS)
   try {
-    const response = await fetch(EMAILJS_SEND_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        service_id: EMAILJS_SERVICE_ID,
-        template_id: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || DEFAULT_TEMPLATE_ID,
-        user_id: EMAILJS_PUBLIC_KEY,
-        template_params: templateParams,
-      }),
-      signal: controller.signal,
-    })
-    if (!response.ok) throw new Error(`EmailJS answered ${response.status}: ${await response.text()}`)
+    return await fetch(url, { method: 'POST', ...init, signal: controller.signal })
   } finally {
     clearTimeout(timer)
   }

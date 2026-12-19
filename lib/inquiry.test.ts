@@ -1,9 +1,10 @@
-// Tests for lib/inquiry.ts. Run with `bun test`. They never reach EmailJS or Google: each
-// test that sends swaps fetch for a stand-in that records the request, and the GA4 tests
+// Tests for lib/inquiry.ts. Run with `bun test`. They never reach Netlify, EmailJS or Google:
+// each test that sends swaps fetch for a stand-in that records the request, and the GA4 tests
 // put a stand-in gtag on a stand-in window.
 
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
-import { checkInquiry, contactKind, inquirySender, sendInquiry, templateParams, type Inquiry } from './inquiry'
+import { readFileSync } from 'fs'
+import { checkInquiry, contactKind, inquirySender, netlifyFields, sendInquiry, templateParams, type Inquiry } from './inquiry'
 
 const PAGE = 'https://foxbuiltstore.com/products?category=task-chairs'
 
@@ -18,10 +19,22 @@ function inquiry(changes: Partial<Inquiry> = {}): Inquiry {
   }
 }
 
-// Stands in for the EmailJS API: records each request, then gives the answer from `answer`.
-function fakeEmailJS(answer: () => Promise<Response> = async () => new Response('OK', { status: 200 })) {
+const ok = async () => new Response('OK', { status: 200 })
+const down = async (): Promise<Response> => { throw new TypeError('Failed to fetch') }
+
+// What the Netlify Forms stand-in got since the last fakeEmailJS()
+let netlifyRequests: { url: string; body: Record<string, string> }[] = []
+
+// Stands in for the EmailJS API and Netlify Forms: records each request, then gives the
+// answer from `answer` (EmailJS) or `netlify`. Returns the EmailJS requests.
+function fakeEmailJS(answer: () => Promise<Response> = ok, netlify: () => Promise<Response> = ok) {
   const requests: { url: string; body: any }[] = []
+  netlifyRequests = []
   globalThis.fetch = (async (url: string, init: RequestInit) => {
+    if (String(url) === '/__forms.html') {
+      netlifyRequests.push({ url: String(url), body: Object.fromEntries(new URLSearchParams(String(init.body))) })
+      return netlify()
+    }
     requests.push({ url: String(url), body: JSON.parse(String(init.body)) })
     return answer()
   }) as unknown as typeof fetch
@@ -173,7 +186,7 @@ describe('sendInquiry', () => {
   })
 
   test('reports a failure with the phone number, and lets the visitor try again', async () => {
-    const requests = fakeEmailJS(async () => new Response('The template ID is invalid', { status: 400 }))
+    const requests = fakeEmailJS(async () => new Response('The template ID is invalid', { status: 400 }), down)
     const result = await sendInquiry(inquiry())
     expect(result.status).toBe('failed')
     expect(result.status === 'failed' && result.message).toContain('(801) 899-9406')
@@ -184,8 +197,50 @@ describe('sendInquiry', () => {
   })
 
   test('reports a failure when the network is down', async () => {
-    fakeEmailJS(async () => { throw new TypeError('Failed to fetch') })
+    fakeEmailJS(down, down)
     expect((await sendInquiry(inquiry())).status).toBe('failed')
+  })
+
+  test('also saves every inquiry to Netlify Forms', async () => {
+    fakeEmailJS()
+    await sendInquiry(inquiry({ form: 'Product form', product: 'Ergonomic Task Chair' }))
+    expect(netlifyRequests).toHaveLength(1)
+    expect(netlifyRequests[0].body).toEqual({
+      'form-name': 'inquiry',
+      name: 'Jane Doe',
+      contact: 'jane@example.com',
+      message: 'Ten task chairs for a new office, please.',
+      form: 'Product form',
+      product: 'Ergonomic Task Chair',
+      page: PAGE,
+    })
+  })
+
+  test('is sent when only Netlify Forms worked', async () => {
+    fakeEmailJS(async () => new Response('Gmail_API: Invalid grant', { status: 412 }))
+    expect(await sendInquiry(inquiry())).toEqual({ status: 'sent' })
+  })
+
+  test('is sent when only EmailJS worked', async () => {
+    fakeEmailJS(ok, async () => new Response('Not found', { status: 404 }))
+    expect(await sendInquiry(inquiry())).toEqual({ status: 'sent' })
+  })
+})
+
+describe('netlifyFields', () => {
+  test('fills in a blank name or message and trims what was typed', () => {
+    const fields = netlifyFields(inquiry({ name: ' ', message: ' ', contact: ' (801) 555-0134 ' }))
+    expect(fields.name).toBe('Website visitor')
+    expect(fields.message).toBe('(No message)')
+    expect(fields.contact).toBe('(801) 555-0134')
+    expect(fields.product).toBe('')
+  })
+
+  test('uses exactly the fields of the hidden form Netlify reads', () => {
+    const html = readFileSync(new URL('../public/__forms.html', import.meta.url), 'utf8')
+    const form = html.match(/<form name="inquiry"[\s\S]*?<\/form>/)![0]
+    const names = [...form.matchAll(/name="([^"]+)"/g)].map(m => m[1]).filter(n => n !== 'inquiry' && n !== 'bot-field')
+    expect(names.sort()).toEqual(Object.keys(netlifyFields(inquiry())).filter(n => n !== 'form-name').sort())
   })
 })
 
@@ -231,7 +286,7 @@ describe('inquirySender', () => {
 
   test('frees the form after a send that failed or was refused', async () => {
     const send = inquirySender()
-    fakeEmailJS(async () => { throw new TypeError('Failed to fetch') })
+    fakeEmailJS(down, down)
     expect((await send(inquiry())).status).toBe('failed')
     expect((await send(inquiry({ contact: '' }))).status).toBe('invalid')
     const requests = fakeEmailJS()
@@ -253,11 +308,23 @@ describe('what sendInquiry tells GA4', () => {
     }]])
   })
 
-  test('a failed send is a form_error of type send_failed', async () => {
-    fakeEmailJS(async () => new Response('Too many requests', { status: 429 }))
+  test('a send that failed both ways is a form_error of type send_failed', async () => {
+    fakeEmailJS(async () => new Response('Too many requests', { status: 429 }), down)
     const events = fakeGA()
     await sendInquiry(inquiry({ form: 'Product form' }))
     expect(events).toEqual([['event', 'form_error', { form_name: 'Product form', error_type: 'send_failed' }]])
+  })
+
+  test('a lead that reached Kyle one way also names the way that broke', async () => {
+    fakeEmailJS(async () => new Response('Gmail_API: Invalid grant', { status: 412 }))
+    let events = fakeGA()
+    await sendInquiry(inquiry())
+    expect(events.map(event => [event[1], (event[2] as any).error_type])).toEqual([['form_error', 'emailjs_failed'], ['generate_lead', undefined]])
+
+    fakeEmailJS(ok, down)
+    events = fakeGA()
+    await sendInquiry(inquiry())
+    expect(events.map(event => [event[1], (event[2] as any).error_type])).toEqual([['form_error', 'netlify_failed'], ['generate_lead', undefined]])
   })
 
   test('an email / phone box with neither is a form_error of type invalid_contact', async () => {
@@ -286,7 +353,7 @@ describe('what sendInquiry tells GA4', () => {
     await sendInquiry(inquiry({ ...typed, contact: 'jane@example.com' }))
     await sendInquiry(inquiry({ ...typed, contact: '(801) 555-0134' }))
     await sendInquiry(inquiry({ ...typed, contact: 'jane@example' }))
-    fakeEmailJS(async () => new Response('Bad request', { status: 400 }))
+    fakeEmailJS(async () => new Response('Bad request', { status: 400 }), down)
     await sendInquiry(inquiry({ ...typed, contact: 'jane@example.com' }))
 
     expect(events.map(event => event[1])).toEqual(['generate_lead', 'generate_lead', 'form_error', 'form_error'])
