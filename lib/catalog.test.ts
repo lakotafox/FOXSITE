@@ -9,6 +9,7 @@ import {
   CATEGORY_PAGES,
   MAX_DESCRIPTION,
   MAX_TITLE,
+  SEARCH_LINES,
   categoryDescription,
   categoryHref,
   categoryTitle,
@@ -80,6 +81,16 @@ describe('helpers', () => {
       "Side Tables in Pleasant Grove, Utah, from FoxBuilt's 2026 catalog, with model numbers and sizes. Request pricing.",
     )
     expect(categoryTitle('Side Tables')).toBe('Side Tables | FoxBuilt Utah')
+  })
+
+  test('a category with search lines of its own uses them, and still says where the store is', () => {
+    const names = CATEGORIES.map(category => category.name)
+    for (const [name, lines] of Object.entries(SEARCH_LINES)) {
+      expect(names).toContain(name)
+      expect(categoryTitle(name)).toBe(lines.title)
+      expect(categoryDescription(name, ['Any series'])).toBe(lines.description)
+      expect(lines.description).toContain('Pleasant Grove, Utah')
+    }
   })
 
   test("every category page's title and description fit in search results", () => {

@@ -43,7 +43,7 @@ const LANDING_PAGES = {
   '/products/cubicle-workstations': 'Office cubicles and workstations',
   '/office-furniture-installation': 'Office furniture delivery and installation from Ogden to Salem',
 }
-const HOME_H1 = 'office furniture · Pleasant Grove, UT'
+const HOME_H1 = 'Office Furniture · Pleasant Grove, UT'
 
 const USAGE = 'usage: node scripts/check-live.mjs <origin> [--preview]'
 const args = process.argv.slice(2)

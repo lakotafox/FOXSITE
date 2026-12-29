@@ -109,7 +109,7 @@ const MIN_LANDING_WORDS = 300
 const MIN_HUB_CARDS = 8
 // The homepage's first screen says what and where (fix 1), under this title (fix 6)
 // The homepage H1 holds the name and one line saying what and where; it must name both
-const HOME_H1 = 'office furniture · Pleasant Grove, UT'
+const HOME_H1 = 'Office Furniture · Pleasant Grove, UT'
 const HOME_TITLE = 'New & Used Office Furniture in Pleasant Grove, UT | FoxBuilt'
 // Lines Kyle hasn't confirmed (onsite-fixes.md, fix 3), matched in the public pages' text,
 // titles, descriptions and structured data. When Kyle confirms one, take it off this list.
@@ -426,6 +426,18 @@ const rules = [
         }
       }
       return problems
+    },
+  },
+  {
+    task: 'pages',
+    title: '/ has a hero with a height limit: Google renders the page thousands of pixels tall, and a hero that fills that is one blurred photo with no words (Soft 404, Dec 2026)',
+    check: () => {
+      const page = pageAt('/')
+      if (!page) return ['/: no page in out/']
+      const before = page.html.slice(0, page.html.search(/<h1[\s>]/))
+      const bad = (before.match(/class="[^"]*"/g) || []).filter(classes => /min-h-screen|h-screen|min-h-\[(calc\()?100[sdl]?vh/.test(classes))
+        .filter(classes => /<section|items-center/.test(classes))
+      return bad.map(classes => `${page.name}: full-height box around the H1 with no limit: ${classes.slice(0, 120)}`)
     },
   },
   {

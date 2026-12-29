@@ -95,15 +95,15 @@ export function CtaButtons({ location, directions = false }: { location: CallLoc
   )
 }
 
-// "5.0 on Google · 115 reviews · Since 1999", linking to the listing. Plain text, no rating
+// "5.0 on Google · 114 reviews · Since 1999", linking to the listing. Plain text, no rating
 // markup: Google shows no review stars for a business's own page about itself. The count
-// was 115 on 19 Nov 2026; check it on the listing each month.
+// was 114 on 29 Dec 2026; check it on the listing each month.
 export function ProofLine() {
   return (
     <p className="text-sm text-zinc-300">
       <a href={LISTING_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">
         <span className="text-yellow-400" aria-hidden="true">★★★★★</span>{' '}
-        5.0 on Google · 115 reviews
+        5.0 on Google · 114 reviews
       </a>{' '}
       · Since 1999
     </p>

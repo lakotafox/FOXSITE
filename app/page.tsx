@@ -6,7 +6,7 @@ import { openGraphBase } from '@/lib/site-metadata'
 // defaults for pages that don't set their own.
 const TITLE = 'New & Used Office Furniture in Pleasant Grove, UT | FoxBuilt'
 const DESCRIPTION =
-  'New and used office furniture and cubicles at our Pleasant Grove, Utah showroom. Space planning, delivery and installation. Open Mon–Fri 10am–5pm. Call (801) 899-9406.'
+  'New and used office furniture and cubicles at our Pleasant Grove, Utah showroom. Delivery and installation. Open Mon–Fri 10am–5pm. Call (801) 899-9406.'
 
 // The home page's own title and description (onsite-fixes.md, fix 6), and the same two lines
 // in the link preview. The same words in app/layout.tsx are the defaults for pages that
