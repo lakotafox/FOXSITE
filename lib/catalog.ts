@@ -155,12 +155,24 @@ export function listWords(words: string[]): string {
 export const MAX_TITLE = 60
 export const MAX_DESCRIPTION = 155
 
+// A category people search for in other words than its name gets lines of its own.
+// "Standing desk near Salt Lake City" is what people type (Search Console, Dec 2026).
+export const SEARCH_LINES: Record<string, { title: string; description: string }> = {
+  'Standing Desks': {
+    title: 'Electric Standing Desks near Salt Lake City | FoxBuilt Utah',
+    description:
+      'Electric height-adjustable standing desks from FoxBuilt in Pleasant Grove, Utah, south of Salt Lake City. Delivery and installation. Call (801) 899-9406.',
+  },
+}
+
 export function categoryTitle(name: string): string {
+  if (SEARCH_LINES[name]) return SEARCH_LINES[name].title
   return `${name} | FoxBuilt Utah`
 }
 
 // No product counts in either: Kyle wants people to browse, not read numbers
 export function categoryDescription(name: string, series: string[] = []): string {
+  if (SEARCH_LINES[name]) return SEARCH_LINES[name].description
   const write = (some: string[]) =>
     `${name} in Pleasant Grove, Utah, from FoxBuilt's 2026 catalog` +
     (some.length ? `, including ${listWords(some)}` : '') +

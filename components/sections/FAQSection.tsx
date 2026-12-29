@@ -63,7 +63,7 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     question: 'Which office furniture store has the best customer service in Utah County?',
     answer: (
       <>
-        We can't speak for other stores, but Foxbuilt Office Furniture is rated 5.0 stars from 115 Google reviews.{' '}
+        We can't speak for other stores, but Foxbuilt Office Furniture is rated 5.0 stars from 114 Google reviews.{' '}
         <a href={LISTING_URL} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4">Read our reviews</a>.
       </>
     ),

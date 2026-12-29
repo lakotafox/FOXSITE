@@ -230,7 +230,7 @@ export default function SaltLakeCityPage() {
         <TextSection title="Delivery and installation from Pleasant Grove">
           <p>
             Our only location is our 7,000-square-foot warehouse and showroom at 420 W Industrial Dr, Bldg LL, Pleasant Grove. We deliver and install in Salt Lake City and across the greater Salt Lake area, and we have jobs there regularly. We have sold office furniture since 1999, and customers give us
-            5.0 stars from 115 Google reviews.
+            5.0 stars from 114 Google reviews.
           </p>
           <p>
             When you call, tell us the address and floor, whether there are stairs or an elevator, and where a truck can

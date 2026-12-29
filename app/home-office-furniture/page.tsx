@@ -204,7 +204,7 @@ export default function HomeOfficeFurniturePage() {
         <TextSection title="How can I find a reliable home office furniture store?">
           <p>
             Look at how long it has been open and what its customers say. FoxBuilt has sold office furniture since
-            1999 and has <a href={LISTING_URL} target="_blank" rel="noopener noreferrer">5.0 stars from 115 Google reviews</a>.
+            1999 and has <a href={LISTING_URL} target="_blank" rel="noopener noreferrer">5.0 stars from 114 Google reviews</a>.
             You can also walk in and talk to us in person, Monday to Friday, 10am to 5pm.
           </p>
         </TextSection>

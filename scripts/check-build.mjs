@@ -443,6 +443,18 @@ const rules = [
   },
   {
     task: 'pages',
+    title: '/ has a hero with a height limit: Google renders the page thousands of pixels tall, and a hero that fills that is one blurred photo with no words (Soft 404, Dec 2026)',
+    check: () => {
+      const page = pageAt('/')
+      if (!page) return ['/: no page in out/']
+      const before = page.html.slice(0, page.html.search(/<h1[\s>]/))
+      const bad = (before.match(/class="[^"]*"/g) || []).filter(classes => /min-h-screen|h-screen|min-h-\[(calc\()?100[sdl]?vh/.test(classes))
+        .filter(classes => /<section|items-center/.test(classes))
+      return bad.map(classes => `${page.name}: full-height box around the H1 with no limit: ${classes.slice(0, 120)}`)
+    },
+  },
+  {
+    task: 'pages',
     title: `/ says what and where in its H1 (containing "${HOME_H1}"), under the title "${HOME_TITLE}"`,
     check: () => {
       const page = pageAt('/')
