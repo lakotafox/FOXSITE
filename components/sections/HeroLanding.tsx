@@ -67,9 +67,10 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
           <span className="block text-white text-3xl md:text-6xl lg:text-7xl font-bold leading-tight uppercase">
             FoxBuilt Office Furniture
           </span>
-          {/* Plain text, so it reads 1999 from the first frame */}
-          <span className="block text-white text-sm md:text-xl font-bold mt-1">EST. 1999</span>
-          <span className="block mt-2 text-sm md:text-lg font-medium text-zinc-200">
+          {/* Plain text, so it reads 1999 from the first frame. The small lines get a tighter,
+              darker shadow than the name: Kyle's photos are bright and the letters are thin. */}
+          <span className="block text-white text-sm md:text-xl font-bold mt-1 [text-shadow:0_0_2px_rgba(0,0,0,1),0_0_5px_rgba(0,0,0,1),0_1px_10px_rgba(0,0,0,0.95),0_0_20px_rgba(0,0,0,0.8)]">EST. 1999</span>
+          <span className="block mt-2 -mx-4 text-sm tracking-tight md:text-xl md:tracking-normal font-bold text-white [text-shadow:0_0_2px_rgba(0,0,0,1),0_0_5px_rgba(0,0,0,1),0_1px_10px_rgba(0,0,0,0.95),0_0_20px_rgba(0,0,0,0.8)]">
             New &amp; Used Office Furniture · Pleasant Grove, UT
           </span>
         </h1>
@@ -105,7 +106,7 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
           <Star3DCSS filled={true} size={20} />
           <Star3DCSS filled={true} size={20} />
           <Star3DCSS filled={true} size={20} />
-          <span className="text-white text-sm md:text-base font-semibold ml-2 [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_2px_12px_rgba(0,0,0,0.8)]">5.0 on Google · 114 reviews</span>
+          <span className="text-white text-sm md:text-base font-bold ml-2 [text-shadow:0_0_2px_rgba(0,0,0,1),0_0_5px_rgba(0,0,0,1),0_1px_10px_rgba(0,0,0,0.95),0_0_20px_rgba(0,0,0,0.8)]">5.0 on Google · 114 reviews</span>
         </a>
 
       </div>

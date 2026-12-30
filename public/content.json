@@ -120,20 +120,16 @@
     ]
   },
   "gallery": [
-    "/images/gallery-0-1754508457495.jpg",
-    "/images/gallery-1-1754508469350.jpg",
-    "/images/gallery-2-1754508839063.jpg",
-    "/images/gallery-3-1754508887026.jpg",
-    "/images/gallery-4-1754520005338.jpg",
-    "/images/gallery-5-1754520092717.jpg"
+    "/images/home-1-workstations.jpg",
+    "/images/home-2-executive-desk.jpg",
+    "/images/home-3-break-room.jpg",
+    "/images/home-4-reception-desk.jpg"
   ],
   "mobileGallery": [
-    "/images/gallery-0-1754508457495.jpg",
-    "/images/gallery-1-1754508469350.jpg",
-    "/images/gallery-2-1754508839063.jpg",
-    "/images/gallery-3-1754508887026.jpg",
-    "/images/gallery-4-1754520005338.jpg",
-    "/images/gallery-5-1754520092717.jpg"
+    "/images/home-1-workstations.jpg",
+    "/images/home-2-executive-desk.jpg",
+    "/images/home-3-break-room.jpg",
+    "/images/home-4-reception-desk.jpg"
   ],
   "galleryCrops": {
     "/images/desk grey L showroom.jpg": {
