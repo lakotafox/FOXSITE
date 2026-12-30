@@ -167,7 +167,7 @@ export default function KyleFoxPage() {
             Ogden to Salem.
           </p>
           <p>
-            Customers give the store 5.0 stars from 115{' '}
+            Customers give the store 5.0 stars from 114{' '}
             <a href={LISTING_URL} target="_blank" rel="noopener noreferrer">Google reviews</a>. To reach Kyle at the
             store, <CallLink location="about">call (801) 899-9406</CallLink> or stop by.
           </p>
