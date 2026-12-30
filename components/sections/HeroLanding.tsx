@@ -98,7 +98,7 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
           href="https://maps.google.com/?cid=4003627985772109406"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="5.0 stars on Google from 114 reviews"
+          aria-label="114 5-star Google reviews"
           className="flex items-center gap-1 hover:scale-105 transition-transform"
         >
           <Star3DCSS filled={true} size={20} />
@@ -106,7 +106,7 @@ export default function HeroLanding({ galleryImages = [], getImageUrl }: HeroLan
           <Star3DCSS filled={true} size={20} />
           <Star3DCSS filled={true} size={20} />
           <Star3DCSS filled={true} size={20} />
-          <span className="text-white text-sm md:text-base font-bold ml-2 [text-shadow:0_0_2px_rgba(0,0,0,1),0_0_5px_rgba(0,0,0,1),0_1px_10px_rgba(0,0,0,0.95),0_0_20px_rgba(0,0,0,0.8)]">5.0 on Google · 114 reviews</span>
+          <span className="text-white text-sm md:text-base font-bold ml-2 [text-shadow:0_0_2px_rgba(0,0,0,1),0_0_5px_rgba(0,0,0,1),0_1px_10px_rgba(0,0,0,0.95),0_0_20px_rgba(0,0,0,0.8)]">114 5-star Google reviews</span>
         </a>
 
       </div>
