@@ -127,21 +127,21 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                   <div className="flex items-center space-x-2">
                     <button
                       onClick={() => { trackCall('header'); window.location.href = 'tel:+18018999406' }}
-                      className="w-10 h-10 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center justify-center transition-all"
+                      className="w-10 h-10 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                       aria-label="Call us"
                     >
                       <Phone className="w-5 h-5" />
                     </button>
                     <button
                       onClick={() => setShowMapConfirm(true)}
-                      className="w-10 h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center transition-all"
+                      className="w-10 h-10 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                       aria-label="View on map"
                     >
                       <MapPin className="w-5 h-5" />
                     </button>
                     <button
                       onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                      className="w-10 h-10 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center transition-all"
+                      className="w-10 h-10 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                       aria-label="Send message"
                     >
                       <Mail className="w-5 h-5" />
@@ -149,7 +149,7 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                   </div>
                   <button
                     onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}
-                    className="px-4 py-1.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs tracking-wider rounded flex items-center gap-1.5 transition-all"
+                    className="px-4 py-1.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs tracking-wider rounded flex items-center gap-1.5 transition-all"
                     aria-label="View catalog"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
@@ -216,21 +216,21 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                     </a>
                     <button
                       onClick={() => { trackCall('header'); window.location.href = 'tel:+18018999406' }}
-                      className="w-10 h-10 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center justify-center transition-all"
+                      className="w-10 h-10 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                       aria-label="Call us"
                     >
                       <Phone className="w-5 h-5" />
                     </button>
                     <button
                       onClick={() => setShowMapConfirm(true)}
-                      className="w-10 h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center transition-all"
+                      className="w-10 h-10 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                       aria-label="View on map"
                     >
                       <MapPin className="w-5 h-5" />
                     </button>
                     <button
                       onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                      className="w-10 h-10 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center transition-all"
+                      className="w-10 h-10 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                       aria-label="Send message"
                     >
                       <Mail className="w-5 h-5" />
@@ -239,7 +239,7 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                   {/* A real link: the flipbook further down on /, the catalog page elsewhere */}
                   <a
                     href={isHomePage ? '#catalog' : '/catalog'}
-                    className="px-4 py-1.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs tracking-wider rounded flex items-center gap-1.5 transition-all"
+                    className="px-4 py-1.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs tracking-wider rounded flex items-center gap-1.5 transition-all"
                     aria-label="View catalog"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
@@ -284,21 +284,21 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => { trackCall('header'); window.location.href = 'tel:+18018999406' }}
-                      className="w-8 h-8 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center justify-center transition-all"
+                      className="w-8 h-8 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                       aria-label="Call us"
                     >
                       <Phone className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => setShowMapConfirm(true)}
-                      className="w-8 h-8 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center transition-all"
+                      className="w-8 h-8 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                       aria-label="View on map"
                     >
                       <MapPin className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                      className="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center transition-all"
+                      className="w-8 h-8 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                       aria-label="Send message"
                     >
                       <Mail className="w-4 h-4" />
@@ -306,7 +306,7 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                   </div>
                   <button
                     onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}
-                    className="px-3 py-1 bg-orange-500 hover:bg-orange-600 text-white font-bold text-[10px] tracking-wider rounded flex items-center gap-1 transition-all"
+                    className="px-3 py-1 bg-slate-700 hover:bg-slate-600 text-white font-bold text-[10px] tracking-wider rounded flex items-center gap-1 transition-all"
                     aria-label="View catalog"
                   >
                     <BookOpen className="w-3 h-3" />
@@ -364,21 +364,21 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => { trackCall('header'); window.location.href = 'tel:+18018999406' }}
-                        className="w-10 h-10 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center justify-center transition-all"
+                        className="w-10 h-10 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                         aria-label="Call us"
                       >
                         <Phone className="w-5 h-5" />
                       </button>
                       <button
                         onClick={() => setShowMapConfirm(true)}
-                        className="w-10 h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center transition-all"
+                        className="w-10 h-10 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                         aria-label="View on map"
                       >
                         <MapPin className="w-5 h-5" />
                       </button>
                       <button
                         onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                        className="w-10 h-10 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center transition-all"
+                        className="w-10 h-10 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center transition-all"
                         aria-label="Send message"
                       >
                         <Mail className="w-5 h-5" />
@@ -386,7 +386,7 @@ export default function Header({ showAddress, setShowAddress }: HeaderProps) {
                     </div>
                     <a
                       href={isHomePage ? '#catalog' : '/catalog'}
-                      className="px-3 py-1 bg-orange-500 hover:bg-orange-600 text-white font-bold text-[10px] tracking-wider rounded flex items-center gap-1 transition-all"
+                      className="px-3 py-1 bg-slate-700 hover:bg-slate-600 text-white font-bold text-[10px] tracking-wider rounded flex items-center gap-1 transition-all"
                       aria-label="View catalog"
                     >
                       <BookOpen className="w-3 h-3" />

@@ -1,9 +1,9 @@
-import { CalendarDays, Clock, MapPin } from 'lucide-react'
+import { Clock, MapPin } from 'lucide-react'
 import MapAddressLink from '@/components/sections/MapAddressLink'
 
 const iconClass = 'inline-block w-5 h-5 mr-2 align-middle text-red-500'
 
-// The showroom's address, hours and founding year as plain text under the hero, so they
+// The showroom's address and hours as plain text under the hero, so they
 // are in the page's first HTML for visitors, search engines and tools that skip JavaScript.
 export default function ShowroomDetails() {
   return (
@@ -18,10 +18,6 @@ export default function ShowroomDetails() {
         <li>
           <Clock className={iconClass} aria-hidden="true" />
           Mon–Fri 10am–5pm
-        </li>
-        <li>
-          <CalendarDays className={iconClass} aria-hidden="true" />
-          Est. 1999
         </li>
       </ul>
     </section>
